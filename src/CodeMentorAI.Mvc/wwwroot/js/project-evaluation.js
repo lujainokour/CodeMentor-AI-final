@@ -1,0 +1,2 @@
+/* Keep old project-evaluation bookmarks connected to the actual saved test results. */
+if (!window.learningUnavailable) location.replace(new URL("code-review.html?task=task-manager", location.href).href);

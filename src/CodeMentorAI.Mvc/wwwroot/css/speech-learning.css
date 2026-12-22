@@ -1,0 +1,104 @@
+.cm-speech-learning { border:1px solid var(--glass-border); border-radius:12px; padding:1rem; margin-block:1rem; color:var(--text-primary); background:var(--background); }
+.cm-speech-learning[hidden] { display:none; }
+.cm-speech-learning label { display:block; margin-block:.8rem .4rem; }
+.cm-speech-learning input[type=checkbox] { margin-inline-end:.5rem; }
+.cm-speech-learning textarea { display:block; width:100%; box-sizing:border-box; min-height:7rem; padding:.7rem; color:var(--text-primary); background:var(--background); border:1px solid var(--glass-border); border-radius:6px; font:inherit; }
+.cm-speech-learning .button { margin-block:.3rem; margin-inline-end:.4rem; white-space:normal; }
+.cm-speech-actions { display:flex; flex-wrap:wrap; gap:.35rem; }
+.cm-speech-learning :focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+.cm-speech-answer,.cm-speech-command { white-space:pre-wrap; overflow-wrap:anywhere; }
+.cm-speech-learning button:disabled { opacity:.6; }
+
+/* Live voice conversation (hands-free; same tokens as the rest of the site). */
+.cm-live-voice { border:1px solid var(--glass-border); border-inline-start:4px solid var(--primary); border-radius:12px; padding:1rem; margin-block:0 1rem; color:var(--text-primary); background:var(--background); }
+.cm-live-voice[hidden] { display:none; }
+.cm-live-voice h2 { margin-block:0 .4rem; font-size:1.15rem; }
+.cm-live-voice-status { font-weight:600; margin-block:.3rem .6rem; }
+.cm-live-voice-status::before { content:""; display:inline-block; width:.7rem; height:.7rem; border-radius:50%; margin-inline-end:.5rem; background:var(--glass-border); vertical-align:middle; }
+.cm-live-voice[data-state=listening] .cm-live-voice-status::before { background:var(--primary); animation:cm-live-pulse 1.4s ease-in-out infinite; }
+.cm-live-voice[data-state=thinking] .cm-live-voice-status::before, .cm-live-voice[data-state=speaking] .cm-live-voice-status::before { background:var(--primary); }
+.cm-live-voice-keys { font-size:.9rem; opacity:.85; margin-block:.5rem; }
+.cm-live-voice-form { display:flex; flex-wrap:wrap; gap:.4rem; align-items:center; margin-block:.6rem; }
+.cm-live-voice-form label { flex-basis:100%; }
+.cm-live-voice-form input { flex:1 1 14rem; padding:.6rem; color:var(--text-primary); background:var(--background); border:1px solid var(--glass-border); border-radius:6px; font:inherit; }
+.cm-live-voice-log { max-height:16rem; overflow:auto; border-top:1px solid var(--glass-border); padding-top:.5rem; white-space:pre-wrap; overflow-wrap:anywhere; }
+.cm-live-voice-log p { margin-block:.35rem; }
+.cm-live-voice :focus-visible { outline:3px solid var(--primary); outline-offset:3px; }
+@keyframes cm-live-pulse { 50% { opacity:.35; } }
+@media (prefers-reduced-motion: reduce) { .cm-live-voice[data-state=listening] .cm-live-voice-status::before { animation:none; } }
+
+/* Voice call screen for blind students (voice-agent.js). The site runs in a frame under the call. */
+.cm-voice-call{position:fixed;inset:0;z-index:10000;display:grid;overflow:hidden;grid-template-rows:auto 1fr;background:var(--background,#fff);color:var(--text,#1f1f1f)}
+.cm-voice-bar{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:'orb info hang' 'log log log';align-items:center;gap:.5rem 1rem;padding:.75rem 1.25rem;border-bottom:3px solid var(--primary);background:var(--surface,#fff);box-shadow:0 4px 16px #0002}
+.cm-voice-info{grid-area:info;min-width:0}
+.cm-voice-call h1{margin:0;font-size:1.1rem;color:var(--primary)}
+.cm-voice-orb{grid-area:orb;width:3.5rem;height:3.5rem;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3,var(--primary) 70%);box-shadow:0 0 0 0 var(--primary);transition:transform .3s}
+.cm-voice-bar .button{grid-area:hang}
+.cm-voice-call[data-state=listening] .cm-voice-orb{animation:cm-voice-pulse 1.8s ease-in-out infinite}
+.cm-voice-call[data-state=speaking] .cm-voice-orb{transform:scale(1.12)}
+.cm-voice-call[data-state=working] .cm-voice-orb{opacity:.7}
+.cm-voice-status{font-size:1.05rem;font-weight:600;margin:.1rem 0 0}
+.cm-voice-hint{margin:0;font-size:.85rem;opacity:.8}
+.cm-voice-log{grid-area:log;max-height:7.5rem;overflow:auto;border:1px solid var(--border,#ddd);border-radius:10px;padding:.35rem .75rem;font-size:.9rem}
+.cm-voice-log p{margin:.2rem 0}
+.cm-voice-frame{width:100%;height:100%;border:0;display:block}
+@keyframes cm-voice-pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--primary) 45%,transparent)}50%{box-shadow:0 0 0 1.5rem transparent}}
+@media (prefers-reduced-motion:reduce){.cm-voice-call .cm-voice-orb{animation:none!important;transition:none}}
+
+.cm-voice-menu{position:fixed;inset:auto 20px 92px auto;margin:0;width:min(340px,calc(100vw - 32px));max-height:calc(100dvh - 120px);overflow:auto;box-sizing:border-box;padding:22px;border:1px solid var(--glass-border,var(--color-line-strong));border-radius:var(--radius-card,18px);background:var(--glass-bg-strong,var(--color-surface,#fff));color:var(--text-primary,var(--color-action));box-shadow:var(--glass-shadow,0 12px 36px #0002);font:inherit}
+.cm-voice-menu::backdrop{background:color-mix(in srgb,var(--color-action) 12%,transparent)}
+.cm-voice-menu-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.cm-voice-menu h2{margin:0;font-size:1.15rem;color:var(--sx-action,var(--primary,#3F0810))}
+.cm-voice-menu p{line-height:1.6;margin:12px 0}
+.cm-voice-menu-close{display:grid;place-items:center;min-width:36px;min-height:36px;padding:0;border:1px solid var(--glass-border,var(--color-line-strong));border-radius:50%;background:transparent;color:inherit;font:inherit;font-size:24px;cursor:pointer}
+.cm-voice-menu label{display:block;margin:16px 0 6px;font-weight:600}
+.cm-voice-menu select{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--glass-border,var(--color-line-strong));border-radius:var(--radius-button,10px);background:var(--color-surface,#fff);color:inherit;font:inherit}
+.cm-voice-menu>.button{width:100%;min-height:46px;margin-top:18px}
+.cm-voice-menu :is(button,select):focus-visible{outline:3px solid var(--sx-action,var(--primary,#3F0810));outline-offset:3px}
+.cm-voice-menu-status:empty{display:none}
+@media(max-width:560px){.cm-voice-menu{right:12px;bottom:120px}}
+@media(forced-colors:active){.cm-voice-menu,.cm-voice-launcher{border:1px solid ButtonText}.cm-voice-launcher:focus-visible{outline:3px solid Highlight}}
+@media print{.cm-voice-launcher,.cm-voice-menu{display:none!important}}
+
+/* Standalone voice entry on pages without the text widget uses the same mascot. */
+.cm-voice-launcher.cm-robot-launcher{position:fixed;right:18px;bottom:18px;z-index:900;width:104px;min-height:136px;padding:0;border:0;background:transparent;cursor:pointer;border-radius:18px}
+.cm-voice-launcher .cm-robot-art{display:block;width:104px;height:118px;filter:drop-shadow(0 4px 5px color-mix(in srgb,var(--primary) 18%,transparent))}
+.cm-voice-launcher:focus-visible{outline:3px solid var(--primary);outline-offset:4px}
+.cm-voice-tooltip{font:inherit;font-size:12px;color:var(--primary)}
+
+/* Post-login choice uses the existing voice dialog and brand tokens. */
+.cm-voice-menu.cm-login-learning-choice{inset:0;margin:auto;width:min(520px,calc(100vw - 32px));height:fit-content;max-height:calc(100dvh - 32px)}
+.cm-login-learning-choice>button{display:block;width:100%;min-height:44px;margin-top:12px}
+.cm-login-learning-choice>button[hidden]{display:none}
+
+.cm-login-learning-choice .cm-login-choice-more{margin-block:18px;padding-block:12px;border-block:1px solid var(--glass-border,var(--color-line-strong))}
+.cm-login-choice-more summary{cursor:pointer;padding:8px 0;font-weight:600}
+.cm-login-choice-more button{margin:10px 0 0 8px;min-height:44px}
+.cm-login-learning-choice>p:last-of-type{font-size:.9rem;line-height:1.7}
+.cm-voice-menu.cm-local-voice-fullscreen{inset:0;margin:0;width:100%;height:100dvh;max-width:none;max-height:none;border-radius:0;padding:clamp(20px,5vw,64px)}
+.cm-local-voice-fullscreen .cm-live-voice-log{max-height:45dvh}
+
+.cm-voice-login-error{margin:16px;padding:16px;border:1px solid var(--primary,#3F0810);border-radius:var(--radius-card,18px);color:var(--primary,#3F0810);background:var(--color-surface,#fff)}
+
+/* Call controls: only a small maroon voice circle and an End call button in the bottom-left corner.
+   The site fills the screen; title, status, hints and the conversation log stay available to screen readers only. */
+.cm-voice-call{grid-template-rows:1fr!important}
+.cm-voice-call .cm-voice-bar{position:fixed;left:50%;transform:translateX(-50%);bottom:1.25rem;z-index:2;display:flex!important;align-items:center;gap:.6rem;padding:.45rem .55rem;border:0!important;border-radius:999px;background:var(--surface,#fff);box-shadow:0 6px 20px #0003}
+.cm-voice-call .cm-voice-bar .cm-voice-orb{width:3rem;height:3rem;flex:none}
+.cm-voice-call .cm-voice-bar .button{border-radius:999px;padding:.5rem 1rem;font-size:.9rem;min-height:2.5rem}
+.cm-voice-call .cm-voice-info,.cm-voice-call .cm-voice-log{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;border:0!important}
+.cm-voice-call .cm-voice-frame{grid-row:1}
+/* Only while the browser waits for the first key press, the circle says so next to it. */
+.cm-voice-call[data-state=waiting] .cm-voice-info{position:static!important;width:auto!important;height:auto!important;margin:0!important;clip:auto!important;white-space:normal!important}
+.cm-voice-call[data-state=waiting] .cm-voice-info h1,.cm-voice-call[data-state=waiting] .cm-voice-hint{display:none}
+.cm-voice-call[data-state=waiting] .cm-voice-status{font-size:.95rem}
+
+/* Camera hints toggle in the call bar */
+.cm-voice-cam{display:inline-flex;align-items:center;gap:.4rem;min-height:2.5rem;padding:.3rem .9rem .3rem .45rem;border:1.5px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:999px;background:transparent;color:var(--primary);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.cm-voice-cam:hover{background:color-mix(in srgb,var(--primary) 8%,transparent)}
+.cm-voice-cam:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.cm-voice-cam[data-on=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.cm-voice-cam[data-on=true] .cm-voice-cam-icon{display:none}
+.cm-voice-cam-icon{display:inline-flex;width:1.8rem;height:1.8rem;align-items:center;justify-content:center}
+.cm-voice-cam-preview{width:1.8rem;height:1.8rem;border-radius:50%;object-fit:cover;transform:scaleX(-1);border:2px solid #fff}
+.cm-voice-cam:disabled{opacity:.6;cursor:progress}

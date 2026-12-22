@@ -1,0 +1,69 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script>
+    <noscript><meta http-equiv="refresh" content="0;url=../auth/login.html"><style>body{display:none!important}</style></noscript>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | CodeMentor AI</title>
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css">
+    <script src="../../js/language-catalog.js" defer></script>
+    <script src="../../js/workspace-shell.js?v=20261205pay" defer></script>
+    <script src="../../js/payments-checkout.js?v=20261206t" defer></script>
+    <link rel="stylesheet" href="../../css/student-redesign.css">
+    <link rel="stylesheet" href="../../css/payments.css?v=20261205a">
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="workspace-page student-ui glass-ui checkout-page">
+    <a href="#checkout-main" class="skip-link">Skip to content</a>
+    <aside class="workspace-sidebar" id="workspace-sidebar"></aside>
+    <div class="workspace-body">
+        <header class="workspace-topbar"></header>
+        <main class="workspace-main" id="checkout-main">
+            <header class="pay-head">
+                <h1>Checkout</h1>
+                <span class="pay-sandbox" title="JoPACC Open Banking sandbox: test payments only">Sandbox · no real money</span>
+            </header>
+
+            <div class="pay-layout is-loading" id="pay-layout" aria-busy="true">
+                <section class="pay-card" aria-labelledby="pay-summary-title">
+                    <h2 id="pay-summary-title">Order summary</h2>
+                    <p class="pay-item" id="pay-item">Loading…</p>
+                    <p class="pay-item-sub" id="pay-item-sub"></p>
+                    <dl class="pay-lines">
+                        <div><dt>Amount</dt><dd id="pay-amount">–</dd></div>
+                        <div><dt>Pay with</dt><dd>CliQ (instant bank transfer)</dd></div>
+                        <div><dt>Gateway</dt><dd>JoPACC Open Banking</dd></div>
+                    </dl>
+                    <p class="pay-fineprint">The amount is set by CodeMentor AI. You approve the CliQ request in your own bank app; CodeMentor never sees your bank details.</p>
+                </section>
+
+                <section class="pay-card pay-action" aria-labelledby="pay-action-title">
+                    <h2 id="pay-action-title">Pay with CliQ</h2>
+                    <ol class="pay-steps">
+                        <li>Press <strong>Pay with CliQ</strong>. We send the payment request to your bank.</li>
+                        <li>Approve it in your bank app.</li>
+                        <li>Come back here and press <strong>Check status</strong>. Access opens as soon as the bank confirms.</li>
+                    </ol>
+                    <div class="pay-buttons">
+                        <button type="button" class="button button-primary" id="pay-start" disabled>Pay with CliQ</button>
+                        <button type="button" class="button button-outline" id="pay-check" hidden>Check status</button>
+                    </div>
+                    <div class="pay-status" id="pay-status" role="status" aria-live="polite" hidden>
+                        <span class="pay-badge" id="pay-badge"></span>
+                        <p id="pay-status-text"></p>
+                        <p class="pay-ref" id="pay-ref"></p>
+                    </div>
+                    <a class="button button-outline pay-back" id="pay-back" href="subscription.html">Back</a>
+                </section>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

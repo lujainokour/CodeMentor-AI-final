@@ -1,0 +1,604 @@
+/* =========================================================================
+   CodeMentor AI · Premium White Glass (global visual identity, 2026-12-07)
+   White pages, frosted-glass cards with soft baby-blue reflections, deep
+   burgundy brand. Loaded LAST on every page, so it is the single place
+   where the palette is defined and mapped onto every older token set
+   (--color-*, --ax-* admin/company, --sx-* student, --glass-*, --cm-*).
+   UI only: no markup, behaviour, routes or data are changed by this file.
+   ========================================================================= */
+
+/* 1. BRAND TOKENS --------------------------------------------------------- */
+:root,
+html[data-theme="dark"] {
+    --primary: #500B15;
+    --primary-dark: #350609;
+    --primary-hover: #701525;
+
+    --background: #FFFFFF;
+    --surface: #F8FBFF;
+
+    --baby-blue: #B5DDF5;
+    --baby-blue-light: #D8EEFC;
+    --glass-border: #D6E8F5;
+
+    --text-primary: #241518;
+    --text-secondary: #68717D;
+
+    --glass-white: rgba(255,255,255,0.78);
+    --blue-reflection: rgba(181,221,245,0.35);
+    --glass-shadow: 0 8px 30px rgba(100,160,200,0.12);
+
+    --radius-card: 16px;
+    --radius-button: 10px;
+
+    /* helpers derived from the tokens above */
+    --brand-line-strong: #BCD7EA;
+    --brand-tint-50: #F3F9FE;
+    --brand-tint-100: #EAF5FD;
+    --brand-shadow-1: 0 1px 2px rgba(100,160,200,.10), 0 8px 30px rgba(100,160,200,.12);
+    --brand-shadow-2: 0 2px 8px rgba(100,160,200,.14), 0 18px 44px rgba(100,160,200,.20);
+    --brand-focus: 0 0 0 3px #FFFFFF, 0 0 0 5px var(--primary);
+    --brand-page: radial-gradient(ellipse at 95% 5%, rgba(181,221,245,0.30), transparent 35%),
+                  radial-gradient(ellipse at 10% 95%, rgba(216,238,252,0.25), transparent 30%),
+                  #FFFFFF;
+    --brand-glass: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(248,251,255,0.85), rgba(216,238,252,0.40));
+    --brand-sidebar: linear-gradient(180deg, #350609 0%, #500B15 100%);
+
+    /* public / shared stylesheet (style.css) */
+    color-scheme: light;
+    --color-page: var(--baby-blue-light);
+    --color-surface: #FFFFFF;
+    --color-action: var(--primary);
+    --color-text-muted: var(--text-secondary);
+    --color-line: var(--glass-border);
+    --color-line-strong: var(--brand-line-strong);
+    --color-action-soft: var(--brand-tint-50);
+    --color-on-action: #FFFFFF;
+    --page-bg: #FFFFFF;
+    --surface-bg: #FFFFFF;
+    --surface-alt: var(--surface);
+    --text-color: var(--text-primary);
+    --text-muted: var(--text-secondary);
+    --line-color: var(--brand-line-strong);
+    --action-bg: var(--primary);
+    --action-text: #FFFFFF;
+    --sage: var(--surface);
+    --card: #FFFFFF;
+    --border: var(--glass-border);
+    --muted: var(--text-secondary);
+    --light-text: #FFFFFF;
+}
+
+/* 2. MAP THE WORKSPACE TOKEN SETS ----------------------------------------- */
+html body.admin-page, html[data-theme="dark"] body.admin-page,
+html body.company-page, html[data-theme="dark"] body.company-page {
+    --ax-page: var(--baby-blue-light);
+    --ax-surface: #FFFFFF;
+    --ax-action: var(--primary);
+    --ax-navy-900: var(--primary-dark); --ax-navy-800: var(--primary); --ax-navy-700: var(--primary-hover);
+    --ax-tint-700: var(--primary); --ax-tint-600: var(--primary); --ax-tint-500: var(--primary-hover);
+    --ax-tint-300: var(--baby-blue); --ax-tint-200: var(--baby-blue-light);
+    --ax-tint-100: var(--brand-tint-100); --ax-tint-50: var(--brand-tint-50);
+    --ax-hover: var(--primary-hover);
+    --ax-input: #FFFFFF;
+    --ax-bg: #FFFFFF; --ax-card: #FFFFFF;
+    --ax-ink: var(--text-primary); --ax-ink-2: #3B2E31; --ax-muted: var(--text-secondary);
+    --ax-line: var(--glass-border); --ax-line-strong: var(--brand-line-strong);
+    --ax-on-action: #FFFFFF;
+    --ax-success-bg: #E3F4EB; --ax-warning-bg: #FBF0DC; --ax-danger-bg: #F9E4E8;
+    --ax-r: var(--radius-card);
+    --ax-shadow-1: var(--brand-shadow-1); --ax-shadow-2: var(--brand-shadow-2); --ax-focus: var(--brand-focus);
+    --primary: #500B15; --background: #FFFFFF;
+    --glass-bg: var(--glass-white); --glass-bg-strong: #FFFFFF; --glass-bg-item: #FFFFFF;
+    --glass-border: #D6E8F5; --glass-border-top: #FFFFFF;
+    --glass-sidebar: var(--primary); --glass-sidebar-text: #FFFFFF; --glass-sidebar-muted: rgba(255,255,255,.72);
+}
+html body.student-shell, html[data-theme="dark"] body.student-shell {
+    --sx-page: var(--baby-blue-light);
+    --sx-surface: #FFFFFF;
+    --sx-action: var(--primary);
+    --sx-navy-900: var(--primary-dark); --sx-navy-800: var(--primary); --sx-navy-700: var(--primary-hover);
+    --sx-purple-700: var(--primary); --sx-purple-600: var(--primary); --sx-purple-500: var(--primary-hover);
+    --sx-purple-300: var(--baby-blue); --sx-purple-200: var(--baby-blue-light);
+    --sx-purple-100: var(--brand-tint-100); --sx-purple-50: var(--brand-tint-50);
+    --sx-hover: var(--primary-hover);
+    --sx-input: #FFFFFF;
+    --sx-bg: #FFFFFF; --sx-card: #FFFFFF;
+    --sx-ink: var(--text-primary); --sx-ink-2: #3B2E31; --sx-muted: var(--text-secondary);
+    --sx-line: var(--glass-border); --sx-line-strong: var(--brand-line-strong);
+    --sx-on-action: #FFFFFF;
+    --sx-success-bg: #E3F4EB; --sx-warning-bg: #FBF0DC; --sx-danger-bg: #F9E4E8;
+    --sx-r: var(--radius-card);
+    --sx-shadow-1: var(--brand-shadow-1); --sx-shadow-2: var(--brand-shadow-2); --sx-focus: var(--brand-focus);
+    --primary: #500B15; --background: #FFFFFF;
+    --glass-bg: var(--glass-white); --glass-bg-strong: #FFFFFF; --glass-bg-item: #FFFFFF;
+    --glass-border: #D6E8F5; --glass-border-top: #FFFFFF;
+    --glass-sidebar: var(--primary); --glass-sidebar-text: #FFFFFF; --glass-sidebar-muted: rgba(255,255,255,.72);
+}
+
+/* 3. PAGE CANVAS: pure white with soft baby-blue corner light --------------- */
+html body {
+    background: var(--brand-page) !important;
+    background-attachment: fixed !important;
+    color: var(--text-primary);
+}
+html body.glass-ui::before, html body.glass-ui::after { display: none !important; }
+html body :is(h1, h2, h3) { color: var(--text-primary); }
+html body .workspace-main > h1, html body main > h1, html body .tov-head h1 { color: var(--primary-dark); }
+html body .eyebrow { color: var(--primary); }
+
+/* 4. GLASS CARDS ------------------------------------------------------------ */
+.glass-card,
+html body :is(.dashboard-card, .feature-card, .roadmap-card, .module-card, .step-card, .overview-panel, .overview-stat, .dashboard-stat,
+    .services-panel, .services-card, .peer-panel, .kpi-tile, .community-card, .community-panel, .auth-panel, .admin-quick-card,
+    .admin-overview-card, .admin-company-card, .choice-card, .subscription-plan-card, .preferences-panel, .badge-card, .score-card,
+    .practice-task-card, .session-list-card, .company-panel, .company-stat-card, .company-job-card, .teacher-card, .security-card,
+    .sp-card, .vi-card, .cb-card, .skills-card, .today-card, .question-panel, .course-management-card, .lesson-next-panel,
+    .adash-panel, .adash-stat, .tov-card, .tov-stat, .admin-tutor-stat, .admin-sample-card, .signup-card, .company-assurance-card) {
+    position: relative;
+    background: var(--brand-glass);
+    border: 1px solid rgba(214,232,245,0.85);
+    border-radius: var(--radius-card);
+    box-shadow: 0 8px 30px rgba(100,160,200,0.12), inset 0 1px 0 rgba(255,255,255,0.95);
+    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(16px);
+}
+/* soft diagonal reflection in the top-right corner (decoration only) */
+.glass-card::before,
+html body :is(.dashboard-card, .overview-panel, .services-panel, .peer-panel, .community-panel, .auth-panel, .adash-panel, .tov-card,
+    .company-panel, .preferences-panel, .question-panel)::before {
+    content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 0;
+    background: radial-gradient(120% 70% at 100% 0%, var(--blue-reflection), transparent 45%);
+}
+html body :is(.dashboard-card, .overview-panel, .services-panel, .peer-panel, .community-panel, .auth-panel, .adash-panel, .tov-card,
+    .company-panel, .preferences-panel, .question-panel) > * { position: relative; z-index: 1; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .glass-card, html body :is(.dashboard-card, .services-panel, .adash-panel, .tov-card, .auth-panel) { background: #FFFFFF; }
+}
+
+/* 5. SIDEBAR: deep burgundy, white text, glass active item, blue reflection - */
+html body .workspace-sidebar {
+    background: var(--brand-sidebar) !important;
+    color: #FFFFFF;
+}
+html body .workspace-sidebar::after {
+    content: "" !important; position: absolute; left: 0; right: 0; bottom: 0; height: 180px; pointer-events: none;
+    background: radial-gradient(120% 90% at 0% 100%, rgba(181,221,245,0.16), transparent 65%) !important;
+    -webkit-mask: none; mask: none;
+}
+html body .workspace-sidebar :is(a, button, .shell-label, .shell-group-label, .sidebar-label) { color: #FFFFFF; }
+html body .workspace-sidebar .shell-group-label { color: rgba(255,255,255,.62) !important; }
+html body .workspace-sidebar a[aria-current="page"],
+html body .workspace-sidebar .sidebar-bottom a[aria-current="page"] {
+    background: rgba(255,255,255,.16) !important;
+    color: #FFFFFF !important;
+    border: 1px solid rgba(255,255,255,.22);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 6px 18px rgba(0,0,0,.18) !important;
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+html body .workspace-sidebar a:not([aria-current="page"]):hover { background: rgba(255,255,255,.08) !important; }
+html body .workspace-sidebar a.site-brand > img { background: #FFFFFF; }
+
+/* 6. TOP BAR: white glass, baby-blue search pill --------------------------- */
+html body .workspace-topbar {
+    background: rgba(255,255,255,.78) !important;
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--glass-border) !important;
+    box-shadow: 0 4px 20px rgba(100,160,200,.08) !important;
+}
+html body :is(.admin-topsearch, .workspace-search, .topbar-search) {
+    background: #FFFFFF !important; border: 1px solid var(--baby-blue) !important; border-radius: 999px !important;
+    box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 10px rgba(100,160,200,.10) !important;
+}
+html body :is(.admin-help-button, .admin-rail-burger, .cm-notif-button, .notif-bell, .account-pill) {
+    background: #FFFFFF !important; border-color: var(--glass-border) !important;
+}
+
+/* 7. BUTTONS ---------------------------------------------------------------- */
+html body :is(.button-primary, .btn-primary, .button.primary, button.primary, .cta-primary) {
+    background: var(--primary) !important; color: #FFFFFF !important; border: 1px solid var(--primary) !important;
+    border-radius: var(--radius-button); box-shadow: 0 6px 16px rgba(80,11,21,.18);
+    transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+html body :is(.button-primary, .btn-primary, .button.primary, button.primary, .cta-primary):hover {
+    background: var(--primary-hover) !important; border-color: var(--primary-hover) !important;
+    box-shadow: 0 10px 24px rgba(80,11,21,.24); transform: translateY(-1px);
+}
+html body :is(.button-outline, .button-secondary, .btn-secondary, .btn-outline) {
+    background: #FFFFFF !important; color: var(--primary) !important; border: 1.5px solid var(--primary) !important;
+    border-radius: var(--radius-button); transition: background-color .18s ease, box-shadow .18s ease;
+}
+html body :is(.button-outline, .button-secondary, .btn-secondary, .btn-outline):hover {
+    background: var(--brand-tint-50) !important; box-shadow: 0 6px 16px rgba(100,160,200,.18);
+}
+html body :is(button, .button, a.button):focus-visible { outline: none; box-shadow: var(--brand-focus) !important; }
+
+/* 8. FORMS ------------------------------------------------------------------ */
+html body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea) {
+    background-color: #FFFFFF;
+    border-color: var(--glass-border);
+    color: var(--text-primary);
+}
+html body :is(input, select, textarea):focus { border-color: var(--primary) !important; box-shadow: 0 0 0 3px rgba(80,11,21,.14) !important; outline: none; }
+html body :is(input, select, textarea)::placeholder { color: var(--text-secondary); opacity: 1; }
+html body :is(input[type="checkbox"], input[type="radio"]) { accent-color: var(--primary); }
+
+/* 9. TABLES ----------------------------------------------------------------- */
+html body table:not(.cm-raw) { background: #FFFFFF; }
+html body table:not(.cm-raw) thead th { background: var(--brand-tint-100) !important; color: var(--text-primary); border-bottom: 1px solid var(--glass-border) !important; }
+html body table:not(.cm-raw) td { border-bottom-color: var(--glass-border); }
+html body table:not(.cm-raw) tbody tr:hover > td { background: var(--brand-tint-50) !important; }
+
+/* 10. DIALOGS, DROPDOWNS, ALERTS, EMPTY STATES ------------------------------ */
+html body dialog, html body :is(.admin-account-dropdown, .tov-menu-list, .cm-notif-panel, .admin-search-results, .shell-search-results) {
+    background: rgba(255,255,255,.96) !important; border: 1px solid var(--glass-border) !important;
+    box-shadow: var(--brand-shadow-2) !important;
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+html body dialog { border-radius: var(--radius-card); color: var(--text-primary); }
+html body dialog::backdrop { background: rgba(36,21,24,.32); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px); }
+html body :is(.services-notice, .form-message.is-error) { border-radius: 10px; }
+html body :is(.peer-empty, .review-empty-state, .certificate-empty-state, .tov-empty, .adash-empty) {
+    background: var(--surface); border: 1px dashed var(--brand-line-strong); border-radius: var(--radius-card); color: var(--text-secondary);
+}
+
+/* 11. FOOTER ---------------------------------------------------------------- */
+html body .workspace-app-footer { background: rgba(255,255,255,.7); border-top: 1px solid var(--glass-border); }
+
+@media (prefers-reduced-motion: reduce) {
+    html body * { transition: none !important; }
+}
+
+/* 12. SIDEBAR CONTROLS ON BURGUNDY ------------------------------------------ */
+html body .workspace-sidebar .shell-rail-toggle {
+    background: rgba(255,255,255,.12) !important; color: #FFFFFF !important; border: 1px solid rgba(255,255,255,.24) !important;
+}
+html body .workspace-sidebar .shell-rail-toggle:hover { background: rgba(255,255,255,.2) !important; }
+html body .workspace-sidebar :is(.cm-guide-launcher, .sidebar-bottom button, .sidebar-bottom .button) {
+    background: transparent !important; color: #FFFFFF !important; border-color: transparent !important; box-shadow: none !important;
+}
+html body .workspace-sidebar :is(.cm-guide-launcher, .sidebar-bottom button):hover { background: rgba(255,255,255,.08) !important; }
+
+/* 13. LANDING: no solid blue bands; white sections with a soft corner reflection */
+html body :is(.hc-blue, .hc-closing) {
+    background: radial-gradient(ellipse at 95% 0%, rgba(181,221,245,0.28), transparent 45%),
+                radial-gradient(ellipse at 0% 100%, rgba(216,238,252,0.30), transparent 40%),
+                linear-gradient(180deg, #FFFFFF, var(--surface)) !important;
+}
+
+/* =========================================================================
+   14. ONE SHADE DARKER (2026-12-08) — same darker palette as the homepage.
+   Overrides only colours defined above; layout is untouched.
+   To undo: delete everything from this comment to the end of the file.
+   ========================================================================= */
+:root,
+html[data-theme="dark"] {
+    --primary: #3F0810;          /* was #500B15 */
+    --primary-dark: #28040A;     /* was #350609 */
+    --primary-hover: #5A0F1D;    /* was #701525 */
+    --background: #EEF4F9;       /* was #FFFFFF */
+    --surface: #E3EDF5;          /* was #F8FBFF */
+    --baby-blue: #9CCBEA;        /* was #B5DDF5 */
+    --baby-blue-light: #C6E2F5;  /* was #D8EEFC */
+    --glass-border: #C2D9EA;     /* was #D6E8F5 */
+    --text-primary: #1A0E10;     /* was #241518 */
+    --text-secondary: #545D69;   /* was #68717D */
+    --glass-white: rgba(246,250,253,0.80);
+    --blue-reflection: rgba(156,203,234,0.38);
+    --glass-shadow: 0 8px 30px rgba(70,125,165,0.16);
+    --brand-line-strong: #A6C6DD;
+    --brand-tint-50: #E8F1F8;
+    --brand-tint-100: #DCEAF5;
+    --brand-shadow-1: 0 1px 2px rgba(70,125,165,.14), 0 8px 30px rgba(70,125,165,.16);
+    --brand-shadow-2: 0 2px 8px rgba(70,125,165,.18), 0 18px 44px rgba(70,125,165,.24);
+    --brand-focus: 0 0 0 3px #EEF4F9, 0 0 0 5px var(--primary);
+    --brand-page: radial-gradient(ellipse at 95% 5%, rgba(156,203,234,0.34), transparent 35%),
+                  radial-gradient(ellipse at 10% 95%, rgba(198,226,245,0.30), transparent 30%),
+                  #EEF4F9;
+    --brand-glass: linear-gradient(135deg, rgba(246,250,253,0.96), rgba(234,242,248,0.88), rgba(198,226,245,0.45));
+    --brand-sidebar: linear-gradient(180deg, #28040A 0%, #3F0810 100%);
+    --cm-card-dark: #F6FAFD;     /* card / panel paper (was pure white) */
+    --color-page: var(--baby-blue-light);
+    --color-surface: var(--cm-card-dark);
+    --color-action: var(--primary);
+    --color-text-muted: var(--text-secondary);
+    --color-line: var(--glass-border);
+    --color-line-strong: var(--brand-line-strong);
+    --color-action-soft: var(--brand-tint-50);
+    --page-bg: #EEF4F9;
+    --surface-bg: var(--cm-card-dark);
+    --surface-alt: var(--surface);
+    --text-color: var(--text-primary);
+    --text-muted: var(--text-secondary);
+    --line-color: var(--brand-line-strong);
+    --action-bg: var(--primary);
+    --sage: var(--surface);
+    --card: var(--cm-card-dark);
+    --border: var(--glass-border);
+    --muted: var(--text-secondary);
+}
+html body.admin-page, html[data-theme="dark"] body.admin-page,
+html body.company-page, html[data-theme="dark"] body.company-page {
+    --ax-page: var(--baby-blue-light);
+    --ax-surface: var(--cm-card-dark); --ax-input: var(--cm-card-dark);
+    --ax-bg: var(--cm-card-dark); --ax-card: var(--cm-card-dark);
+    --ax-action: var(--primary);
+    --ax-navy-900: var(--primary-dark); --ax-navy-800: var(--primary); --ax-navy-700: var(--primary-hover);
+    --ax-tint-700: var(--primary); --ax-tint-600: var(--primary); --ax-tint-500: var(--primary-hover);
+    --ax-tint-300: var(--baby-blue); --ax-tint-200: var(--baby-blue-light);
+    --ax-tint-100: var(--brand-tint-100); --ax-tint-50: var(--brand-tint-50);
+    --ax-hover: var(--primary-hover);
+    --ax-ink: var(--text-primary); --ax-muted: var(--text-secondary);
+    --ax-line: var(--glass-border); --ax-line-strong: var(--brand-line-strong);
+    --ax-shadow-1: var(--brand-shadow-1); --ax-shadow-2: var(--brand-shadow-2); --ax-focus: var(--brand-focus);
+    --primary: #3F0810; --background: #EEF4F9;
+    --glass-bg: var(--glass-white); --glass-bg-strong: var(--cm-card-dark); --glass-bg-item: var(--cm-card-dark);
+    --glass-border: #C2D9EA; --glass-border-top: var(--cm-card-dark);
+    --glass-sidebar: var(--primary);
+}
+html body.student-shell, html[data-theme="dark"] body.student-shell {
+    --sx-page: var(--baby-blue-light);
+    --sx-surface: var(--cm-card-dark); --sx-input: var(--cm-card-dark);
+    --sx-bg: var(--cm-card-dark); --sx-card: var(--cm-card-dark);
+    --sx-action: var(--primary);
+    --sx-navy-900: var(--primary-dark); --sx-navy-800: var(--primary); --sx-navy-700: var(--primary-hover);
+    --sx-purple-700: var(--primary); --sx-purple-600: var(--primary); --sx-purple-500: var(--primary-hover);
+    --sx-purple-300: var(--baby-blue); --sx-purple-200: var(--baby-blue-light);
+    --sx-purple-100: var(--brand-tint-100); --sx-purple-50: var(--brand-tint-50);
+    --sx-hover: var(--primary-hover);
+    --sx-ink: var(--text-primary); --sx-muted: var(--text-secondary);
+    --sx-line: var(--glass-border); --sx-line-strong: var(--brand-line-strong);
+    --sx-shadow-1: var(--brand-shadow-1); --sx-shadow-2: var(--brand-shadow-2); --sx-focus: var(--brand-focus);
+    --primary: #3F0810; --background: #EEF4F9;
+    --glass-bg: var(--glass-white); --glass-bg-strong: var(--cm-card-dark); --glass-bg-item: var(--cm-card-dark);
+    --glass-border: #C2D9EA; --glass-border-top: var(--cm-card-dark);
+    --glass-sidebar: var(--primary);
+}
+/* the fixed white pieces above, one shade darker */
+.glass-card,
+html body :is(.dashboard-card, .feature-card, .roadmap-card, .module-card, .step-card, .overview-panel, .overview-stat, .dashboard-stat,
+    .services-panel, .services-card, .peer-panel, .kpi-tile, .community-card, .community-panel, .auth-panel, .admin-quick-card,
+    .admin-overview-card, .admin-company-card, .choice-card, .subscription-plan-card, .preferences-panel, .badge-card, .score-card,
+    .practice-task-card, .session-list-card, .company-panel, .company-stat-card, .company-job-card, .teacher-card, .security-card,
+    .sp-card, .vi-card, .cb-card, .skills-card, .today-card, .question-panel, .course-management-card, .lesson-next-panel,
+    .adash-panel, .adash-stat, .tov-card, .tov-stat, .admin-tutor-stat, .admin-sample-card, .signup-card, .company-assurance-card) {
+    border-color: rgba(194,217,234,0.90);
+    box-shadow: 0 8px 30px rgba(70,125,165,0.16), inset 0 1px 0 rgba(255,255,255,0.80);
+}
+html body .workspace-topbar { background: rgba(240,246,250,.86) !important; box-shadow: 0 4px 20px rgba(70,125,165,.10) !important; }
+html body :is(.admin-topsearch, .workspace-search, .topbar-search) { background: var(--cm-card-dark) !important; box-shadow: 0 2px 10px rgba(70,125,165,.12) !important; }
+html body :is(.admin-help-button, .admin-rail-burger, .cm-notif-button, .notif-bell, .account-pill) { background: var(--cm-card-dark) !important; }
+html body :is(.button-outline, .button-secondary, .btn-secondary, .btn-outline) { background: var(--cm-card-dark) !important; }
+html body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]), select, textarea) { background-color: #FAFCFE; }
+html body table:not(.cm-raw) { background: var(--cm-card-dark); }
+html body dialog, html body :is(.admin-account-dropdown, .tov-menu-list, .cm-notif-panel, .admin-search-results, .shell-search-results) {
+    background: rgba(246,250,253,.97) !important;
+}
+html body .workspace-app-footer { background: rgba(238,244,249,.75); }
+html body :is(.hc-blue, .hc-closing) {
+    background: radial-gradient(ellipse at 95% 0%, rgba(156,203,234,0.36), transparent 45%),
+                radial-gradient(ellipse at 0% 100%, rgba(198,226,245,0.40), transparent 40%),
+                linear-gradient(180deg, #EAF1F7, #DDE9F3) !important;
+}
+
+/* =========================================================================
+   15. CONSISTENT BUTTONS + TABLE PAGER (2026-12-08)
+   One look for every action button: burgundy filled (primary) or burgundy
+   outline (secondary), same corner radius everywhere. Filter chips/tabs keep
+   their pill shape. Also styles the 5-rows pager from js/table-pager.js.
+   To undo: delete everything from this comment to the end of the file.
+   ========================================================================= */
+html body :is(.button-primary, .btn-primary, .button.primary, button.primary, .cta-primary, .adash-btn,
+    .button-outline, .button-secondary, .btn-secondary, .btn-outline, .cl-view):not(.community-welcome-actions *) {
+    border-radius: var(--radius-button) !important;
+}
+/* plain ".button" with no variant looked unstyled (black text on grey) */
+html body button.button:not([class*="button-"]):not([class*="btn"]):not(.hc-light-button):not(.workspace-sidebar *):not(.site-header *) {
+    background: var(--primary) !important; color: #FFFFFF !important; border: 1px solid var(--primary) !important;
+    border-radius: var(--radius-button) !important; box-shadow: 0 6px 16px rgba(63,8,16,.18);
+    justify-self: start; width: auto; padding-inline: 18px;
+}
+html body button.button:not([class*="button-"]):not([class*="btn"]):not(.hc-light-button):not(.workspace-sidebar *):not(.site-header *):hover {
+    background: var(--primary-hover) !important; border-color: var(--primary-hover) !important;
+}
+/* icon buttons in the top bar: brand colour, not black */
+html body :is(.admin-rail-burger, .admin-help-button, .cm-notif-button, .notif-bell) { color: var(--primary) !important; }
+/* filled filter chips / tabs use the same burgundy as buttons */
+html body :is(.teacher-filter-btn.active, .session-tab.active, .session-tab[aria-selected="true"]) {
+    background: var(--primary) !important; border-color: var(--primary) !important; color: #FFFFFF !important;
+}
+/* compact-list controls on the darker paper */
+html body :is(.cl-view, .cl-page) { background: var(--cm-card-dark, #F6FAFD) !important; }
+html body .cl-page.is-current { background: var(--primary) !important; color: #FFFFFF !important; border-color: var(--primary) !important; }
+html body .cl-view { color: var(--primary) !important; border-color: var(--primary) !important; }
+
+/* table pager */
+html body tr[data-tp-off] { display: none !important; }
+.tp-pager { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 14px 0 4px; }
+.tp-pager[hidden] { display: none !important; }
+.tp-count { margin: 0; color: var(--text-secondary); font-size: .88rem; }
+.tp-buttons { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.tp-page {
+    min-width: 36px; height: 36px; padding: 0 12px; border: 1px solid var(--glass-border); border-radius: var(--radius-button);
+    background: var(--cm-card-dark, #F6FAFD); color: var(--primary); font: inherit; font-weight: 600; font-size: .85rem; cursor: pointer;
+    transition: background-color .15s ease, border-color .15s ease;
+}
+.tp-page:hover:not(:disabled) { background: var(--brand-tint-100); border-color: var(--brand-line-strong); }
+.tp-page.is-current { background: var(--primary); border-color: var(--primary); color: #FFFFFF; cursor: default; }
+.tp-page:disabled:not(.is-current) { opacity: .45; cursor: default; }
+.tp-page:focus-visible { outline: none; box-shadow: var(--brand-focus); }
+.tp-gap { padding: 0 4px; color: var(--text-secondary); }
+@media (max-width: 600px) { .tp-pager { justify-content: center; } .tp-count { width: 100%; text-align: center; } }
+
+/* =========================================================================
+   16. ADMIN · COMMUNITY GROUPS TABLE (2026-12-08): tidy, professional rows.
+   Status badge and its button sit on one line, numbers are centred,
+   the group name column matches the rest of the row.
+   ========================================================================= */
+html body.admin-page .community-admin-table { table-layout: auto; width: 100%; }
+html body.admin-page .community-admin-table thead th { font-size: 13px; letter-spacing: .01em; color: var(--text-primary); }
+html body.admin-page .community-admin-table tbody th[scope="row"] {
+    background: transparent !important; font-weight: 700; color: var(--text-primary); white-space: nowrap;
+}
+html body.admin-page .community-admin-table tbody tr:hover > :is(th, td) { background: var(--brand-tint-50) !important; }
+html body.admin-page .community-admin-table :is(td, th) { vertical-align: middle; }
+/* the 4th column onward are counts */
+html body.admin-page .community-admin-table :is(thead th, tbody td):nth-child(n+4) { text-align: center; padding-inline: 8px; width: 1%; white-space: nowrap; }
+/* access cell: badge + action on one line, same size on every row */
+html body.admin-page .community-admin-table td:has(> .community-badge) { white-space: nowrap; }
+html body.admin-page .community-admin-table td > .community-badge {
+    min-width: 132px; justify-content: center; vertical-align: middle; padding: 5px 12px; font-size: 12px;
+}
+html body.admin-page .community-admin-table td > .button {
+    margin: 0 0 0 10px !important; vertical-align: middle; min-width: 132px; min-height: 32px !important; height: 32px;
+    padding: 0 14px !important; font-size: 12.5px !important; border-radius: var(--radius-button) !important;
+    display: inline-flex; align-items: center; justify-content: center;
+}
+html body.admin-page .community-admin-table td > .community-storage-note { display: block; margin-top: 6px; white-space: normal; color: var(--text-secondary); font-size: 12px; }
+html body.admin-page .community-admin-table tbody tr { height: 60px; }
+
+/* 17. LEFTOVER WHITE SURFACES -> card paper (found by a page-by-page scan, 2026-12-08) */
+html body :is(.services-notice.admin-page-info-body, .mentor-demo-notice.admin-page-info-body, .cl-table-wrap, .plan-day, .lesson-output, #program-output) {
+    background-color: var(--cm-card-dark, #F6FAFD) !important;
+}
+html body :is(#company-chat-input, #profile-name, #profile-email, #profile-language, #profile-experience, #profile-goal,
+    #internship-url, #internship-notes, #chat-input) { background-color: #FAFCFE !important; }
+
+/* =========================================================================
+   18. ADMIN CLEAN-UP (2026-12-08): one calm, consistent layout on every admin page.
+   Layout/spacing only; no markup, data or behaviour changes.
+   To undo: delete everything from this comment to the end of the file.
+   ========================================================================= */
+/* one page-title size everywhere (some pages were 42-48px) */
+html body.admin-page .workspace-main :is(.admin-page-head h1, .adash-head h1, .course-page-heading h1, .tov-head h1) {
+    font-size: 34px !important; line-height: 1.15; letter-spacing: -.01em; margin: 0;
+}
+html body.admin-page .workspace-main :is(.admin-page-head, .adash-head, .course-page-heading, .tov-head) { margin-bottom: 22px !important; }
+/* breadcrumb eyebrows repeat the top-bar breadcrumb */
+html body.admin-page .workspace-main > .tov-crumbs,
+html body.admin-page .course-page-heading .eyebrow { display: none !important; }
+/* the promo card at the bottom of the tutors sidebar */
+html body.admin-page .workspace-sidebar .tov-promo { display: none !important; }
+
+/* even vertical rhythm between blocks */
+html body.admin-page .workspace-main > :is(section, .dashboard-card, .student-stats, .session-stats, .apay-stats, .ins-stats,
+    .community-admin-stats, .tov-stats, .tov-tabs, .community-admin-tabs, .teacher-filter-bar, .booking-toolbar, .apay-filters, .student-lower) {
+    margin-top: 0 !important; margin-bottom: 20px !important;
+}
+
+/* checkboxes: normal size, label beside them */
+html body.admin-page input[type="checkbox"] { width: 18px !important; height: 18px !important; min-width: 18px; margin: 0; flex: none; }
+html body.admin-page .student-test-toggle { display: inline-flex !important; align-items: center; gap: 8px; white-space: nowrap; align-self: end; min-height: 44px; }
+
+/* company page: the loose source notes become one tidy note */
+html body.admin-page .overview-source-note {
+    margin: 0 0 20px !important; padding: 12px 16px; max-width: none; border: 1px solid var(--glass-border); border-radius: 12px;
+    background: var(--cm-card-dark, #F6FAFD); color: var(--text-secondary); font-size: 13.5px; line-height: 1.55;
+}
+
+/* platform sessions: list full width (its table was cut off); quick actions + overview side by side above it */
+html body.admin-page #teacher-main:has(.session-list-card) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; }
+html body.admin-page #teacher-main:has(.session-list-card) > .admin-quick-card { grid-column: 1 !important; grid-row: auto !important; }
+html body.admin-page #teacher-main:has(.session-list-card) > .admin-overview-card { grid-column: 2 !important; grid-row: auto !important; }
+html body.admin-page #teacher-main:has(.session-list-card) > .session-list-card { grid-column: 1 / -1 !important; grid-row: auto !important; }
+
+/* availability: day names were cut ("Monda", "Tuesda") */
+html body.admin-page .teacher-day-row { grid-template-columns: 250px minmax(0, 1fr) !important; align-items: center; }
+html body.admin-page .teacher-day-header { flex-wrap: nowrap; gap: 10px; }
+html body.admin-page .teacher-checkbox-label { flex: none !important; white-space: nowrap; }
+
+/* analytics: cards flow in balanced columns instead of leaving big gaps */
+html body.admin-page .analytics-grid-live { display: block !important; columns: 2 420px; column-gap: 18px; }
+html body.admin-page .analytics-grid-live > * { break-inside: avoid; display: inline-block; width: 100%; margin: 0 0 18px !important; }
+
+/* repeated "Showing N of N" lines when the table already has the pager count */
+html body.admin-page section:has(.tp-pager:not([hidden])) :is(.tov-table-foot, #group-count, #session-count) { display: none !important; }
+
+/* learning-path cards: calmer titles */
+html body.admin-page .module-section :is(h3, .course-card-title) { font-size: 22px !important; line-height: 1.25; }
+
+/* 18b. companies: no empty note bar; the live count is a quiet line, not a box; tidy "Show test accounts" */
+html body.admin-page .overview-source-note:empty { display: none !important; }
+html body.admin-page #admin-companies-content > .overview-source-note:first-child {
+    border: 0; background: none; padding: 0 2px; margin: -6px 0 16px !important; font-weight: 600; color: var(--text-secondary);
+}
+html body.admin-page .admin-company-toolbar > div:has(> input[type="checkbox"]) {
+    display: flex !important; flex-direction: row-reverse; align-items: center; justify-content: flex-end; gap: 8px; align-self: end; min-height: 46px; white-space: nowrap;
+}
+html body.admin-page .admin-company-toolbar > div:has(> input[type="checkbox"]) > label { margin: 0 !important; }
+
+/* =========================================================================
+   19. STUDENT CLEAN-UP (2026-12-08): the student pages read as one calm product.
+   One title size, no shouty kicker lines above titles, buttons only as wide as
+   their label, readable reply boxes. Undo: delete this section.
+   ========================================================================= */
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) main h1 {
+    font-size: 36px !important; line-height: 1.15 !important; letter-spacing: -0.01em !important; margin-bottom: 8px !important;
+}
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) main .community-header-text h1 { font-size: 40px !important; }
+/* the little uppercase kicker above most titles repeats the breadcrumb: hide it (the dashboard date stays) */
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) main p.eyebrow:has(+ h1),
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) main p.eyebrow:has(+ :is(.lp-title-row, .pg-title-row, .cb-title-row, .vi-title-row, .pf-title-row)),
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) main .services-heading > p.eyebrow:first-child { display: none !important; }
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) main :is(.lp-title-row, .pg-title-row, .cb-title-row, .vi-title-row, .pf-title-row) { align-items: center; gap: 14px; }
+
+/* buttons that stretched across a whole card: back to label width */
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) main :is(section.dashboard-card, .pg-acc-body, article.services-card) > a.button,
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) main a.button[href*="service-draft.html"],
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) main a[href*="company-login.html"] {
+    display: inline-flex !important; width: auto !important; max-width: max-content; justify-self: start; align-self: flex-start; margin-right: 10px;
+}
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) main a[href*="company-login.html"]:not(.button) {
+    align-items: center; min-height: 44px; padding: 0 20px; border: 1.5px solid var(--primary, #3F0810); border-radius: var(--radius-button, 12px);
+    color: var(--primary, #3F0810); font-weight: 700; text-decoration: none;
+}
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) main a.module-back { display: inline-flex !important; width: auto !important; }
+
+/* company inbox: the reply box was squeezed to a few characters */
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) .services-panel > form { display: grid !important; grid-template-columns: 1fr; gap: 8px; margin-top: 14px; }
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) .services-panel > form textarea { width: 100% !important; min-height: 84px; }
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) .services-panel > form button { justify-self: start; width: auto !important; }
+
+/* study plan: the minutes box was too narrow for its number */
+#plan-minutes { min-width: 80px; }
+
+/* calm vertical rhythm between the main blocks */
+:is(body.student-ui, body.student-premium, body.services-page, body.workspace-page:has(.cb-title-row)) main.workspace-main > :is(section, .dashboard-card, .services-panel, header) { margin-bottom: 20px; }
+
+/* dashboard: the getting-started steps sit in even rows (3 + 3, not 4 + 2); the bottom shortcut tiles
+   repeated the sidebar links and the one-line footnote repeated the footer: both hidden */
+body.student-premium .sp-checklist-steps { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+@media (max-width: 900px) { body.student-premium .sp-checklist-steps { grid-template-columns: 1fr !important; } }
+body.student-premium nav.sp-links, body.student-premium #dashboard-provenance { display: none !important; }
+
+/* =========================================================================
+   20. COMPANY CLEAN-UP (2026-12-08): same calm layout as the admin and student pages.
+   Undo: delete this section.
+   ========================================================================= */
+body.company-page main h1 { font-size: 36px !important; line-height: 1.15 !important; letter-spacing: -0.01em !important; margin-bottom: 8px !important; }
+/* uppercase kicker lines above titles and section titles: hidden (the welcome banner keeps its tags) */
+body.company-page main p.eyebrow:has(+ :is(h1, h2)):not(:has(+ #company-greeting)),
+body.company-page main .company-assurance-card > p.eyebrow { display: none !important; }
+/* "Company Profile" was listed twice in the sidebar: keep the one under Account */
+body.company-page .workspace-sidebar .sidebar-bottom a[href*="company-profile"] { display: none !important; }
+
+/* postings: two wider cards per row so the three card buttons sit on one line instead of a stack */
+body.company-page #company-jobs-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr)) !important; }
+body.company-page .company-job-card .teacher-card-actions { flex-wrap: wrap; gap: 10px; align-items: center; }
+body.company-page .company-job-card .teacher-card-actions :is(a, button) { width: auto !important; margin: 0 !important; }
+
+/* applications: the training-review buttons touched each other; the panel padding was oversized */
+body.company-page .company-app-card > section.services-panel { display: flex !important; flex-wrap: wrap; align-items: center; gap: 10px; padding: 18px 20px !important; margin-top: 14px; }
+body.company-page .company-app-card > section.services-panel > :not(a):not(button) { flex: 1 0 100%; margin: 0 !important; }
+body.company-page .company-app-card > section.services-panel > h2 { font-size: 18px !important; }
+body.company-page .company-app-card > section.services-panel > :is(a, button) { margin: 0 !important; width: auto !important; }
+
+/* dashboard: the assurance tick sat on top of the card title */
+body.company-page .company-assurance-card { position: relative; }
+body.company-page .company-assurance-card > .company-assurance-icon { position: static !important; display: inline-flex; margin-bottom: 8px; }
+
+/* talent: the empty message spans the list instead of a small box in the corner */
+body.company-page main .services-empty, body.company-page main [class*="empty"]:only-child { grid-column: 1 / -1; }
+
+/* messages + every page: room under the content so the floating "Ask CodeMentor" button never covers "Send" */
+body.company-page main.workspace-main { padding-bottom: 88px !important; }

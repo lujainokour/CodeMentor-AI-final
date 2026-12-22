@@ -1,0 +1,189 @@
+{
+ "python": {
+  "levels": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6
+  ],
+  "lessons": [
+   "variables",
+   "data-types",
+   "input-output",
+   "numbers",
+   "conditions",
+   "boolean-logic",
+   "for-loops",
+   "while-loops",
+   "functions",
+   "lists",
+   "dictionaries",
+   "problem-solving",
+   "string-methods",
+   "exceptions",
+   "text-files",
+   "json-data",
+   "classes",
+   "modules",
+   "sets-tuples",
+   "testing",
+   "complexity",
+   "comprehensions",
+   "generators",
+   "binary-search-topic"
+  ],
+  "tasks": [
+   "student-profile",
+   "receipt",
+   "grade-checker",
+   "sum-numbers",
+   "list-summary",
+   "task-manager",
+   "safe-average",
+   "word-frequency",
+   "bank-account",
+   "unique-values",
+   "binary-search",
+   "record-summary"
+  ]
+ },
+ "javascript": {
+  "levels": [
+   1,
+   2,
+   3
+  ],
+  "lessons": [
+   "variables",
+   "data-types",
+   "input-output",
+   "numbers",
+   "conditions",
+   "boolean-logic",
+   "for-loops",
+   "while-loops",
+   "functions",
+   "lists",
+   "dictionaries",
+   "problem-solving"
+  ],
+  "tasks": [
+   "student-profile",
+   "receipt",
+   "grade-checker",
+   "sum-numbers",
+   "list-summary",
+   "task-manager"
+  ]
+ },
+ "java": {
+  "levels": [
+   1,
+   2,
+   3
+  ],
+  "lessons": [
+   "variables",
+   "input-output",
+   "numbers",
+   "conditions",
+   "boolean-logic",
+   "switch",
+   "for-loops",
+   "while-loops",
+   "methods",
+   "arrays",
+   "lists",
+   "maps"
+  ],
+  "tasks": []
+ },
+ "csharp": {
+  "levels": [
+   1,
+   2,
+   3
+  ],
+  "lessons": [
+   "variables",
+   "input-output",
+   "numbers",
+   "conditions",
+   "boolean-logic",
+   "switch",
+   "for-loops",
+   "while-loops",
+   "methods",
+   "arrays",
+   "lists",
+   "dictionaries"
+  ],
+  "tasks": [
+   "student-profile",
+   "number-summary",
+   "task-manager"
+  ]
+ },
+ "cpp": {
+  "levels": [
+   1
+  ],
+  "lessons": [
+   "variables",
+   "input-output",
+   "numbers",
+   "conditions"
+  ],
+  "tasks": []
+ },
+ "typescript": {
+  "levels": [
+   1
+  ],
+  "lessons": [
+   "variables",
+   "functions",
+   "numbers",
+   "conditions"
+  ],
+  "tasks": []
+ },
+ "c": {
+  "levels": [
+   1
+  ],
+  "lessons": [
+   "variables",
+   "input-output",
+   "numbers",
+   "conditions"
+  ],
+  "tasks": []
+ },
+ "php": {
+  "levels": [
+   1
+  ],
+  "lessons": [
+   "variables",
+   "input-output",
+   "numbers",
+   "conditions"
+  ],
+  "tasks": []
+ },
+ "ruby": {
+  "levels": [
+   1
+  ],
+  "lessons": [
+   "variables",
+   "input-output",
+   "numbers",
+   "conditions"
+  ],
+  "tasks": []
+ }
+}

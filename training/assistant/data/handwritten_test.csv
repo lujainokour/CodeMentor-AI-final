@@ -1,0 +1,100 @@
+text,intent,error_type
+"what's a variable actually",concept,
+"can u explain what a for loop does",concept,
+"difference between list and tuple?",concept,
+"why is my python saying IndentationError: expected an indented block",error,indentation
+"when do I use while instead of for",concept,
+"what is a class in java",concept,
+"I don't get recursion at all",concept,
+"explain inheritance like I'm 10",concept,
+"what does return do in a function",concept,
+"how do arrays work in c#",concept,
+"what is an f-string",concept,
+"what is the == operator",concept,
+"شو الفرق بين = و ==",concept,
+"شو يعني دالة",concept,
+"اشرحيلي الحلقات",concept,
+"مش فاهمة الـ list",concept,
+"كيف بتشتغل if",concept,
+"شو هو الكلاس",concept,
+"شو يعني متغير ببايثون",concept,
+"ما هي المصفوفة",concept,
+"ممكن مثال على dictionary",concept,
+"what is a constructor",concept,
+"how do I read input from the user",concept,
+"what are boolean values",concept,
+"is javascript the same as java",concept,
+"TypeError: can only concatenate str (not ""int"") to str",error,type
+"NameError: name 'x' is not defined",error,name
+"I keep getting IndexError list index out of range",error,index
+"ZeroDivisionError when I calculate the average",error,zero_division
+"my loop is infinite and the page freezes",error,logic
+"Cannot read properties of undefined (reading 'push')",error,null_reference
+"java.lang.NullPointerException at Main.main",error,null_reference
+"ValueError: invalid literal for int() with base 10: 'ten'",error,value_format
+"SyntaxError: expected ':' after if",error,syntax
+"error CS0103: The name 'sum' does not exist in the current context",error,name
+"ModuleNotFoundError: No module named 'pandas'",error,import_module
+"my program prints 0 instead of the total",error,logic
+"KeyError: 'email'",error,index
+"System.FormatException: Input string was not in a correct format",error,value_format
+"Uncaught ReferenceError: total is not defined",error,name
+"error: ';' expected in java",error,syntax
+"TabError inconsistent use of tabs",error,indentation
+"طلعلي IndentationError ليش",error,indentation
+"عندي خطأ NameError",error,name
+"البرنامج بطبع رقم غلط وما في ايرور",error,logic
+"الحلقة عندي ما بتوقف",error,logic
+"ليش بطلع TypeError لما اجمع رقم مع نص",error,type
+"طلعلي ZeroDivisionError",error,zero_division
+"شو يعني list index out of range",error,index
+"AttributeError: 'NoneType' object has no attribute 'split'",error,null_reference
+"the function returns None and I don't know why",error,null_reference
+"IndexError: string index out of range",error,index
+"parseInt gives NaN",error,value_format
+"Error: Cannot find module 'lodash'",error,import_module
+"i'm stuck on the grade checker task",hint,
+"can I have a hint for this one",hint,
+"no idea how to begin",hint,
+"what's the next step here",hint,
+"please just write the solution",hint,
+"give me the full code",hint,
+"my tests fail and I don't know what to check",hint,
+"help me with the receipt exercise",hint,
+"I need a tiny tip, not the answer",hint,
+"how should I think about this problem",hint,
+"علقت",hint,
+"عطيني hint صغير",hint,
+"مش عارفة شو أعمل بهاد التمرين",hint,
+"حلّيلي السؤال",hint,
+"بدي الكود جاهز",hint,
+"وين أبلش بالتمرين",hint,
+"how far am I in the python course",progress,
+"what lesson should I do now",progress,
+"show me my scores",progress,
+"which topics am I weak at",progress,
+"did I finish level 1",progress,
+"how many lessons left",progress,
+"what's my progress this week",progress,
+"قديش خلصت دروس",progress,
+"شو مستواي هلأ",progress,
+"شو الدرس اللي بعده",progress,
+"وين وقفت آخر مرة",progress,
+"شو لازم أراجع",progress,
+"كيف تقدمي بالكورس",progress,
+"tell me something funny",off_topic,
+"what's 2 + 2 in real life lol",off_topic,
+"who is the best football player",off_topic,
+"write me an essay about climate change",off_topic,
+"what should I eat tonight",off_topic,
+"hello there",off_topic,
+"thank you!",off_topic,
+"are you human",off_topic,
+"what's the weather in amman",off_topic,
+"شو أخبارك",off_topic,
+"احكيلي قصة",off_topic,
+"كيف الجو اليوم",off_topic,
+"مين أحسن لاعب",off_topic,
+"شكراً كتير",off_topic,
+"اكتبلي رسالة لصاحبتي",off_topic,
+"recommend me a netflix series",off_topic,

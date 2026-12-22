@@ -1,0 +1,116 @@
+/* Home page journey: "the climb". Burgundy section, light text, ice-blue and gold light. */
+html body.home-page .climb {
+    --c-ink: #FFF4F5;
+    --c-soft: rgba(255, 236, 239, .78);
+    --c-ice: #BCDDF3;
+    --c-gold: #F1D9A8;
+    background:
+        radial-gradient(ellipse at 85% 10%, rgba(188, 221, 243, .10), transparent 50%),
+        radial-gradient(ellipse at 5% 90%, rgba(241, 217, 168, .08), transparent 45%),
+        linear-gradient(180deg, #3F0810, #2C050B) !important;
+    color: var(--c-ink);
+}
+.climb-grid { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+.climb-intro { position: sticky; top: 120px; }
+
+/* Text on burgundy must be light: the site's global heading colour is dark burgundy. */
+html body.home-page .climb .climb-title {
+    margin: 26px 0 20px; font-size: clamp(40px, 5.2vw, 68px); line-height: 1.02; letter-spacing: -.03em; font-weight: 800;
+    color: var(--c-ink) !important;
+}
+html body.home-page .climb .climb-title span { color: var(--c-ice) !important; }
+html body.home-page .climb .hc-section-label { color: var(--c-ink) !important; }
+.climb-lead { margin: 0 0 30px; max-width: 30ch; font-size: 19px; line-height: 1.6; color: var(--c-soft); }
+
+.climb-meter { display: flex; align-items: baseline; gap: 8px; margin-bottom: 30px; font-variant-numeric: tabular-nums; }
+.climb-meter-now { font-size: 46px; font-weight: 800; line-height: 1; color: var(--c-gold); }
+.climb-meter-of { font-size: 18px; font-weight: 700; color: var(--c-soft); }
+.climb-meter-bar { flex: 0 0 140px; height: 4px; margin-inline-start: 14px; border-radius: 4px; background: rgba(255,255,255,.16); overflow: hidden; align-self: center; }
+.climb-meter-bar i { display: block; height: 100%; width: 25%; border-radius: inherit; background: linear-gradient(90deg, var(--c-ice), var(--c-gold)); transition: width .5s cubic-bezier(.2,.8,.2,1); }
+
+html body.home-page .climb .climb-start {
+    display: inline-flex; align-items: center; gap: 10px; padding: 16px 26px; border-radius: 999px;
+    background: var(--c-ice); color: #3F0810 !important; font-weight: 800; text-decoration: none;
+    box-shadow: 0 14px 30px -14px rgba(188, 221, 243, .7);
+    transition: transform .2s, box-shadow .2s, background .2s;
+}
+html body.home-page .climb .climb-start:hover { background: #D3E9F8; transform: translateY(-2px); }
+html body.home-page .climb .climb-start:focus-visible { outline: 3px solid var(--c-gold); outline-offset: 3px; }
+
+/* The rail */
+.climb-track { --p: 1; position: relative; list-style: none; margin: 0; padding: 6px 0 6px 76px; }
+.climb-track::before, .climb-track::after { content: ""; position: absolute; left: 25px; top: 30px; width: 2px; border-radius: 2px; }
+.climb-track::before { bottom: 30px; background: rgba(255, 255, 255, .16); }
+.climb-track::after {
+    height: calc((100% - 60px) * var(--p));
+    background: linear-gradient(180deg, var(--c-ice), var(--c-gold));
+    box-shadow: 0 0 14px rgba(241, 217, 168, .55);
+}
+
+.climb-step { position: relative; margin-bottom: 26px; }
+.climb-step:last-child { margin-bottom: 0; }
+.climb-dot {
+    position: absolute; left: -76px; top: 22px; z-index: 1;
+    display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
+    background: #3F0810; border: 2px solid rgba(255, 255, 255, .5);
+    font-weight: 800; font-size: 15px; color: var(--c-ink);
+    transition: background .4s, border-color .4s, color .4s, box-shadow .4s;
+}
+.climb-card {
+    padding: 24px 26px 26px; border-radius: 22px;
+    background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .14);
+    transition: opacity .5s, transform .5s cubic-bezier(.2,.8,.2,1), background .4s, border-color .4s, box-shadow .4s;
+}
+html body.home-page .climb .climb-card h3 { margin: 18px 0 8px; font-size: 26px; font-weight: 800; color: var(--c-ink) !important; }
+html body.home-page .climb .climb-card p { margin: 0; font-size: 17px; line-height: 1.55; color: var(--c-soft) !important; }
+
+/* Scroll states (only once the script runs) */
+.climb-live .climb-step:not(.is-lit) .climb-card { opacity: .42; transform: translateX(14px); }
+.climb-live .climb-step.is-lit .climb-dot { background: var(--c-ice); border-color: var(--c-ice); color: #3F0810; }
+.climb-live .climb-step.is-active .climb-dot { box-shadow: 0 0 0 8px rgba(188, 221, 243, .16), 0 0 26px rgba(188, 221, 243, .5); }
+.climb-live .climb-step.is-done .climb-dot { background: var(--c-gold); border-color: var(--c-gold); }
+.climb-live .climb-step.is-active .climb-card {
+    background: rgba(255, 255, 255, .1); border-color: rgba(188, 221, 243, .55);
+    box-shadow: 0 24px 50px -28px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255,255,255,.08);
+}
+
+/* Small illustrations, one per step */
+.climb-art { min-height: 96px; border-radius: 16px; padding: 16px; background: rgba(20, 2, 5, .45); border: 1px solid rgba(255,255,255,.08); }
+.climb-art-personal { display: flex; flex-wrap: wrap; gap: 8px; align-content: center; }
+.climb-art .chip { padding: 7px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; color: var(--c-soft); border: 1px solid rgba(255,255,255,.22); }
+.climb-art .chip.on { background: var(--c-ice); border-color: var(--c-ice); color: #3F0810; }
+.climb-art-level { display: flex; align-items: center; gap: 18px; }
+.climb-art .gauge {
+    position: relative; width: 64px; height: 64px; border-radius: 50%; flex: 0 0 auto;
+    background: conic-gradient(var(--c-gold) 0 40%, rgba(255,255,255,.14) 40% 100%);
+}
+.climb-art .gauge i { position: absolute; inset: 9px; border-radius: 50%; background: #2A0509; }
+.climb-art .gauge-label { font-size: 22px; font-weight: 800; color: var(--c-ink); }
+.climb-art .gauge-label small { display: block; font-size: 13px; font-weight: 600; color: var(--c-soft); }
+.climb-art-skills { display: grid; gap: 4px; align-content: center; }
+.climb-art-skills code { font: 15px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: #F6E7CF; background: none; padding: 0; }
+.climb-art-skills b { color: var(--c-ice); font-weight: 700; }
+.climb-art-skills em { color: #9BE3B5; font-style: normal; font-weight: 800; }
+.climb-art-project { position: relative; display: grid; grid-template-rows: auto 1fr; gap: 10px; }
+.climb-art .win { display: flex; gap: 6px; }
+.climb-art .win i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.3); }
+.climb-art .win i:first-child { background: #E98A96; }
+.climb-art .win-body { display: grid; gap: 8px; }
+.climb-art .win-body span { height: 8px; border-radius: 4px; background: rgba(255,255,255,.18); }
+.climb-art .win-body span.short { width: 55%; }
+.climb-art .badge {
+    position: absolute; right: 14px; bottom: 14px; padding: 7px 13px; border-radius: 999px;
+    background: var(--c-gold); color: #3F0810; font-size: 13px; font-weight: 800;
+}
+
+@media (max-width: 900px) {
+    .climb-grid { grid-template-columns: 1fr; }
+    .climb-intro { position: static; }
+    .climb-track { padding-left: 64px; }
+    .climb-dot { left: -64px; width: 44px; height: 44px; font-size: 13px; }
+    .climb-track::before, .climb-track::after { left: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .climb-card, .climb-dot, .climb-meter-bar i { transition: none; }
+    .climb-live .climb-step:not(.is-lit) .climb-card { opacity: 1; transform: none; }
+}

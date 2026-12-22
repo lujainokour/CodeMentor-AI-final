@@ -1,0 +1,36 @@
+{
+  "note": "Arabic / Jordanian programming words -> English lesson words. Used to search the English lessons with an Arabic question. Keys are normalised the same way as questions (see textnorm.py).",
+  "ar_to_en": {
+    "متغير": "variable variables", "متغيرات": "variable variables", "فاريبل": "variable variables", "قيمه": "value values",
+    "نوع": "type types data", "انواع": "type types data", "بيانات": "data types", "رقم": "number numbers", "ارقام": "numbers", "عدد": "number numbers integer",
+    "نص": "string strings text", "نصوص": "string strings text", "سترنج": "string strings", "حرف": "character string",
+    "شرط": "condition conditions if else", "شروط": "condition conditions if else", "اف": "if condition", "مقارنه": "comparison operators compare",
+    "حلقه": "loop loops for while", "حلقات": "loop loops for while", "لوب": "loop loops for while", "تكرار": "loop loops iteration repeat",
+    "داله": "function functions", "دوال": "function functions", "فنكشن": "function functions", "ميثود": "method methods", "باراميتر": "parameter parameters arguments",
+    "ارجاع": "return", "ريترن": "return",
+    "قائمه": "list lists", "قوائم": "list lists", "ليست": "list lists", "مصفوفه": "array arrays", "مصفوفات": "array arrays", "اراي": "array arrays",
+    "قاموس": "dictionary dict", "ديكشنري": "dictionary dict", "مجموعه": "set collection", "مؤشر": "index", "اندكس": "index",
+    "كلاس": "class classes object", "صنف": "class classes", "اوبجكت": "object objects", "كائن": "object objects", "وراثه": "inheritance extends",
+    "واجهه": "interface interfaces", "انترفيس": "interface interfaces", "كونستركتور": "constructor", "باني": "constructor",
+    "استثناء": "exception exceptions error try catch", "اخطاء": "error errors exceptions", "خطا": "error errors exception", "ايرور": "error errors",
+    "ادخال": "input", "اخراج": "output print", "طباعه": "print output", "انبوت": "input",
+    "ملف": "file files", "ملفات": "file files", "نطاق": "scope", "منطق": "boolean logic", "بوليان": "boolean", "صح": "true boolean", "غلط": "false boolean",
+    "عمليات": "operators operations", "عامل": "operator operators", "جمع": "add sum", "قسمه": "division divide", "باقي": "modulo remainder",
+    "تعليق": "comment comments", "مكتبه": "library module import", "استيراد": "import module", "موديول": "module import",
+    "تنسيق": "format formatting f-string template", "قالب": "template", "جيسون": "json", "اسينك": "async await promise", "بروميس": "promise async",
+    "لامدا": "lambda", "ريكيرجن": "recursion", "استدعاء": "call function", "تعاود": "recursion", "ذاكره": "memory", "مرجع": "reference",
+    "سلسله": "string chain", "ترتيب": "sort sorting", "بحث": "search find", "تحويل": "conversion convert cast", "ثابت": "constant const final",
+    "خاصيه": "property properties attribute", "خصائص": "properties attributes", "تغليف": "encapsulation", "تعدد": "polymorphism", "اشكال": "polymorphism",
+    "جينيريك": "generics generic", "لينك": "linq", "ستريم": "stream streams", "هاش": "hash map dictionary", "ماب": "map dictionary"
+  },
+  "en_terms": [
+    "variables", "data types", "strings", "numbers", "conditions", "if statements", "boolean logic", "for loops", "while loops", "loops", "functions", "parameters",
+    "return values", "lists", "arrays", "dictionaries", "objects", "classes", "inheritance", "interfaces", "exceptions", "try and catch", "input and output",
+    "string formatting", "scope", "recursion", "lambda functions", "modules", "imports", "constructors", "methods", "properties", "generics", "linq", "streams",
+    "async and await", "promises", "json", "sets", "maps", "list comprehensions", "operators", "comparison operators", "constants", "type conversion", "polymorphism",
+    "encapsulation", "null values", "pointers", "file handling", "comments"
+  ],
+  "stopwords": ["what", "whats", "is", "are", "a", "an", "the", "in", "on", "of", "to", "do", "does", "how", "why", "when", "can", "you", "me", "i", "my", "please", "explain", "about", "tell", "show", "give", "example", "work", "works", "use", "using", "with", "and", "or", "it", "this", "that", "python", "javascript", "js", "java", "csharp", "cpp", "typescript", "php", "ruby", "c", "شو", "ايش", "يعني", "هو", "هي", "ما", "كيف", "ليش", "اشرحلي", "اشرحي", "ممكن", "في", "ب", "عن", "على", "من", "بايثون", "جافا", "جافاسكربت"],
+  "ar_prefixes": ["وال", "بال", "فال", "كال", "لل", "ال", "و", "ب", "ل"],
+  "ar_suffixes": ["ات", "ين", "ون", "ها", "ه"]
+}

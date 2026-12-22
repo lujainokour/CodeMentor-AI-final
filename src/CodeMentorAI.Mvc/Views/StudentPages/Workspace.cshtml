@@ -1,0 +1,243 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script>
+    <noscript><meta http-equiv="refresh" content="0;url=../auth/login.html"><style>body{display:none!important}</style></noscript>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Coding Workspace | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css"><link rel="stylesheet" href="../../css/interaction-kit.css"><link rel="stylesheet" href="../../css/coding-workspace.css"><link rel="stylesheet" href="../../css/attempt-assistant.css">
+    <script src="../../js/language-catalog.js" defer></script><script src="../../js/learning-language.js" defer></script><script src="../../js/placement-banks.js" defer></script><script src="../../js/placement-engine.js" defer></script><script src="../../js/placement-store.js" defer></script>
+    <script src="../../js/workspace-shell.js" defer></script><script src="../../js/subscription-store.js" defer></script>
+    <script src="../../js/learning-context.js" defer></script>
+    <script src="../../js/python-runner.js" defer></script><script src="../../js/javascript-worker.js" defer></script><script src="../../js/javascript-runner.js" defer></script>
+    <script src="../../js/python-lessons.js" defer></script><script src="../../js/python-extension.js" defer></script><script src="../../js/curriculum-registry.js" defer></script><script src="../../js/curricula/python.js" defer></script><script src="../../js/curricula/javascript.js" defer></script><script src="../../js/curricula/lessons-only.js" defer></script><script src="../../js/domain/learning.js" defer></script><script src="../../js/data/learning-repository.js" defer></script><script src="../../js/python-curriculum.js" defer></script>
+    <script src="../../js/learning-support.js" defer></script>
+    <script src="../../js/workspace.js" defer></script><script src="../../js/mentor-quick-actions.js" defer></script>
+    <script src="../../js/workspace-completion.js" defer></script>
+    <script src="../../js/workspace-support.js" defer></script>
+    <script src="../../js/interaction-kit.js" defer></script>
+    <script src="../../js/community-ask.js" defer></script>
+    <script src="../../js/community-membership.js" defer></script><script src="../../js/community-store.js" defer></script>
+    <script src="../../js/attempt-assistant.js" defer></script>
+    <link rel="stylesheet" href="../../css/student-redesign.css">
+    <script src="../../js/student-journey.js?v=20261204b" defer></script>
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="coding-page student-ui glass-ui">
+    <a href="#coding-main" class="skip-link">Skip to coding task</a>
+
+
+    <main class="coding-layout" id="coding-main">
+        <div class="coding-work-area">
+        <aside class="coding-task-panel" aria-label="Task instructions">
+            <a href="module.html?level=1" class="coding-level-back" id="task-level-back">Back to this level</a>
+            <p class="eyebrow">LEVEL 01 · OPTIONAL PRACTICE</p>
+            <h1 id="task-title">Coding task</h1>
+            <p id="task-description"></p>
+
+            <h2>Requirements</h2>
+            <ol id="task-requirements"></ol>
+
+            <h2>Example input</h2>
+            <pre class="lesson-output" id="example-input"></pre>
+
+            <h2>Expected output</h2>
+            <pre class="lesson-output" id="expected-output"></pre>
+
+            <details class="coding-completion-help">
+                <summary>How completion works</summary>
+                <p>
+                    Run real Python in your browser. Submit your solution to check several test cases.
+                    Passing all checks saves this task to your progress on this device.
+                </p>
+            </details>
+
+            <details class="task-support" aria-labelledby="task-support-title">
+                <summary id="task-support-title">Hints &amp; explained solution</summary>
+                <p>Reveal one hint at a time, then try your idea in the editor.</p>
+                <ol id="task-hints" class="task-hints" aria-live="polite"></ol>
+                <button type="button" class="button button-outline" id="reveal-hint">Show first hint</button>
+                <p id="solution-help" class="coding-help"></p>
+                <button type="button" class="button button-outline" id="reveal-solution" aria-expanded="false" aria-controls="task-solution" aria-describedby="solution-help" disabled>Show explained solution</button>
+                <div id="task-solution" hidden>
+                    <h3>One possible solution</h3>
+                    <pre class="question-code"><code id="task-solution-code"></code></pre>
+                    <p id="task-solution-explanation"></p>
+                    <p class="coding-help">Close this explanation and try writing your own version before submitting again.</p>
+                </div>
+                <p id="task-support-status" class="form-message" role="status"></p>
+            </details>
+
+            <a href="../../pages/student/mentor.html" class="button button-outline"
+               id="mentor-link">
+                Ask AI study assistant
+            </a>
+        </aside>
+
+        <section class="coding-editor-panel" aria-labelledby="editor-title">
+            <div class="coding-editor-header">
+                <h2 id="editor-title">main.py</h2>
+                <div class="coding-editor-meta"><span class="coding-language">Python</span><span id="draft-status" class="coding-save-status" role="status" aria-live="polite">Loading draft...</span></div>
+            </div>
+
+            <label for="code-editor" class="coding-label">
+                Your solution
+            </label>
+
+            <textarea
+                id="code-editor"
+                class="code-editor"
+                spellcheck="false"
+                autocapitalize="off"
+                autocomplete="off"
+                aria-describedby="editor-help"
+            ></textarea>
+
+            <p id="editor-help" class="coding-help">
+                Write Python code here. Tab inserts four spaces;
+                Escape then Tab moves focus out of the editor.
+            </p>
+
+            <label for="program-input" class="coding-label">
+                Standard input
+            </label>
+
+            <textarea
+                id="program-input"
+                class="program-input"
+                spellcheck="false"
+                placeholder="Enter each input value on a separate line"
+            ></textarea>
+
+            <div class="coding-toolbar">
+                <button type="button" class="button button-outline"
+                        id="save-draft">
+                    Save draft
+                </button>
+
+                <button type="button" class="button button-outline"
+                        id="reset-code">
+                    Reset code
+                </button>
+
+                <button type="button" class="button button-outline"
+                        id="run-code">
+                    Run code
+                </button>
+
+                <button type="button" class="button button-primary"
+                        id="submit-code">
+                    Submit solution
+                </button>
+                <button type="button" class="button button-outline" id="stop-code" hidden>Stop execution</button>
+            </div>
+            <p id="run-submit-help" class="coding-help run-submit-help"></p>
+
+            <p id="workspace-message" class="form-message"
+               role="status" aria-live="polite"></p>
+
+            <section id="attempt-result" class="attempt-result" aria-live="polite" aria-label="Result of your last run or submission" hidden></section>
+
+            <section class="coding-output-panel" aria-labelledby="output-title">
+                <h2 id="output-title">Output</h2>
+                <pre id="program-output">Your program output will appear here after execution.</pre>
+                <a href="../../pages/student/code-review.html"
+   class="dashboard-text-link"
+   id="open-code-review">
+    View code review →
+</a>
+            </section>
+
+            <section id="submission-completion" class="submission-completion" aria-labelledby="submission-completion-title" hidden>
+                <p class="eyebrow">SUBMISSION SAVED</p>
+                <h2 id="submission-completion-title"></h2>
+                <p id="submission-completion-description" role="status" aria-live="polite"></p>
+                <p id="submission-draft-note" class="coding-help"></p>
+                <div class="submission-next-actions">
+                    <a id="submission-certificate-link" href="certificates.html" class="button button-primary">Check Completion badge requirements</a>
+                    <button type="button" id="download-submission" class="button button-outline">Download submitted code (.py)</button>
+                    <a href="dashboard.html" class="button button-outline">Back to dashboard</a>
+                    <a href="../../index.html" class="dashboard-text-link">Go to homepage</a>
+                </div>
+            </section>
+            <p class="coding-help">
+                Python runs on your device using the runtime included with this site. Each run has a five-second execution limit.
+            </p>
+        </section>
+        </div>
+    </main>
+
+    <dialog class="confirmation-dialog" id="reset-dialog"
+            aria-labelledby="reset-title">
+        <h2 id="reset-title">Reset your code?</h2>
+        <p>
+            This replaces your saved solution with the task’s starter code.
+            Your standard input will also be reset.
+        </p>
+
+        <div class="dialog-actions">
+            <button type="button" class="button button-outline"
+                    id="cancel-reset" autofocus>
+                Cancel
+            </button>
+
+            <button type="button" class="button button-primary"
+                    id="confirm-reset">
+                Reset
+            </button>
+        </div>
+    </dialog>
+
+    <aside id="attempt-assistant" class="attempt-assistant" role="dialog" aria-modal="false" aria-labelledby="assistant-title" hidden>
+        <header class="assistant-header">
+            <div>
+                <h2 id="assistant-title" tabindex="-1">CodeMentor · this attempt</h2>
+                <p id="assistant-context" class="assistant-context"></p>
+            </div>
+            <button type="button" class="button button-outline assistant-close" id="assistant-close" aria-label="Close CodeMentor and return to your code">Close</button>
+        </header>
+        <p class="assistant-mode">Prepared analysis from your saved test result and the course lessons. It is not a live AI model, and nothing leaves this browser.</p>
+        <div id="assistant-log" class="assistant-log" aria-live="polite"></div>
+        <div class="assistant-chips" role="group" aria-label="Quick questions">
+            <button type="button" class="button button-outline" data-ask="What does the lesson say about this?">What does the lesson say?</button>
+            <button type="button" class="button button-outline" data-ask="Show a similar example">Show a similar example</button>
+        </div>
+        <form id="assistant-form" class="assistant-form">
+            <label for="assistant-question">Ask about this attempt (English or Arabic)</label>
+            <textarea id="assistant-question" rows="2" maxlength="500" placeholder="e.g. Why is 70 a problem? / ليش 70 مشكلة؟"></textarea>
+            <button type="submit" class="button button-primary">Ask</button>
+        </form>
+        <section class="assistant-community" aria-labelledby="assistant-community-title">
+            <h3 id="assistant-community-title">Still stuck?</h3>
+            <div id="assistant-related"></div>
+            <button type="button" class="button button-outline" id="share-open" aria-expanded="false" aria-controls="share-box">Ask the community about this task</button>
+            <div id="share-box" class="assistant-share" hidden>
+                <label for="share-tried">What I tried</label>
+                <textarea id="share-tried" rows="2" maxlength="600"></textarea>
+                <label class="assistant-check"><input type="checkbox" id="share-include-result"> Include the check result (input, expected, my output or error)</label>
+                <label class="assistant-check"><input type="checkbox" id="share-include-code"> Include my code</label>
+                <p class="assistant-muted">Preview. Nothing is posted until you press Publish in the community.</p>
+                <pre id="share-preview" class="assistant-preview"></pre>
+                <button type="button" class="button button-primary" id="share-continue">Continue to the community</button>
+                <p id="share-status" class="form-message" role="status"></p>
+            </div>
+        </section>
+    </aside>
+
+    <footer class="container onboarding-footer">
+        CodeMentor AI · Frontend coding workspace
+    </footer>
+
+</body>
+</html>
+
+

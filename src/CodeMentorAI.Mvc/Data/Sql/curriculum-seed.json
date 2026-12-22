@@ -1,0 +1,3949 @@
+{
+ "languages": [
+  {
+   "slug": "python",
+   "name": "Python",
+   "description": "Readable programming for scripting, automation and data.",
+   "ready": true
+  },
+  {
+   "slug": "csharp",
+   "name": "C#",
+   "description": "Structured applications with the .NET ecosystem.",
+   "ready": true
+  },
+  {
+   "slug": "cpp",
+   "name": "C++",
+   "description": "Systems programming and performance-oriented applications.",
+   "ready": true
+  },
+  {
+   "slug": "javascript",
+   "name": "JavaScript",
+   "description": "Interactive web experiences and general-purpose scripting.",
+   "ready": true
+  },
+  {
+   "slug": "typescript",
+   "name": "TypeScript",
+   "description": "Typed JavaScript for maintainable applications.",
+   "ready": true
+  },
+  {
+   "slug": "java",
+   "name": "Java",
+   "description": "Object-oriented applications on the Java platform.",
+   "ready": true
+  },
+  {
+   "slug": "c",
+   "name": "C",
+   "description": "Low-level programming and systems foundations.",
+   "ready": true
+  },
+  {
+   "slug": "go",
+   "name": "Go",
+   "description": "Simple, concurrent server and systems applications.",
+   "ready": false
+  },
+  {
+   "slug": "rust",
+   "name": "Rust",
+   "description": "Memory-conscious systems programming.",
+   "ready": false
+  },
+  {
+   "slug": "php",
+   "name": "PHP",
+   "description": "Server-side web application development.",
+   "ready": true
+  },
+  {
+   "slug": "ruby",
+   "name": "Ruby",
+   "description": "Expressive scripting and web applications.",
+   "ready": true
+  },
+  {
+   "slug": "swift",
+   "name": "Swift",
+   "description": "Applications for the Apple platform ecosystem.",
+   "ready": false
+  },
+  {
+   "slug": "kotlin",
+   "name": "Kotlin",
+   "description": "Modern applications on Android and the JVM.",
+   "ready": false
+  }
+ ],
+ "courses": [
+  {
+   "language": "python",
+   "slug": "python-core",
+   "title": "Python learning path",
+   "description": "6 assessed levels from the active application.",
+   "projectTask": "task-manager",
+   "levels": [
+    {
+     "id": 1,
+     "title": "Python Foundations",
+     "description": "Use values, input, output and arithmetic to write small useful programs.",
+     "objectives": [
+      "Give a value a name.",
+      "Different values, different types.",
+      "Let your program communicate.",
+      "Turn input into a calculation."
+     ],
+     "lessons": [
+      {
+       "id": "variables",
+       "title": "Variables and values",
+       "summary": "Learn how a name refers to a value and how that value can change.",
+       "body": "A variable is a name that refers to a value in your program.\n\nUse the equals sign (=) to assign a value. Choose names that describe the data.\n\nAssigning another value to the same name changes what that name refers to.",
+       "exampleCode": "name = \"Lujain\"\nprint(name)\n\nname = \"Loji\"\nprint(name)",
+       "preparedOutput": "Lujain\nLoji",
+       "minutes": 10,
+       "conceptTitle": "Give a value a name.",
+       "check": {
+        "prompt": "What does the second print(name) display?",
+        "code": null,
+        "options": [
+         "Lujain",
+         "Loji",
+         "name"
+        ],
+        "correct": 1,
+        "explanation": "The second assignment makes name refer to \"Loji\"."
+       }
+      },
+      {
+       "id": "data-types",
+       "title": "Data types",
+       "summary": "Recognize the types of common Python values.",
+       "body": "Python values have types. Text uses str, whole numbers use int, and decimal numbers commonly use float.\n\nThe bool type has two values: True and False.\n\nUse type() to inspect the type of a value.",
+       "exampleCode": "name = \"Lujain\"\nage = 21\nheight = 1.64\nis_learning = True\n\nprint(type(age))\nprint(type(is_learning))",
+       "preparedOutput": "<class 'int'>\n<class 'bool'>",
+       "minutes": 10,
+       "conceptTitle": "Different values, different types.",
+       "check": {
+        "prompt": "Which value has the type bool?",
+        "code": null,
+        "options": [
+         "\"True\"",
+         "21",
+         "True"
+        ],
+        "correct": 2,
+        "explanation": "True without quotation marks is a boolean. \"True\" is a string."
+       }
+      },
+      {
+       "id": "input-output",
+       "title": "Input and output",
+       "summary": "Read a value from the user and display a useful message.",
+       "body": "input() reads a line of text and returns it as a string.\n\nprint() displays values. An f-string lets you insert a value inside text using braces.\n\nThe example below assumes the user enters Lujain.",
+       "exampleCode": "name = input()\nprint(f\"Hello, {name}!\")",
+       "preparedOutput": "Hello, Lujain!",
+       "minutes": 10,
+       "conceptTitle": "Let your program communicate.",
+       "check": {
+        "prompt": "What type does input() return?",
+        "code": null,
+        "options": [
+         "str",
+         "int",
+         "bool"
+        ],
+        "correct": 0,
+        "explanation": "input() returns a string, even when the user enters digits."
+       }
+      },
+      {
+       "id": "numbers",
+       "title": "Working with numbers",
+       "summary": "Convert numeric input and calculate a result.",
+       "body": "Convert numeric text using int() for whole numbers or float() for decimal numbers.\n\nUse +, -, * and / for arithmetic. Converting text that is not a valid number raises an error.\n\nThis example uses a price of 2.5 and a quantity of 3. The .2f format displays two decimal places.",
+       "exampleCode": "price = float(input())\nquantity = int(input())\ntotal = price * quantity\n\nprint(f\"Total: {total:.2f}\")",
+       "preparedOutput": "Total: 7.50",
+       "minutes": 15,
+       "conceptTitle": "Turn input into a calculation.",
+       "check": {
+        "prompt": "What is the result of int(\"3\") * 2?",
+        "code": null,
+        "options": [
+         "\"33\"",
+         "6",
+         "An error"
+        ],
+        "correct": 1,
+        "explanation": "int(\"3\") converts the text to the integer 3, and 3 * 2 is 6."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "count = 2\ncount = count + 3\nprint(count)",
+       "options": [
+        "2",
+        "5",
+        "23"
+       ],
+       "correct": 1,
+       "explanation": "The addition creates the integer 5, which is assigned back to count.",
+       "topic": "variables"
+      },
+      {
+       "prompt": "Which value is a float?",
+       "code": "",
+       "options": [
+        "\"2.5\"",
+        "2",
+        "2.5"
+       ],
+       "correct": 2,
+       "explanation": "A decimal number without quotation marks is a float.",
+       "topic": "data-types"
+      },
+      {
+       "prompt": "What is printed for input 4?",
+       "code": "value = input()\nprint(value + \"1\")",
+       "options": [
+        "5",
+        "41",
+        "An error"
+       ],
+       "correct": 1,
+       "explanation": "input returns a string, so + joins the two strings.",
+       "topic": "input-output"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "price = 1.5\nquantity = 2\nprint(f\"{price * quantity:.2f}\")",
+       "options": [
+        "3",
+        "3.00",
+        "1.52"
+       ],
+       "correct": 1,
+       "explanation": "The product is 3.0; .2f displays two decimal places.",
+       "topic": "numbers"
+      }
+     ],
+     "tasks": [
+      {
+       "id": "student-profile",
+       "code": "student-profile",
+       "kind": "Exercise",
+       "order": 1,
+       "title": "Create a student profile",
+       "description": "Create three variables and display a student's details.",
+       "requirements": "1. Set name to \"Lujain\", age to 21 and track to \"Python\".\n2. Print one labeled value per line.\n3. Match the expected output exactly.\n4. Do not print additional text.",
+       "input": "",
+       "output": "Name: Lujain\nAge: 21\nTrack: Python",
+       "starter": "# Create the three variables\n\n# Print the labeled values\n",
+       "solution": "name = \"Lujain\"\nage = 21\ntrack = \"Python\"\n\nprint(f\"Name: {name}\")\nprint(f\"Age: {age}\")\nprint(f\"Track: {track}\")",
+       "explanation": "The variables store three different values. Each f-string adds the required label. Three print calls produce exactly three output lines.",
+       "verify": "\nassert name == \"Lujain\" and age == 21 and track == \"Python\", \"Create the requested variables with the correct values.\"",
+       "tests": [
+        {
+         "input": "",
+         "output": "Name: Lujain\nAge: 21\nTrack: Python"
+        }
+       ],
+       "hints": [
+        "Separate the data from its display: create a name, an age and a track before printing anything.",
+        "Use one print per line. An f-string such as f\"Name: {name}\" inserts the value while keeping the label."
+       ],
+       "topics": [
+        "variables",
+        "input-output"
+       ]
+      },
+      {
+       "id": "receipt",
+       "code": "receipt",
+       "kind": "Exercise",
+       "order": 2,
+       "title": "Build a simple receipt",
+       "description": "Read a price and quantity, then calculate the total.",
+       "requirements": "1. Read the price from the first input line using float(input()).\n2. Read the quantity from the second line using int(input()).\n3. Use input() without prompt text.\n4. Print Total: followed by the result with two decimal places.\n5. Assume the inputs are valid non-negative numbers.",
+       "input": "2.5\n3",
+       "output": "Total: 7.50",
+       "starter": "# Read price and quantity\n\n# Calculate the total\n\n# Print the formatted result\n",
+       "solution": "price = float(input())\nquantity = int(input())\ntotal = price * quantity\nprint(f\"Total: {total:.2f}\")",
+       "explanation": "float preserves decimal prices, while int represents a whole quantity. Multiplication calculates the total for any test input. The format specifier .2f produces the required money format.",
+       "verify": null,
+       "tests": [
+        {
+         "input": "2.5\n3",
+         "output": "Total: 7.50"
+        },
+        {
+         "input": "4\n2",
+         "output": "Total: 8.00"
+        },
+        {
+         "input": "0\n5",
+         "output": "Total: 0.00"
+        },
+        {
+         "input": "1.25\n4",
+         "output": "Total: 5.00"
+        }
+       ],
+       "hints": [
+        "Read the price and quantity separately. input() returns text, so convert both values before multiplying them.",
+        "Use float for the price and int for the quantity. Format the calculated total with :.2f so zero and whole-number totals also show two decimal places."
+       ],
+       "topics": [
+        "numbers",
+        "input-output"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "title": "Logic and Control Flow",
+     "description": "Make decisions and repeat work with conditions and loops.",
+     "objectives": [
+      "Choose a branch with if.",
+      "Combine conditions carefully.",
+      "Repeat work for each value.",
+      "Repeat until a condition changes."
+     ],
+     "lessons": [
+      {
+       "id": "conditions",
+       "title": "Conditions and decisions",
+       "summary": "An if statement runs its indented block only when its condition is true.",
+       "body": "An if statement runs its indented block only when its condition is true.\n\nUse elif for another condition and else for the remaining cases. Python uses indentation to group statements.\n\nCompare values with ==, !=, <, <=, > and >=. The equals sign = assigns a value; == compares two values.",
+       "exampleCode": "score = 72\nif score >= 70:\n    print(\"Passed\")\nelse:\n    print(\"Try again\")",
+       "preparedOutput": "Passed",
+       "minutes": 15,
+       "conceptTitle": "Choose a branch with if.",
+       "check": {
+        "prompt": "What is printed when score is 69?",
+        "code": null,
+        "options": [
+         "Passed",
+         "Try again",
+         "Both messages"
+        ],
+        "correct": 1,
+        "explanation": "69 >= 70 is false, so the else branch runs."
+       }
+      },
+      {
+       "id": "boolean-logic",
+       "title": "Boolean logic",
+       "summary": "Use and when both conditions must be true, or when at least one must be true, and not to reverse a boolean.",
+       "body": "Use and when both conditions must be true, or when at least one must be true, and not to reverse a boolean.\n\nParentheses make combined conditions easier to read. Comparisons are evaluated before and/or.\n\nTest values at the boundaries. A minimum age of 18 includes 18 when you use >=.",
+       "exampleCode": "age = 18\nhas_ticket = True\nprint(age >= 18 and has_ticket)\nprint(not has_ticket)",
+       "preparedOutput": "True\nFalse",
+       "minutes": 15,
+       "conceptTitle": "Combine conditions carefully.",
+       "check": {
+        "prompt": "What does True and False evaluate to?",
+        "code": null,
+        "options": [
+         "True",
+         "False",
+         "None"
+        ],
+        "correct": 1,
+        "explanation": "and is true only when both operands are true."
+       }
+      },
+      {
+       "id": "for-loops",
+       "title": "For loops and ranges",
+       "summary": "A for loop visits each item in a sequence. range(1, 4) produces 1, 2 and 3: the stop value is excluded.",
+       "body": "A for loop visits each item in a sequence. range(1, 4) produces 1, 2 and 3: the stop value is excluded.\n\nPlace repeated statements inside the indented loop body.\n\nAn accumulator starts before the loop and is updated on each iteration. += adds to the existing value.",
+       "exampleCode": "total = 0\nfor number in range(1, 4):\n    total += number\nprint(total)",
+       "preparedOutput": "6",
+       "minutes": 15,
+       "conceptTitle": "Repeat work for each value.",
+       "check": {
+        "prompt": "What does range(1, 4) produce?",
+        "code": null,
+        "options": [
+         "1, 2, 3",
+         "1, 2, 3, 4",
+         "0, 1, 2, 3"
+        ],
+        "correct": 0,
+        "explanation": "The start is included and the stop is excluded."
+       }
+      },
+      {
+       "id": "while-loops",
+       "title": "While loops",
+       "summary": "A while loop repeats while its condition remains true. It can execute zero times.",
+       "body": "A while loop repeats while its condition remains true. It can execute zero times.\n\nUpdate the condition inside the loop so it eventually becomes false. Missing that update often creates an infinite loop.\n\nUse break to exit a loop early. The coding workspace lets you stop a program and enforces a time limit.",
+       "exampleCode": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"Go\")",
+       "preparedOutput": "3\n2\n1\nGo",
+       "minutes": 15,
+       "conceptTitle": "Repeat until a condition changes.",
+       "check": {
+        "prompt": "How many times does the loop body run when count starts at 0?",
+        "code": null,
+        "options": [
+         "0",
+         "1",
+         "Forever"
+        ],
+        "correct": 0,
+        "explanation": "The condition count > 0 is false before the first iteration."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "score = 70\nif score > 70:\n    print(\"A\")\nelse:\n    print(\"B\")",
+       "options": [
+        "A",
+        "B",
+        "A and B"
+       ],
+       "correct": 1,
+       "explanation": "> excludes equality, so 70 > 70 is false.",
+       "topic": "conditions"
+      },
+      {
+       "prompt": "What is the value?",
+       "code": "not (True or False)",
+       "options": [
+        "True",
+        "False",
+        "None"
+       ],
+       "correct": 1,
+       "explanation": "True or False is True, then not reverses it.",
+       "topic": "boolean-logic"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "total = 0\nfor number in range(2, 5):\n    total += number\nprint(total)",
+       "options": [
+        "9",
+        "14",
+        "5"
+       ],
+       "correct": 0,
+       "explanation": "The loop adds 2, 3 and 4.",
+       "topic": "for-loops"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "count = 1\nwhile count < 4:\n    count += 1\nprint(count)",
+       "options": [
+        "3",
+        "4",
+        "5"
+       ],
+       "correct": 1,
+       "explanation": "The last update makes count 4, so the next condition is false.",
+       "topic": "while-loops"
+      }
+     ],
+     "tasks": [
+      {
+       "id": "grade-checker",
+       "code": "grade-checker",
+       "kind": "Exercise",
+       "order": 1,
+       "title": "Check a grade",
+       "description": "Use a condition to classify a score.",
+       "requirements": "1. Read one integer score with input().\n2. Print \"Passed\" for 70 or more; otherwise print \"Try again\".\n3. Do not print input prompts.",
+       "input": "70",
+       "output": "Passed",
+       "starter": "# Read a score and choose a message\n",
+       "solution": "score = int(input())\nif score >= 70:\n    print(\"Passed\")\nelse:\n    print(\"Try again\")",
+       "explanation": "Converting input to an integer allows numeric comparison. The inclusive boundary >= handles 70 correctly. Only one branch runs, so the output contains one message.",
+       "verify": null,
+       "tests": [
+        {
+         "input": "70",
+         "output": "Passed"
+        },
+        {
+         "input": "69",
+         "output": "Try again"
+        },
+        {
+         "input": "0",
+         "output": "Try again"
+        },
+        {
+         "input": "100",
+         "output": "Passed"
+        }
+       ],
+       "hints": [
+        "There are only two outcomes. Use an if branch for scores that pass and an else branch for everything else.",
+        "The pass mark includes 70 itself. Compare using >= rather than >, and print exactly the message requested."
+       ],
+       "topics": [
+        "conditions",
+        "boolean-logic"
+       ]
+      },
+      {
+       "id": "sum-numbers",
+       "code": "sum-numbers",
+       "kind": "Exercise",
+       "order": 2,
+       "title": "Sum a range",
+       "description": "Practise loops and accumulators.",
+       "requirements": "1. Read a non-negative integer n.\n2. Calculate the sum of integers from 1 through n, including n.\n3. Print only the sum.",
+       "input": "5",
+       "output": "15",
+       "starter": "# Read n, accumulate a total and print it\n",
+       "solution": "n = int(input())\ntotal = 0\nfor number in range(1, n + 1):\n    total += number\nprint(total)",
+       "explanation": "The accumulator lives outside the loop. Each iteration adds the next number. Including n + 1 as the stop includes n in the sum. An empty range leaves total at zero.",
+       "verify": null,
+       "tests": [
+        {
+         "input": "5",
+         "output": "15"
+        },
+        {
+         "input": "0",
+         "output": "0"
+        },
+        {
+         "input": "1",
+         "output": "1"
+        },
+        {
+         "input": "10",
+         "output": "55"
+        }
+       ],
+       "hints": [
+        "Start a running total at zero before the loop. Add each number to that same total.",
+        "range excludes its stop value. To include n, use range(1, n + 1). For n = 0 the loop should execute zero times."
+       ],
+       "topics": [
+        "for-loops",
+        "while-loops"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "title": "Functions and Collections",
+     "description": "Organize data, reuse logic and test complete solutions.",
+     "objectives": [
+      "Give reusable work a name.",
+      "Keep related values together.",
+      "Look up a value by its key.",
+      "Break a task into smaller steps."
+     ],
+     "lessons": [
+      {
+       "id": "functions",
+       "title": "Functions and return values",
+       "summary": "Define a function with def, give its inputs meaningful parameter names and indent its body.",
+       "body": "Define a function with def, give its inputs meaningful parameter names and indent its body.\n\nreturn sends a result to the caller. print displays text and does not replace a return value.\n\nCall a function with arguments. A function without an explicit return returns None.",
+       "exampleCode": "def double(number):\n    return number * 2\n\nresult = double(4)\nprint(result)",
+       "preparedOutput": "8",
+       "minutes": 15,
+       "conceptTitle": "Give reusable work a name.",
+       "check": {
+        "prompt": "What value does double(5) return?",
+        "code": null,
+        "options": [
+         "5",
+         "10",
+         "None"
+        ],
+        "correct": 1,
+        "explanation": "The return expression multiplies the argument by two."
+       }
+      },
+      {
+       "id": "lists",
+       "title": "Lists and indexing",
+       "summary": "A list stores an ordered collection. Indexes start at zero: items[0] is the first item.",
+       "body": "A list stores an ordered collection. Indexes start at zero: items[0] is the first item.\n\nappend adds an item at the end. len returns the number of items. A negative index such as -1 selects from the end.\n\nLoop over a list to process each value. Check that a list is not empty before accessing its first item.",
+       "exampleCode": "scores = [70, 85]\nscores.append(90)\nprint(scores[0])\nprint(len(scores))",
+       "preparedOutput": "70\n3",
+       "minutes": 15,
+       "conceptTitle": "Keep related values together.",
+       "check": {
+        "prompt": "Which expression gets the first score?",
+        "code": null,
+        "options": [
+         "scores[1]",
+         "scores[0]",
+         "scores.first"
+        ],
+        "correct": 1,
+        "explanation": "Python lists use zero-based indexing."
+       }
+      },
+      {
+       "id": "dictionaries",
+       "title": "Dictionaries",
+       "summary": "A dictionary maps unique keys to values. Use square brackets to read an existing key.",
+       "body": "A dictionary maps unique keys to values. Use square brackets to read an existing key.\n\nAssign to a key to add or update a value. Use .get(key, default) when the key might be missing.\n\nDictionary values can include lists, numbers, strings and other dictionaries.",
+       "exampleCode": "student = {\"name\": \"Lujain\", \"score\": 85}\nstudent[\"score\"] = 90\nprint(student[\"name\"])\nprint(student.get(\"level\", 1))",
+       "preparedOutput": "Lujain\n1",
+       "minutes": 15,
+       "conceptTitle": "Look up a value by its key.",
+       "check": {
+        "prompt": "What does student.get(\"missing\", 0) return?",
+        "code": null,
+        "options": [
+         "An error",
+         "0",
+         "None"
+        ],
+        "correct": 1,
+        "explanation": "get returns its default argument when the key does not exist."
+       }
+      },
+      {
+       "id": "problem-solving",
+       "title": "Build a small program",
+       "summary": "Start with the required inputs and outputs, then split the program into functions you can test separately.",
+       "body": "Start with the required inputs and outputs, then split the program into functions you can test separately.\n\nUse a list of dictionaries to represent several records with named fields.\n\nTest normal cases, empty collections and boundary values. A passing sample alone does not prove that a program handles every case.",
+       "exampleCode": "def count_done(tasks):\n    return sum(1 for task in tasks if task[\"done\"])\n\ntasks = [{\"title\": \"Read\", \"done\": True},\n         {\"title\": \"Code\", \"done\": False}]\nprint(count_done(tasks))",
+       "preparedOutput": "1",
+       "minutes": 15,
+       "conceptTitle": "Break a task into smaller steps.",
+       "check": {
+        "prompt": "Which extra case is most useful when testing count_done?",
+        "code": null,
+        "options": [
+         "Only the same example again",
+         "An empty task list",
+         "Changing the function name"
+        ],
+        "correct": 1,
+        "explanation": "An empty collection checks a case that the normal example does not cover."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "def add(a, b):\n    return a + b\nprint(add(3, 4))",
+       "options": [
+        "34",
+        "7",
+        "None"
+       ],
+       "correct": 1,
+       "explanation": "return sends the sum back to print.",
+       "topic": "functions"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "values = [2, 4]\nvalues.append(6)\nprint(values[-1])",
+       "options": [
+        "2",
+        "3",
+        "6"
+       ],
+       "correct": 2,
+       "explanation": "Index -1 selects the last item, which is now 6.",
+       "topic": "lists"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "task = {\"done\": False}\ntask[\"done\"] = True\nprint(task[\"done\"])",
+       "options": [
+        "False",
+        "True",
+        "done"
+       ],
+       "correct": 1,
+       "explanation": "Assigning to the existing key updates its value.",
+       "topic": "dictionaries"
+      },
+      {
+       "prompt": "Which extra test checks a boundary?",
+       "code": "def total(values):\n    return sum(values)",
+       "options": [
+        "total([1, 2]) twice",
+        "total([])",
+        "Renaming total"
+       ],
+       "correct": 1,
+       "explanation": "An empty collection checks the zero-item case.",
+       "topic": "problem-solving"
+      }
+     ],
+     "tasks": [
+      {
+       "id": "list-summary",
+       "code": "list-summary",
+       "kind": "Exercise",
+       "order": 1,
+       "title": "Summarise a list",
+       "description": "Combine functions and lists to process input.",
+       "requirements": "1. Read space-separated integers from a single input line.\n2. Print the count on the first line and their sum on the second.\n3. An empty input line should produce a count and sum of zero.",
+       "input": "2 4 6",
+       "output": "3\n12",
+       "starter": "# Read, split and convert the input values\n# Print the count and total\n",
+       "solution": "values = [int(value) for value in input().split()]\nprint(len(values))\nprint(sum(values))",
+       "explanation": "split() returns an empty list for an empty line. The comprehension converts each available item. len and sum return zero for the empty case, so no special output branch is needed.",
+       "verify": null,
+       "tests": [
+        {
+         "input": "2 4 6",
+         "output": "3\n12"
+        },
+        {
+         "input": "",
+         "output": "0\n0"
+        },
+        {
+         "input": "-2 2",
+         "output": "2\n0"
+        },
+        {
+         "input": "7",
+         "output": "1\n7"
+        }
+       ],
+       "hints": [
+        "Split the input line into separate pieces, then convert each piece to an integer.",
+        "A list comprehension can build the numeric list. len(values) gives its size and sum(values) its total; both handle an empty list."
+       ],
+       "topics": [
+        "lists",
+        "functions"
+       ]
+      },
+      {
+       "id": "task-manager",
+       "code": "task-manager",
+       "kind": "FinalProject",
+       "order": 2,
+       "title": "Build a Study Task Manager",
+       "description": "Your final project: model tasks and report how many are complete.",
+       "requirements": "1. Read an integer n, then n lines containing a task title and a status separated by a comma.\n2. Status is \"done\" or \"todo\". Store records in a list of dictionaries.\n3. Define count_done(tasks) to return the number of completed records. Each record uses the boolean key done.\n4. Print \"Completed: X/N\" using the completed count and total. Handle n = 0.",
+       "input": "2\nRead,done\nCode,todo",
+       "output": "Completed: 1/2",
+       "starter": "def count_done(tasks):\n    # Return the number of completed tasks\n    return 0\n\n# Read the task records and print the summary\n",
+       "solution": "def count_done(tasks):\n    count = 0\n    for task in tasks:\n        if task[\"done\"]:\n            count += 1\n    return count\n\nn = int(input())\ntasks = []\nfor _ in range(n):\n    title, status = input().split(\",\")\n    tasks.append({\"title\": title, \"done\": status == \"done\"})\n\nprint(f\"Completed: {count_done(tasks)}/{len(tasks)}\")",
+       "explanation": "The function receives data and returns a count without reading input. Each dictionary keeps related fields together. Comparing status with done creates a boolean. An empty list produces Completed: 0/0 naturally.",
+       "verify": "\nassert callable(count_done), \"Define count_done(tasks).\"\nassert count_done([]) == 0, \"Handle an empty list.\"\nassert count_done([{\"done\": True}, {\"done\": False}, {\"done\": True}]) == 2, \"Count completed records.\"\nassert isinstance(tasks, list) and all(isinstance(t, dict) and isinstance(t.get(\"done\"), bool) for t in tasks), \"Store tasks as dictionaries with boolean done values.\"",
+       "tests": [
+        {
+         "input": "2\nRead,done\nCode,todo",
+         "output": "Completed: 1/2"
+        },
+        {
+         "input": "0",
+         "output": "Completed: 0/0"
+        },
+        {
+         "input": "1\nRevise,todo",
+         "output": "Completed: 0/1"
+        },
+        {
+         "input": "2\nLearn,done\nBuild,done",
+         "output": "Completed: 2/2"
+        }
+       ],
+       "hints": [
+        "Represent each record as a dictionary with title and done keys. Convert the status text to a boolean as you read the input.",
+        "Keep counting separate from input: count_done(tasks) should loop over the records and count those whose done value is True. Use len(tasks) for the total."
+       ],
+       "topics": [
+        "problem-solving",
+        "dictionaries",
+        "functions"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 4,
+     "title": "Reliable Programs and Files",
+     "description": "Handle text, errors and files without losing data.",
+     "objectives": [
+      "Normalize text with strip, lower and split.",
+      "Catch specific exceptions and return useful feedback.",
+      "Use with and an explicit encoding for text files.",
+      "Convert between JSON text and Python data using json."
+     ],
+     "lessons": [
+      {
+       "id": "string-methods",
+       "title": "Working with text",
+       "summary": "strip() removes leading and trailing whitespace. lower() returns a lowercase copy. Neither method changes the original string.",
+       "body": "strip() removes leading and trailing whitespace. lower() returns a lowercase copy. Neither method changes the original string.\n\nsplit() without an argument separates words at whitespace and handles repeated spaces. Normalize only where the product requires it: never silently trim passwords.",
+       "exampleCode": "text = \"  Learn Python  \"\nprint(text.strip().lower())\nprint(len(text.split()))",
+       "preparedOutput": "learn python\n2",
+       "minutes": 20,
+       "conceptTitle": "Normalize text with strip, lower and split.",
+       "check": {
+        "prompt": "Which expression removes outer whitespace?",
+        "code": null,
+        "options": [
+         "text.strip()",
+         "text.split()",
+         "len(text)"
+        ],
+        "correct": 0,
+        "explanation": "Normalize text with strip, lower and split."
+       }
+      },
+      {
+       "id": "exceptions",
+       "title": "Handling expected errors",
+       "summary": "A try block contains an operation that can fail. except ValueError handles a conversion error without hiding unrelated bugs.",
+       "body": "A try block contains an operation that can fail. except ValueError handles a conversion error without hiding unrelated bugs.\n\nValidate empty inputs separately. Avoid bare except blocks: they can hide programming mistakes and make debugging difficult.",
+       "exampleCode": "try:\n    value = int(\"not a number\")\nexcept ValueError:\n    print(\"Enter an integer\")",
+       "preparedOutput": "Enter an integer",
+       "minutes": 20,
+       "conceptTitle": "Catch specific exceptions and return useful feedback.",
+       "check": {
+        "prompt": "Which exception does int('hello') raise?",
+        "code": null,
+        "options": [
+         "KeyError",
+         "ValueError",
+         "IndexError"
+        ],
+        "correct": 1,
+        "explanation": "Catch specific exceptions and return useful feedback."
+       }
+      },
+      {
+       "id": "text-files",
+       "title": "Reading and writing files",
+       "summary": "with open(...) closes a file even if an error occurs. Use encoding='utf-8' when reading or writing Unicode text.",
+       "body": "with open(...) closes a file even if an error occurs. Use encoding='utf-8' when reading or writing Unicode text.\n\nMode w replaces an existing file; use it only when replacement is intended. Mode a appends, and mode r reads. In this browser lesson, files belong to a disposable Python runtime, not your computer's folders.",
+       "exampleCode": "with open(\"notes.txt\", \"w\", encoding=\"utf-8\") as file:\n    file.write(\"Learn\\nPractise\\n\")\nwith open(\"notes.txt\", encoding=\"utf-8\") as file:\n    print(len(file.read().splitlines()))",
+       "preparedOutput": "2",
+       "minutes": 20,
+       "conceptTitle": "Use with and an explicit encoding for text files.",
+       "check": {
+        "prompt": "Which mode appends without replacing existing text?",
+        "code": null,
+        "options": [
+         "w",
+         "r",
+         "a"
+        ],
+        "correct": 2,
+        "explanation": "Use with and an explicit encoding for text files."
+       }
+      },
+      {
+       "id": "json-data",
+       "title": "Structured data with JSON",
+       "summary": "json.loads parses JSON text into Python data. json.dumps converts Python data into JSON text. They are not the same as evaluating Python source.",
+       "body": "json.loads parses JSON text into Python data. json.dumps converts Python data into JSON text. They are not the same as evaluating Python source.\n\nCheck the structure and types after parsing. Valid JSON can still contain values your application cannot use. Never use eval() to parse untrusted input.",
+       "exampleCode": "import json\nrecord = json.loads('{\"name\": \"Maya\", \"score\": 85}')\nprint(record[\"name\"])\nprint(record[\"score\"] >= 70)",
+       "preparedOutput": "Maya\nTrue",
+       "minutes": 20,
+       "conceptTitle": "Convert between JSON text and Python data using json.",
+       "check": {
+        "prompt": "Which function parses a JSON string?",
+        "code": null,
+        "options": [
+         "json.loads",
+         "json.dumps",
+         "eval"
+        ],
+        "correct": 0,
+        "explanation": "Convert between JSON text and Python data using json."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Which expression removes outer whitespace?",
+       "code": "",
+       "options": [
+        "text.strip()",
+        "text.split()",
+        "len(text)"
+       ],
+       "correct": 0,
+       "explanation": "Normalize text with strip, lower and split.",
+       "topic": "string-methods"
+      },
+      {
+       "prompt": "Which exception does int('hello') raise?",
+       "code": "",
+       "options": [
+        "KeyError",
+        "ValueError",
+        "IndexError"
+       ],
+       "correct": 1,
+       "explanation": "Catch specific exceptions and return useful feedback.",
+       "topic": "exceptions"
+      },
+      {
+       "prompt": "Which mode appends without replacing existing text?",
+       "code": "",
+       "options": [
+        "w",
+        "r",
+        "a"
+       ],
+       "correct": 2,
+       "explanation": "Use with and an explicit encoding for text files.",
+       "topic": "text-files"
+      },
+      {
+       "prompt": "Which function parses a JSON string?",
+       "code": "",
+       "options": [
+        "json.loads",
+        "json.dumps",
+        "eval"
+       ],
+       "correct": 0,
+       "explanation": "Convert between JSON text and Python data using json.",
+       "topic": "json-data"
+      }
+     ],
+     "tasks": [
+      {
+       "id": "safe-average",
+       "code": "safe-average",
+       "kind": "Exercise",
+       "order": 1,
+       "title": "Calculate a safe average",
+       "description": "Read space-separated numbers and print their average to two decimals. Print No data for an empty line and Invalid for any invalid number.",
+       "requirements": "1. Read space-separated numbers and print their average to two decimals. Print No data for an empty line and Invalid for any invalid number.\n2. Read from standard input without prompts. Match the expected output and handle the boundary cases.",
+       "input": "2 4 6",
+       "output": "4.00",
+       "starter": "# Read the input and write your solution below\n",
+       "solution": "try:\n    values = [float(value) for value in input().split()]\n    print(f\"{sum(values)/len(values):.2f}\" if values else \"No data\")\nexcept ValueError:\n    print(\"Invalid\")",
+       "explanation": "Read space-separated numbers and print their average to two decimals. Print No data for an empty line and Invalid for any invalid number.",
+       "verify": "",
+       "tests": [
+        {
+         "input": "2 4 6",
+         "output": "4.00"
+        },
+        {
+         "input": "",
+         "output": "No data"
+        },
+        {
+         "input": "1 bad 3",
+         "output": "Invalid"
+        },
+        {
+         "input": "-2 2",
+         "output": "0.00"
+        }
+       ],
+       "hints": [
+        "Write down the expected input and output before coding.",
+        "Check empty and boundary inputs as well as the normal example."
+       ],
+       "topics": [
+        "exceptions",
+        "string-methods"
+       ]
+      },
+      {
+       "id": "word-frequency",
+       "code": "word-frequency",
+       "kind": "Exercise",
+       "order": 2,
+       "title": "Count normalized words",
+       "description": "Read a line of whitespace-separated words. Lowercase each word and print word:count in alphabetical order. Keep punctuation unchanged. Empty input produces no output.",
+       "requirements": "1. Read a line of whitespace-separated words. Lowercase each word and print word:count in alphabetical order. Keep punctuation unchanged. Empty input produces no output.\n2. Read from standard input without prompts. Match the expected output and handle the boundary cases.",
+       "input": "Python code python",
+       "output": "code:1\npython:2",
+       "starter": "# Read the input and write your solution below\n",
+       "solution": "counts = {}\nfor word in input().lower().split():\n    counts[word] = counts.get(word, 0) + 1\nfor word in sorted(counts):\n    print(f\"{word}:{counts[word]}\")",
+       "explanation": "Read a line of whitespace-separated words. Lowercase each word and print word:count in alphabetical order. Keep punctuation unchanged. Empty input produces no output.",
+       "verify": "",
+       "tests": [
+        {
+         "input": "Python code python",
+         "output": "code:1\npython:2"
+        },
+        {
+         "input": "",
+         "output": ""
+        },
+        {
+         "input": "A a B",
+         "output": "a:2\nb:1"
+        }
+       ],
+       "hints": [
+        "Write down the expected input and output before coding.",
+        "Check empty and boundary inputs as well as the normal example."
+       ],
+       "topics": [
+        "string-methods",
+        "dictionaries"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 5,
+     "title": "Objects, Modules and Testing",
+     "description": "Organize and test reusable Python programs.",
+     "objectives": [
+      "Initialize object state with __init__ and use self.",
+      "Import reusable functionality without duplicating it.",
+      "Choose immutable records or unique collections deliberately.",
+      "Use independent examples and boundary cases to verify behavior."
+     ],
+     "lessons": [
+      {
+       "id": "classes",
+       "title": "Classes and objects",
+       "summary": "A class groups related data and behavior. __init__ initializes each new instance, while self refers to the instance receiving a method call.",
+       "body": "A class groups related data and behavior. __init__ initializes each new instance, while self refers to the instance receiving a method call.\n\nKeep instance data on self rather than in a shared mutable class attribute. Two independent instances should not accidentally share their balances or lists.",
+       "exampleCode": "class Learner:\n    def __init__(self, name):\n        self.name = name\n    def greeting(self):\n        return f\"Hello, {self.name}\"\n\nprint(Learner(\"Maya\").greeting())",
+       "preparedOutput": "Hello, Maya",
+       "minutes": 20,
+       "conceptTitle": "Initialize object state with __init__ and use self.",
+       "check": {
+        "prompt": "What does self refer to in an instance method?",
+        "code": null,
+        "options": [
+         "The module",
+         "The current instance",
+         "Every instance together"
+        ],
+        "correct": 1,
+        "explanation": "Initialize object state with __init__ and use self."
+       }
+      },
+      {
+       "id": "modules",
+       "title": "Modules and standard libraries",
+       "summary": "A module is a Python file whose definitions can be imported. The standard library supplies tools such as math and statistics.",
+       "body": "A module is a Python file whose definitions can be imported. The standard library supplies tools such as math and statistics.\n\nPrefer explicit imports and clear function names. Avoid naming your own file json.py or statistics.py when it would shadow a library you need.",
+       "exampleCode": "from statistics import mean\nvalues = [2, 4, 6]\nprint(mean(values))",
+       "preparedOutput": "4",
+       "minutes": 20,
+       "conceptTitle": "Import reusable functionality without duplicating it.",
+       "check": {
+        "prompt": "What does from statistics import mean make available?",
+        "code": null,
+        "options": [
+         "Only mean from that module",
+         "Every installed package",
+         "The operating system shell"
+        ],
+        "correct": 0,
+        "explanation": "Import reusable functionality without duplicating it."
+       }
+      },
+      {
+       "id": "sets-tuples",
+       "title": "Sets and tuples",
+       "summary": "A tuple stores an ordered record. A set stores unique hashable values and supports membership checks. A set does not promise a meaningful display order.",
+       "body": "A tuple stores an ordered record. A set stores unique hashable values and supports membership checks. A set does not promise a meaningful display order.\n\nWhen deterministic output is needed, sort the values explicitly. A list retains duplicates and order; choose the collection that matches the requirement.",
+       "exampleCode": "values = [3, 1, 3, 2]\nprint(\" \".join(map(str, sorted(set(values)))))\npoint = (4, 7)\nprint(point[0])",
+       "preparedOutput": "1 2 3\n4",
+       "minutes": 20,
+       "conceptTitle": "Choose immutable records or unique collections deliberately.",
+       "check": {
+        "prompt": "Which collection removes duplicate hashable values?",
+        "code": null,
+        "options": [
+         "list",
+         "tuple",
+         "set"
+        ],
+        "correct": 2,
+        "explanation": "Choose immutable records or unique collections deliberately."
+       }
+      },
+      {
+       "id": "testing",
+       "title": "Testing and edge cases",
+       "summary": "A useful test checks an expected result independently of the implementation. Include empty input, one item, repeated values and boundaries relevant to the problem.",
+       "body": "A useful test checks an expected result independently of the implementation. Include empty input, one item, repeated values and boundaries relevant to the problem.\n\nassert raises AssertionError when a condition fails. Assertions help teach and test code; input validation in a real application should use explicit checks and exceptions because assertions can be disabled.",
+       "exampleCode": "def total(values):\n    return sum(values)\n\nassert total([]) == 0\nassert total([2, -2]) == 0\nassert total([3]) == 3\nprint(\"Tests passed\")",
+       "preparedOutput": "Tests passed",
+       "minutes": 20,
+       "conceptTitle": "Use independent examples and boundary cases to verify behavior.",
+       "check": {
+        "prompt": "Which test adds an edge case for a list total?",
+        "code": null,
+        "options": [
+         "The same normal list twice",
+         "An empty list",
+         "Renaming a variable"
+        ],
+        "correct": 1,
+        "explanation": "Use independent examples and boundary cases to verify behavior."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What does self refer to in an instance method?",
+       "code": "",
+       "options": [
+        "The module",
+        "The current instance",
+        "Every instance together"
+       ],
+       "correct": 1,
+       "explanation": "Initialize object state with __init__ and use self.",
+       "topic": "classes"
+      },
+      {
+       "prompt": "What does from statistics import mean make available?",
+       "code": "",
+       "options": [
+        "Only mean from that module",
+        "Every installed package",
+        "The operating system shell"
+       ],
+       "correct": 0,
+       "explanation": "Import reusable functionality without duplicating it.",
+       "topic": "modules"
+      },
+      {
+       "prompt": "Which collection removes duplicate hashable values?",
+       "code": "",
+       "options": [
+        "list",
+        "tuple",
+        "set"
+       ],
+       "correct": 2,
+       "explanation": "Choose immutable records or unique collections deliberately.",
+       "topic": "sets-tuples"
+      },
+      {
+       "prompt": "Which test adds an edge case for a list total?",
+       "code": "",
+       "options": [
+        "The same normal list twice",
+        "An empty list",
+        "Renaming a variable"
+       ],
+       "correct": 1,
+       "explanation": "Use independent examples and boundary cases to verify behavior.",
+       "topic": "testing"
+      }
+     ],
+     "tasks": [
+      {
+       "id": "bank-account",
+       "code": "bank-account",
+       "kind": "Exercise",
+       "order": 1,
+       "title": "Model an account",
+       "description": "Define Account with balance initially zero and deposit(amount). Read non-negative integer deposits and print the final balance. Keep each account's balance independent.",
+       "requirements": "1. Define Account with balance initially zero and deposit(amount). Read non-negative integer deposits and print the final balance. Keep each account's balance independent.\n2. Read from standard input without prompts. Match the expected output and handle the boundary cases.",
+       "input": "5 7",
+       "output": "12",
+       "starter": "# Read the input and write your solution below\n",
+       "solution": "class Account:\n    def __init__(self):\n        self.balance = 0\n    def deposit(self, amount):\n        if amount < 0:\n            raise ValueError(\"Deposit must be non-negative\")\n        self.balance += amount\n\naccount = Account()\nfor amount in map(int, input().split()):\n    account.deposit(amount)\nprint(account.balance)",
+       "explanation": "Define Account with balance initially zero and deposit(amount). Read non-negative integer deposits and print the final balance. Keep each account's balance independent.",
+       "verify": "\na = Account()\nb = Account()\na.deposit(3)\nassert a.balance == 3 and b.balance == 0, \"Keep independent instance balances.\"",
+       "tests": [
+        {
+         "input": "5 7",
+         "output": "12"
+        },
+        {
+         "input": "",
+         "output": "0"
+        },
+        {
+         "input": "0 20 3",
+         "output": "23"
+        }
+       ],
+       "hints": [
+        "Write down the expected input and output before coding.",
+        "Check empty and boundary inputs as well as the normal example."
+       ],
+       "topics": [
+        "classes",
+        "testing"
+       ]
+      },
+      {
+       "id": "unique-values",
+       "code": "unique-values",
+       "kind": "Exercise",
+       "order": 2,
+       "title": "Sort unique values",
+       "description": "Read space-separated integers and print each distinct value once in ascending order, separated by spaces. Empty input produces an empty output line.",
+       "requirements": "1. Read space-separated integers and print each distinct value once in ascending order, separated by spaces. Empty input produces an empty output line.\n2. Read from standard input without prompts. Match the expected output and handle the boundary cases.",
+       "input": "3 1 3 2",
+       "output": "1 2 3",
+       "starter": "# Read the input and write your solution below\n",
+       "solution": "values = set(map(int, input().split()))\nprint(\" \".join(map(str, sorted(values))))",
+       "explanation": "Read space-separated integers and print each distinct value once in ascending order, separated by spaces. Empty input produces an empty output line.",
+       "verify": "",
+       "tests": [
+        {
+         "input": "3 1 3 2",
+         "output": "1 2 3"
+        },
+        {
+         "input": "",
+         "output": ""
+        },
+        {
+         "input": "-1 -1 0 2",
+         "output": "-1 0 2"
+        }
+       ],
+       "hints": [
+        "Write down the expected input and output before coding.",
+        "Check empty and boundary inputs as well as the normal example."
+       ],
+       "topics": [
+        "sets-tuples",
+        "testing"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 6,
+     "title": "Efficient Problem Solving",
+     "description": "Reason about algorithms and build small reusable data-processing tools.",
+     "objectives": [
+      "Compare the work an algorithm performs as input grows.",
+      "Build a collection with a clear expression and optional filter.",
+      "Yield values incrementally instead of storing every result.",
+      "Maintain a shrinking search interval in sorted data."
+     ],
+     "lessons": [
+      {
+       "id": "complexity",
+       "title": "Reasoning about complexity",
+       "summary": "A linear scan may examine every element. Repeating that scan for every input can lead to quadratic work. Count the operations that grow with the input size.",
+       "body": "A linear scan may examine every element. Repeating that scan for every input can lead to quadratic work. Count the operations that grow with the input size.\n\nA set can simplify repeated membership checks, using additional memory. Performance also depends on the input and implementation; complexity describes growth rather than a precise runtime.",
+       "exampleCode": "values = [2, 4, 6]\nlookup = set(values)\nprint(4 in lookup)\nprint(5 in lookup)",
+       "preparedOutput": "True\nFalse",
+       "minutes": 20,
+       "conceptTitle": "Compare the work an algorithm performs as input grows.",
+       "check": {
+        "prompt": "Which approach usually helps repeated membership checks?",
+        "code": null,
+        "options": [
+         "Rebuild and scan the list every time",
+         "Prepare a set once",
+         "Print every candidate"
+        ],
+        "correct": 1,
+        "explanation": "Compare the work an algorithm performs as input grows."
+       }
+      },
+      {
+       "id": "comprehensions",
+       "title": "Comprehensions",
+       "summary": "A list comprehension maps an expression over an iterable. An optional if clause filters values before they are included.",
+       "body": "A list comprehension maps an expression over an iterable. An optional if clause filters values before they are included.\n\nKeep comprehensions short and readable. Use a regular loop when several steps, error handling or side effects would make the expression hard to understand.",
+       "exampleCode": "values = [-2, 0, 3, 4]\nsquares = [value * value for value in values if value > 0]\nprint(squares)",
+       "preparedOutput": "[9, 16]",
+       "minutes": 20,
+       "conceptTitle": "Build a collection with a clear expression and optional filter.",
+       "check": {
+        "prompt": "What does the if clause do in a comprehension?",
+        "code": null,
+        "options": [
+         "Sorts the result",
+         "Filters input values",
+         "Catches exceptions"
+        ],
+        "correct": 1,
+        "explanation": "Build a collection with a clear expression and optional filter."
+       }
+      },
+      {
+       "id": "generators",
+       "title": "Generators and lazy iteration",
+       "summary": "A generator function uses yield to produce a value and pause. Its local state is preserved until the next iteration.",
+       "body": "A generator function uses yield to produce a value and pause. Its local state is preserved until the next iteration.\n\nGenerators are consumed as you iterate. They help process streams but do not automatically make an algorithm faster, and their output cannot be rewound without recreating the generator.",
+       "exampleCode": "def countdown(n):\n    while n > 0:\n        yield n\n        n -= 1\n\nprint(sum(countdown(4)))",
+       "preparedOutput": "10",
+       "minutes": 20,
+       "conceptTitle": "Yield values incrementally instead of storing every result.",
+       "check": {
+        "prompt": "What does yield do?",
+        "code": null,
+        "options": [
+         "Returns every value at once",
+         "Produces one value and pauses",
+         "Restarts the Python process"
+        ],
+        "correct": 1,
+        "explanation": "Yield values incrementally instead of storing every result."
+       }
+      },
+      {
+       "id": "binary-search-topic",
+       "title": "Binary search",
+       "summary": "Binary search requires sorted input. Compare the middle element and discard the half that cannot contain the target.",
+       "body": "Binary search requires sorted input. Compare the middle element and discard the half that cannot contain the target.\n\nWith inclusive left and right boundaries, continue while left <= right. Update with mid + 1 or mid - 1 so the interval shrinks. Test empty data, first and last positions, and a missing target.",
+       "exampleCode": "values = [2, 5, 8, 11]\ntarget = 8\nleft, right = 0, len(values) - 1\nfound = -1\nwhile left <= right:\n    mid = (left + right) // 2\n    if values[mid] == target:\n        found = mid\n        break\n    if values[mid] < target:\n        left = mid + 1\n    else:\n        right = mid - 1\nprint(found)",
+       "preparedOutput": "2",
+       "minutes": 20,
+       "conceptTitle": "Maintain a shrinking search interval in sorted data.",
+       "check": {
+        "prompt": "What precondition does binary search need?",
+        "code": null,
+        "options": [
+         "The values must be sorted",
+         "Every value must be positive",
+         "The collection cannot be empty"
+        ],
+        "correct": 0,
+        "explanation": "Maintain a shrinking search interval in sorted data."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Which approach usually helps repeated membership checks?",
+       "code": "",
+       "options": [
+        "Rebuild and scan the list every time",
+        "Prepare a set once",
+        "Print every candidate"
+       ],
+       "correct": 1,
+       "explanation": "Compare the work an algorithm performs as input grows.",
+       "topic": "complexity"
+      },
+      {
+       "prompt": "What does the if clause do in a comprehension?",
+       "code": "",
+       "options": [
+        "Sorts the result",
+        "Filters input values",
+        "Catches exceptions"
+       ],
+       "correct": 1,
+       "explanation": "Build a collection with a clear expression and optional filter.",
+       "topic": "comprehensions"
+      },
+      {
+       "prompt": "What does yield do?",
+       "code": "",
+       "options": [
+        "Returns every value at once",
+        "Produces one value and pauses",
+        "Restarts the Python process"
+       ],
+       "correct": 1,
+       "explanation": "Yield values incrementally instead of storing every result.",
+       "topic": "generators"
+      },
+      {
+       "prompt": "What precondition does binary search need?",
+       "code": "",
+       "options": [
+        "The values must be sorted",
+        "Every value must be positive",
+        "The collection cannot be empty"
+       ],
+       "correct": 0,
+       "explanation": "Maintain a shrinking search interval in sorted data.",
+       "topic": "binary-search-topic"
+      }
+     ],
+     "tasks": [
+      {
+       "id": "binary-search",
+       "code": "binary-search",
+       "kind": "Exercise",
+       "order": 1,
+       "title": "Search sorted values",
+       "description": "Define find_index(values, target) for sorted distinct integers. Read values on line one and the target on line two. Print the matching zero-based index or -1.",
+       "requirements": "1. Define find_index(values, target) for sorted distinct integers. Read values on line one and the target on line two. Print the matching zero-based index or -1.\n2. Read from standard input without prompts. Match the expected output and handle the boundary cases.",
+       "input": "2 5 8 11\n8",
+       "output": "2",
+       "starter": "# Read the input and write your solution below\n",
+       "solution": "def find_index(values, target):\n    left, right = 0, len(values) - 1\n    while left <= right:\n        mid = (left + right) // 2\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    return -1\n\nvalues = list(map(int, input().split()))\ntarget = int(input())\nprint(find_index(values, target))",
+       "explanation": "Define find_index(values, target) for sorted distinct integers. Read values on line one and the target on line two. Print the matching zero-based index or -1.",
+       "verify": "\nassert find_index([], 3) == -1 and find_index([2, 4], 4) == 1",
+       "tests": [
+        {
+         "input": "2 5 8 11\n8",
+         "output": "2"
+        },
+        {
+         "input": "\n2",
+         "output": "-1"
+        },
+        {
+         "input": "1 3 5\n1",
+         "output": "0"
+        },
+        {
+         "input": "1 3 5\n5",
+         "output": "2"
+        },
+        {
+         "input": "1 3 5\n4",
+         "output": "-1"
+        }
+       ],
+       "hints": [
+        "Write down the expected input and output before coding.",
+        "Check empty and boundary inputs as well as the normal example."
+       ],
+       "topics": [
+        "binary-search-topic",
+        "complexity"
+       ]
+      },
+      {
+       "id": "record-summary",
+       "code": "record-summary",
+       "kind": "Exercise",
+       "order": 2,
+       "title": "Summarize passing records",
+       "description": "Read a JSON list of objects with name and numeric score fields. Print sorted names with scores at least 70, one per line. An empty list produces no output.",
+       "requirements": "1. Read a JSON list of objects with name and numeric score fields. Print sorted names with scores at least 70, one per line. An empty list produces no output.\n2. Read from standard input without prompts. Match the expected output and handle the boundary cases.",
+       "input": "[{\"name\":\"Maya\",\"score\":80},{\"name\":\"Omar\",\"score\":60}]",
+       "output": "Maya",
+       "starter": "# Read the input and write your solution below\n",
+       "solution": "import json\nrecords = json.loads(input())\nnames = sorted(record[\"name\"] for record in records if record[\"score\"] >= 70)\nfor name in names:\n    print(name)",
+       "explanation": "Read a JSON list of objects with name and numeric score fields. Print sorted names with scores at least 70, one per line. An empty list produces no output.",
+       "verify": "",
+       "tests": [
+        {
+         "input": "[{\"name\":\"Maya\",\"score\":80},{\"name\":\"Omar\",\"score\":60}]",
+         "output": "Maya"
+        },
+        {
+         "input": "[]",
+         "output": ""
+        },
+        {
+         "input": "[{\"name\":\"Zaid\",\"score\":70},{\"name\":\"Aya\",\"score\":100}]",
+         "output": "Aya\nZaid"
+        }
+       ],
+       "hints": [
+        "Write down the expected input and output before coding.",
+        "Check empty and boundary inputs as well as the normal example."
+       ],
+       "topics": [
+        "json-data",
+        "comprehensions"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "language": "javascript",
+   "slug": "javascript-core",
+   "title": "JavaScript learning path",
+   "description": "3 assessed levels from the active application.",
+   "projectTask": "task-manager",
+   "levels": [
+    {
+     "id": 1,
+     "title": "JavaScript Foundations",
+     "description": "Store values, read input and produce clear output.",
+     "objectives": [
+      "Choose let for reassignment and const for a stable binding.",
+      "Convert input strings deliberately.",
+      "Read lines and format results with template literals.",
+      "Compute totals and format a decimal result."
+     ],
+     "lessons": [
+      {
+       "id": "variables",
+       "title": "Variables and values",
+       "summary": "Declare a binding before using it. const prevents reassignment; let allows a later value.",
+       "body": "Declare a binding before using it. const prevents reassignment; let allows a later value.\n\nUse meaningful names. A const object can still have its properties changed: const protects the binding, not the object's contents.\n\nconsole.log displays a value. The learning runner provides input() and readLine() for one input line at a time.",
+       "exampleCode": "const name = \"Maya\";\nlet age = 19;\nage += 1;\nconsole.log(name);\nconsole.log(age);",
+       "preparedOutput": "Maya\n20",
+       "minutes": 15,
+       "conceptTitle": "Choose let for reassignment and const for a stable binding.",
+       "check": {
+        "prompt": "Which declaration allows later reassignment?",
+        "code": null,
+        "options": [
+         "const",
+         "let",
+         "Neither"
+        ],
+        "correct": 1,
+        "explanation": "let allows another value to be assigned to the same binding."
+       }
+      },
+      {
+       "id": "data-types",
+       "title": "Types and conversion",
+       "summary": "Strings contain text; numbers represent numeric values; booleans are true or false. undefined represents an unassigned or missing value.",
+       "body": "Strings contain text; numbers represent numeric values; booleans are true or false. undefined represents an unassigned or missing value.\n\ninput() returns text. Number(text) converts valid numeric text. Number.isNaN checks a failed numeric conversion.\n\nThe + operator adds numbers but joins strings. Prefer explicit conversion before arithmetic.",
+       "exampleCode": "const text = \"21\";\nconsole.log(typeof text);\nconsole.log(Number(text) + 1);",
+       "preparedOutput": "string\n22",
+       "minutes": 15,
+       "conceptTitle": "Convert input strings deliberately.",
+       "check": {
+        "prompt": "What does \"2\" + 3 produce?",
+        "code": null,
+        "options": [
+         "5",
+         "\"23\"",
+         "An error"
+        ],
+        "correct": 1,
+        "explanation": "One string operand makes + concatenate the values as text."
+       }
+      },
+      {
+       "id": "input-output",
+       "title": "Input and output",
+       "summary": "The browser learning runner supplies input() and its alias readLine(). Each call reads one line; an empty line is an empty string.",
+       "body": "The browser learning runner supplies input() and its alias readLine(). Each call reads one line; an empty line is an empty string.\n\nUse console.log for output. Its arguments are separated by spaces and each call ends with a newline.\n\nTemplate literals use backticks and ${expression} to insert values into a string. This runner API is a learning convention, not a standard browser input function.",
+       "exampleCode": "const name = input();\nconsole.log(`Hello, ${name}!`);",
+       "preparedOutput": "Hello, Maya!",
+       "minutes": 15,
+       "conceptTitle": "Read lines and format results with template literals.",
+       "check": {
+        "prompt": "What type does input() return in this runner?",
+        "code": null,
+        "options": [
+         "number",
+         "string",
+         "boolean"
+        ],
+        "correct": 1,
+        "explanation": "The runner returns input as text; convert numeric input explicitly."
+       }
+      },
+      {
+       "id": "numbers",
+       "title": "Numbers and formatting",
+       "summary": "Use +, -, *, / and % for arithmetic. Multiplication and division are evaluated before addition and subtraction.",
+       "body": "Use +, -, *, / and % for arithmetic. Multiplication and division are evaluated before addition and subtraction.\n\ntoFixed(2) formats a number with two decimal places and returns a string. JavaScript numbers use floating point, so decimal arithmetic can have rounding limits.\n\nCheck boundaries such as a zero price or zero quantity rather than relying only on one normal example.",
+       "exampleCode": "const price = 2.5;\nconst quantity = 3;\nconsole.log(`Total: ${(price * quantity).toFixed(2)}`);",
+       "preparedOutput": "Total: 7.50",
+       "minutes": 15,
+       "conceptTitle": "Compute totals and format a decimal result.",
+       "check": {
+        "prompt": "What does (3).toFixed(2) return?",
+        "code": null,
+        "options": [
+         "\"3.00\"",
+         "3",
+         "\"3.0\""
+        ],
+        "correct": 0,
+        "explanation": "toFixed returns a string with exactly the requested number of decimal places."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Which declaration allows later reassignment?",
+       "code": "",
+       "options": [
+        "const",
+        "let",
+        "Neither"
+       ],
+       "correct": 1,
+       "explanation": "let allows another value to be assigned to the same binding.",
+       "topic": "variables"
+      },
+      {
+       "prompt": "What does \"2\" + 3 produce?",
+       "code": "",
+       "options": [
+        "5",
+        "\"23\"",
+        "An error"
+       ],
+       "correct": 1,
+       "explanation": "One string operand makes + concatenate the values as text.",
+       "topic": "data-types"
+      },
+      {
+       "prompt": "What type does input() return in this runner?",
+       "code": "",
+       "options": [
+        "number",
+        "string",
+        "boolean"
+       ],
+       "correct": 1,
+       "explanation": "The runner returns input as text; convert numeric input explicitly.",
+       "topic": "input-output"
+      },
+      {
+       "prompt": "What does (3).toFixed(2) return?",
+       "code": "",
+       "options": [
+        "\"3.00\"",
+        "3",
+        "\"3.0\""
+       ],
+       "correct": 0,
+       "explanation": "toFixed returns a string with exactly the requested number of decimal places.",
+       "topic": "numbers"
+      }
+     ],
+     "tasks": [
+      {
+       "id": "student-profile",
+       "code": "javascript:student-profile",
+       "kind": "Exercise",
+       "order": 1,
+       "title": "Create a JavaScript learner profile",
+       "description": "Create name = Maya, age = 20 and track = JavaScript, then print the three labelled lines.",
+       "requirements": "1. Create name = Maya, age = 20 and track = JavaScript, then print the three labelled lines.\n2. Use input() or readLine() without prompts and console.log for output. Handle every provided test input.",
+       "input": "",
+       "output": "Name: Maya\nAge: 20\nTrack: JavaScript",
+       "starter": "// Create the requested variables, then print each labelled value.\n",
+       "solution": "const name = \"Maya\";\nconst age = 20;\nconst track = \"JavaScript\";\nconsole.log(`Name: ${name}`);\nconsole.log(`Age: ${age}`);\nconsole.log(`Track: ${track}`);",
+       "explanation": "Create name = Maya, age = 20 and track = JavaScript, then print the three labelled lines.",
+       "verify": "\nif (name !== \"Maya\" || age !== 20 || track !== \"JavaScript\") throw Error(\"Create the requested variables.\");",
+       "tests": [
+        {
+         "input": "",
+         "output": "Name: Maya\nAge: 20\nTrack: JavaScript"
+        }
+       ],
+       "hints": [
+        "Store the three values before formatting them.",
+        "Use a template literal for each labelled line."
+       ],
+       "topics": [
+        "variables",
+        "input-output"
+       ]
+      },
+      {
+       "id": "receipt",
+       "code": "javascript:receipt",
+       "kind": "Exercise",
+       "order": 2,
+       "title": "Build a JavaScript receipt",
+       "description": "Read a numeric price and quantity on separate lines. Print Total: and their product with two decimal places.",
+       "requirements": "1. Read a numeric price and quantity on separate lines. Print Total: and their product with two decimal places.\n2. Use input() or readLine() without prompts and console.log for output. Handle every provided test input.",
+       "input": "2.5\n3",
+       "output": "Total: 7.50",
+       "starter": "// Read two numeric input lines and print a formatted total.\n",
+       "solution": "const price = Number(input());\nconst quantity = Number(input());\nconsole.log(`Total: ${(price * quantity).toFixed(2)}`);",
+       "explanation": "Read a numeric price and quantity on separate lines. Print Total: and their product with two decimal places.",
+       "verify": "",
+       "tests": [
+        {
+         "input": "2.5\n3",
+         "output": "Total: 7.50"
+        },
+        {
+         "input": "0\n5",
+         "output": "Total: 0.00"
+        },
+        {
+         "input": "1.25\n4",
+         "output": "Total: 5.00"
+        },
+        {
+         "input": "4\n2",
+         "output": "Total: 8.00"
+        }
+       ],
+       "hints": [
+        "Convert both input strings with Number.",
+        "Format the product using toFixed(2)."
+       ],
+       "topics": [
+        "numbers",
+        "input-output"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "title": "Decisions and Loops",
+     "description": "Make decisions and repeat work safely.",
+     "objectives": [
+      "Choose one outcome with if and else.",
+      "Combine comparisons with &&, || and !.",
+      "Use a loop counter and an accumulator.",
+      "Update the loop condition to ensure termination."
+     ],
+     "lessons": [
+      {
+       "id": "conditions",
+       "title": "Conditions and branches",
+       "summary": "An if statement runs a block when its condition is truthy. else handles the remaining case.",
+       "body": "An if statement runs a block when its condition is truthy. else handles the remaining case.\n\nUse === for strict equality and >= when the boundary itself should pass. Curly braces group statements.\n\nTest values just below, exactly at and just above a threshold.",
+       "exampleCode": "const score = 70;\nif (score >= 70) {\n  console.log(\"Passed\");\n} else {\n  console.log(\"Try again\");\n}",
+       "preparedOutput": "Passed",
+       "minutes": 15,
+       "conceptTitle": "Choose one outcome with if and else.",
+       "check": {
+        "prompt": "Which comparison includes a score of 70?",
+        "code": null,
+        "options": [
+         "score > 70",
+         "score >= 70",
+         "score < 70"
+        ],
+        "correct": 1,
+        "explanation": ">= includes equality at the boundary."
+       }
+      },
+      {
+       "id": "boolean-logic",
+       "title": "Boolean logic",
+       "summary": "&& requires both conditions to be truthy. || accepts at least one truthy condition. ! negates truthiness.",
+       "body": "&& requires both conditions to be truthy. || accepts at least one truthy condition. ! negates truthiness.\n\nWith boolean operands these operators represent logical and, or and not. More generally && and || return an operand, not always a boolean.\n\nParentheses make combined conditions easier to read. Use strict equality when testing a specific value.",
+       "exampleCode": "const adult = true;\nconst hasTicket = false;\nconsole.log(adult && hasTicket);\nconsole.log(!hasTicket);",
+       "preparedOutput": "false\ntrue",
+       "minutes": 15,
+       "conceptTitle": "Combine comparisons with &&, || and !.",
+       "check": {
+        "prompt": "What is true && false?",
+        "code": null,
+        "options": [
+         "true",
+         "false",
+         "undefined"
+        ],
+        "correct": 1,
+        "explanation": "Both boolean operands must be true for this conjunction to be true."
+       }
+      },
+      {
+       "id": "for-loops",
+       "title": "For loops",
+       "summary": "A for statement has initialization, condition and update clauses. The condition is checked before each iteration.",
+       "body": "A for statement has initialization, condition and update clauses. The condition is checked before each iteration.\n\nStart an accumulator before the loop. Update the same accumulator on every iteration.\n\nUse <= n to include n. For n = 0, a loop starting at one should perform no iterations.",
+       "exampleCode": "let total = 0;\nfor (let n = 1; n <= 3; n += 1) {\n  total += n;\n}\nconsole.log(total);",
+       "preparedOutput": "6",
+       "minutes": 15,
+       "conceptTitle": "Use a loop counter and an accumulator.",
+       "check": {
+        "prompt": "How often does for (let i = 0; i < 3; i++) run?",
+        "code": null,
+        "options": [
+         "2",
+         "3",
+         "4"
+        ],
+        "correct": 1,
+        "explanation": "The body runs for i equal to 0, 1 and 2."
+       }
+      },
+      {
+       "id": "while-loops",
+       "title": "While loops",
+       "summary": "while repeats while its condition is truthy. The body can run zero times.",
+       "body": "while repeats while its condition is truthy. The body can run zero times.\n\nA counter must change toward the stopping condition. Forgetting the update can create an infinite loop.\n\nThe runner stops execution after five seconds and supports an explicit Stop action.",
+       "exampleCode": "let count = 3;\nwhile (count > 0) {\n  console.log(count);\n  count -= 1;\n}\nconsole.log(\"Go\");",
+       "preparedOutput": "3\n2\n1\nGo",
+       "minutes": 15,
+       "conceptTitle": "Update the loop condition to ensure termination.",
+       "check": {
+        "prompt": "How often does while (false) run?",
+        "code": null,
+        "options": [
+         "Zero times",
+         "Once",
+         "Forever"
+        ],
+        "correct": 0,
+        "explanation": "The condition is false before the first iteration."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Which comparison includes a score of 70?",
+       "code": "",
+       "options": [
+        "score > 70",
+        "score >= 70",
+        "score < 70"
+       ],
+       "correct": 1,
+       "explanation": ">= includes equality at the boundary.",
+       "topic": "conditions"
+      },
+      {
+       "prompt": "What is true && false?",
+       "code": "",
+       "options": [
+        "true",
+        "false",
+        "undefined"
+       ],
+       "correct": 1,
+       "explanation": "Both boolean operands must be true for this conjunction to be true.",
+       "topic": "boolean-logic"
+      },
+      {
+       "prompt": "How often does for (let i = 0; i < 3; i++) run?",
+       "code": "",
+       "options": [
+        "2",
+        "3",
+        "4"
+       ],
+       "correct": 1,
+       "explanation": "The body runs for i equal to 0, 1 and 2.",
+       "topic": "for-loops"
+      },
+      {
+       "prompt": "How often does while (false) run?",
+       "code": "",
+       "options": [
+        "Zero times",
+        "Once",
+        "Forever"
+       ],
+       "correct": 0,
+       "explanation": "The condition is false before the first iteration.",
+       "topic": "while-loops"
+      }
+     ],
+     "tasks": [
+      {
+       "id": "grade-checker",
+       "code": "javascript:grade-checker",
+       "kind": "Exercise",
+       "order": 1,
+       "title": "Check a JavaScript grade",
+       "description": "Read one numeric score. Print Passed for 70 or more, otherwise Try again.",
+       "requirements": "1. Read one numeric score. Print Passed for 70 or more, otherwise Try again.\n2. Use input() or readLine() without prompts and console.log for output. Handle every provided test input.",
+       "input": "70",
+       "output": "Passed",
+       "starter": "// Read a score and choose one output branch.\n",
+       "solution": "const score = Number(input());\nconsole.log(score >= 70 ? \"Passed\" : \"Try again\");",
+       "explanation": "Read one numeric score. Print Passed for 70 or more, otherwise Try again.",
+       "verify": "",
+       "tests": [
+        {
+         "input": "70",
+         "output": "Passed"
+        },
+        {
+         "input": "69",
+         "output": "Try again"
+        },
+        {
+         "input": "0",
+         "output": "Try again"
+        },
+        {
+         "input": "100",
+         "output": "Passed"
+        }
+       ],
+       "hints": [
+        "There are two outcomes.",
+        "The boundary of 70 must pass, so compare with >=."
+       ],
+       "topics": [
+        "conditions",
+        "boolean-logic"
+       ]
+      },
+      {
+       "id": "sum-numbers",
+       "code": "javascript:sum-numbers",
+       "kind": "Exercise",
+       "order": 2,
+       "title": "Sum a JavaScript range",
+       "description": "Read a nonnegative integer n. Print the sum from 1 through n, including n.",
+       "requirements": "1. Read a nonnegative integer n. Print the sum from 1 through n, including n.\n2. Use input() or readLine() without prompts and console.log for output. Handle every provided test input.",
+       "input": "5",
+       "output": "15",
+       "starter": "// Read n, initialize an accumulator and add the range.\n",
+       "solution": "const n = Number(input());\nlet total = 0;\nfor (let i = 1; i <= n; i++) total += i;\nconsole.log(total);",
+       "explanation": "Read a nonnegative integer n. Print the sum from 1 through n, including n.",
+       "verify": "",
+       "tests": [
+        {
+         "input": "5",
+         "output": "15"
+        },
+        {
+         "input": "0",
+         "output": "0"
+        },
+        {
+         "input": "1",
+         "output": "1"
+        },
+        {
+         "input": "10",
+         "output": "55"
+        }
+       ],
+       "hints": [
+        "Start a running total at zero.",
+        "Include n with <= and handle zero iterations."
+       ],
+       "topics": [
+        "for-loops",
+        "while-loops"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "title": "Functions, Arrays and Objects",
+     "description": "Organize data and build a tested task summary.",
+     "objectives": [
+      "Return a result separately from displaying it.",
+      "Store ordered values and handle an empty array.",
+      "Keep named fields together in an object.",
+      "Separate parsing, data and counting."
+     ],
+     "lessons": [
+      {
+       "id": "functions",
+       "title": "Functions and returns",
+       "summary": "A function groups reusable work and accepts parameters. Calling it supplies arguments.",
+       "body": "A function groups reusable work and accepts parameters. Calling it supplies arguments.\n\nreturn sends a result back to the caller. console.log displays output and does not substitute for a return value.\n\nA function that reaches its end without returning a value returns undefined.",
+       "exampleCode": "function double(value) {\n  return value * 2;\n}\nconsole.log(double(4));",
+       "preparedOutput": "8",
+       "minutes": 15,
+       "conceptTitle": "Return a result separately from displaying it.",
+       "check": {
+        "prompt": "What does double(5) return?",
+        "code": null,
+        "options": [
+         "5",
+         "10",
+         "undefined"
+        ],
+        "correct": 1,
+        "explanation": "The argument is multiplied by two and returned to the caller."
+       }
+      },
+      {
+       "id": "lists",
+       "title": "Arrays and indexing",
+       "summary": "An array stores an ordered sequence. Indexes start at zero and length gives the number of elements.",
+       "body": "An array stores an ordered sequence. Indexes start at zero and length gives the number of elements.\n\npush appends an element. for...of visits values without manually managing an index.\n\nCheck for an empty array before using its first element. Split numeric input only after trimming and checking whether the line is empty.",
+       "exampleCode": "const scores = [70, 85];\nscores.push(90);\nconsole.log(scores[0]);\nconsole.log(scores.length);",
+       "preparedOutput": "70\n3",
+       "minutes": 15,
+       "conceptTitle": "Store ordered values and handle an empty array.",
+       "check": {
+        "prompt": "Which expression selects the first element?",
+        "code": null,
+        "options": [
+         "scores[1]",
+         "scores[0]",
+         "scores.first"
+        ],
+        "correct": 1,
+        "explanation": "JavaScript arrays use zero-based indexes."
+       }
+      },
+      {
+       "id": "dictionaries",
+       "title": "Objects and properties",
+       "summary": "An object groups named properties. Dot notation reads a known property; bracket notation can use a computed key.",
+       "body": "An object groups named properties. Dot notation reads a known property; bracket notation can use a computed key.\n\nAssigning to a property updates it. A const object binding still allows property updates.\n\nUse boolean values for state rather than relying on whether a status string is nonempty.",
+       "exampleCode": "const task = { title: \"Read\", done: false };\ntask.done = true;\nconsole.log(task.title);\nconsole.log(task.done);",
+       "preparedOutput": "Read\ntrue",
+       "minutes": 15,
+       "conceptTitle": "Keep named fields together in an object.",
+       "check": {
+        "prompt": "Can task.done change when task is declared const?",
+        "code": null,
+        "options": [
+         "Yes",
+         "No",
+         "Only with let properties"
+        ],
+        "correct": 0,
+        "explanation": "const prevents reassignment of task, not updates to the object's properties."
+       }
+      },
+      {
+       "id": "problem-solving",
+       "title": "Build a task summary",
+       "summary": "Start with required input and output. Split the work into small operations you can explain and test.",
+       "body": "Start with required input and output. Split the work into small operations you can explain and test.\n\nRepresent tasks as objects in an array. A pure counting function should receive that array and return the number completed.\n\nTest no tasks, all unfinished, all finished and a mixed list. Passing one example does not establish correctness.",
+       "exampleCode": "function countDone(tasks) {\n  return tasks.filter(task => task.done).length;\n}\nconsole.log(countDone([{ done: true }, { done: false }]));",
+       "preparedOutput": "1",
+       "minutes": 15,
+       "conceptTitle": "Separate parsing, data and counting.",
+       "check": {
+        "prompt": "Which case adds a useful boundary test?",
+        "code": null,
+        "options": [
+         "The same mixed list twice",
+         "An empty array",
+         "Renaming the function"
+        ],
+        "correct": 1,
+        "explanation": "An empty array verifies the zero-item boundary."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What does double(5) return?",
+       "code": "",
+       "options": [
+        "5",
+        "10",
+        "undefined"
+       ],
+       "correct": 1,
+       "explanation": "The argument is multiplied by two and returned to the caller.",
+       "topic": "functions"
+      },
+      {
+       "prompt": "Which expression selects the first element?",
+       "code": "",
+       "options": [
+        "scores[1]",
+        "scores[0]",
+        "scores.first"
+       ],
+       "correct": 1,
+       "explanation": "JavaScript arrays use zero-based indexes.",
+       "topic": "lists"
+      },
+      {
+       "prompt": "Can task.done change when task is declared const?",
+       "code": "",
+       "options": [
+        "Yes",
+        "No",
+        "Only with let properties"
+       ],
+       "correct": 0,
+       "explanation": "const prevents reassignment of task, not updates to the object's properties.",
+       "topic": "dictionaries"
+      },
+      {
+       "prompt": "Which case adds a useful boundary test?",
+       "code": "",
+       "options": [
+        "The same mixed list twice",
+        "An empty array",
+        "Renaming the function"
+       ],
+       "correct": 1,
+       "explanation": "An empty array verifies the zero-item boundary.",
+       "topic": "problem-solving"
+      }
+     ],
+     "tasks": [
+      {
+       "id": "list-summary",
+       "code": "javascript:list-summary",
+       "kind": "Exercise",
+       "order": 1,
+       "title": "Summarise a JavaScript array",
+       "description": "Read space-separated integers. Print their count on the first line and sum on the second. An empty line gives 0 and 0.",
+       "requirements": "1. Read space-separated integers. Print their count on the first line and sum on the second. An empty line gives 0 and 0.\n2. Use input() or readLine() without prompts and console.log for output. Handle every provided test input.",
+       "input": "2 4 6",
+       "output": "3\n12",
+       "starter": "// Treat an empty line as an empty array.\n",
+       "solution": "const line = input().trim();\nconst values = line ? line.split(/\\s+/).map(Number) : [];\nconsole.log(values.length);\nconsole.log(values.reduce((total, value) => total + value, 0));",
+       "explanation": "Read space-separated integers. Print their count on the first line and sum on the second. An empty line gives 0 and 0.",
+       "verify": "",
+       "tests": [
+        {
+         "input": "2 4 6",
+         "output": "3\n12"
+        },
+        {
+         "input": "",
+         "output": "0\n0"
+        },
+        {
+         "input": "-2 2",
+         "output": "2\n0"
+        },
+        {
+         "input": "7",
+         "output": "1\n7"
+        }
+       ],
+       "hints": [
+        "Check the trimmed line before splitting it.",
+        "Convert the pieces to numbers and sum them from an initial zero."
+       ],
+       "topics": [
+        "lists",
+        "functions"
+       ]
+      },
+      {
+       "id": "task-manager",
+       "code": "javascript:task-manager",
+       "kind": "FinalProject",
+       "order": 2,
+       "title": "Build a JavaScript Study Task Manager",
+       "description": "Read n, then n lines of title,status. Store task objects with boolean done. Define countDone(tasks), then print Completed: X/N.",
+       "requirements": "1. Read n, then n lines of title,status. Store task objects with boolean done. Define countDone(tasks), then print Completed: X/N.\n2. Use input() or readLine() without prompts and console.log for output. Handle every provided test input.",
+       "input": "2\nRead,done\nCode,todo",
+       "output": "Completed: 1/2",
+       "starter": "function countDone(tasks) {\n  // Count the objects whose done field is true.\n  return 0;\n}\n// Parse n lines and print the summary.\n",
+       "solution": "function countDone(tasks) { return tasks.filter(task => task.done).length; }\nconst n = Number(input());\nconst tasks = [];\nfor (let i = 0; i < n; i++) {\n  const [title, status] = input().split(\",\");\n  tasks.push({ title, done: status === \"done\" });\n}\nconsole.log(`Completed: ${countDone(tasks)}/${tasks.length}`);",
+       "explanation": "Read n, then n lines of title,status. Store task objects with boolean done. Define countDone(tasks), then print Completed: X/N.",
+       "verify": "\nif (countDone([]) !== 0 || countDone([{done: true},{done: false}]) !== 1) throw Error(\"countDone must return the completed count.\");",
+       "tests": [
+        {
+         "input": "2\nRead,done\nCode,todo",
+         "output": "Completed: 1/2"
+        },
+        {
+         "input": "0",
+         "output": "Completed: 0/0"
+        },
+        {
+         "input": "2\nA,done\nB,done",
+         "output": "Completed: 2/2"
+        },
+        {
+         "input": "1\nA,todo",
+         "output": "Completed: 0/1"
+        }
+       ],
+       "hints": [
+        "Keep parsing separate from counting.",
+        "Map the status text to a boolean and test an empty array."
+       ],
+       "topics": [
+        "problem-solving",
+        "dictionaries",
+        "functions"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "language": "java",
+   "slug": "java-core",
+   "title": "Java learning path",
+   "description": "3 assessed levels from the active application.",
+   "projectTask": null,
+   "levels": [
+    {
+     "id": 1,
+     "title": "Java Foundations",
+     "description": "Write a first Java program with variables, input, arithmetic and decisions.",
+     "objectives": [
+      "Declare typed variables and print them.",
+      "Read input with Scanner and format output.",
+      "Calculate with integer and decimal division correctly.",
+      "Choose a branch with if, else if and else."
+     ],
+     "lessons": [
+      {
+       "id": "variables",
+       "title": "Variables and types",
+       "summary": "Every Java program starts from a class with a main method: public static void main(String[] args). Statements end with a semicolon.",
+       "body": "Every Java program starts from a class with a main method: public static void main(String[] args). Statements end with a semicolon.\n\nJava is statically typed: each variable has a type that is fixed when it is declared, such as int for whole numbers, double for decimals, boolean for true/false and String for text.\n\nSystem.out.println prints a value and moves to a new line. final makes a variable a constant that cannot be reassigned.",
+       "exampleCode": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Maya\";\n        int age = 19;\n        age = age + 1;\n        System.out.println(name);\n        System.out.println(age);\n    }\n}",
+       "preparedOutput": "Maya\n20",
+       "minutes": 15,
+       "conceptTitle": "Declare typed variables and print them.",
+       "check": {
+        "prompt": "Which type should store the value 3.75?",
+        "code": null,
+        "options": [
+         "int",
+         "double",
+         "boolean"
+        ],
+        "correct": 1,
+        "explanation": "double stores numbers with a fractional part; int only stores whole numbers."
+       }
+      },
+      {
+       "id": "input-output",
+       "title": "Input and output",
+       "summary": "Scanner reads text typed by the user. Import it with import java.util.Scanner; and create it with new Scanner(System.in).",
+       "body": "Scanner reads text typed by the user. Import it with import java.util.Scanner; and create it with new Scanner(System.in).\n\nnextLine() reads a whole line as a String, nextInt() reads an int and nextDouble() reads a double.\n\nJoin text and values with +, or use System.out.printf with placeholders such as %d, %.2f and %s for formatted output.",
+       "exampleCode": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        System.out.println(\"Hello, \" + name + \"!\");\n    }\n}",
+       "preparedOutput": "Hello, Maya!",
+       "minutes": 15,
+       "conceptTitle": "Read input with Scanner and format output.",
+       "check": {
+        "prompt": "Which Scanner method reads a whole line of text?",
+        "code": null,
+        "options": [
+         "nextInt()",
+         "nextLine()",
+         "next()"
+        ],
+        "correct": 1,
+        "explanation": "nextLine() returns everything up to the end of the line as a String."
+       }
+      },
+      {
+       "id": "numbers",
+       "title": "Operators and arithmetic",
+       "summary": "Java supports +, -, *, / and % (remainder). The type of the operands decides the type of the result.",
+       "body": "Java supports +, -, *, / and % (remainder). The type of the operands decides the type of the result.\n\nDividing two int values performs integer division: 7 / 2 is 3, and the fractional part is dropped. Use a double operand, as in 7 / 2.0, to get 3.5.\n\nCompound operators such as += and ++ update a variable in place: count += 2 adds two, count++ adds one.",
+       "exampleCode": "int a = 7, b = 2;\nSystem.out.println(a / b);\nSystem.out.println(a % b);\nSystem.out.println(a / 2.0);",
+       "preparedOutput": "3\n1\n3.5",
+       "minutes": 15,
+       "conceptTitle": "Calculate with integer and decimal division correctly.",
+       "check": {
+        "prompt": "What does 7 / 2 print when both values are int?",
+        "code": null,
+        "options": [
+         "3.5",
+         "3",
+         "4"
+        ],
+        "correct": 1,
+        "explanation": "Integer division drops the fractional part, so the result is 3."
+       }
+      },
+      {
+       "id": "conditions",
+       "title": "Conditions and decisions",
+       "summary": "An if statement runs its block only when the condition in parentheses is true. Blocks are grouped with curly braces { }.",
+       "body": "An if statement runs its block only when the condition in parentheses is true. Blocks are grouped with curly braces { }.\n\nAdd else if for more cases and else for everything else. Comparison operators are ==, !=, <, <=, > and >=; combine conditions with && (and), || (or) and ! (not).\n\nCompare String contents with equals(), not ==: name.equals(\"Maya\").",
+       "exampleCode": "int score = 72;\nif (score >= 90) {\n    System.out.println(\"Excellent\");\n} else if (score >= 70) {\n    System.out.println(\"Passed\");\n} else {\n    System.out.println(\"Try again\");\n}",
+       "preparedOutput": "Passed",
+       "minutes": 15,
+       "conceptTitle": "Choose a branch with if, else if and else.",
+       "check": {
+        "prompt": "How should you compare the contents of two Strings in Java?",
+        "code": null,
+        "options": [
+         "a == b",
+         "a.equals(b)",
+         "a = b"
+        ],
+        "correct": 1,
+        "explanation": "equals() compares the characters; == compares object references."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "int count = 2;\ncount += 3;\nSystem.out.println(count);",
+       "options": [
+        "2",
+        "5",
+        "23"
+       ],
+       "correct": 1,
+       "explanation": "count += 3 adds three to 2, giving 5.",
+       "topic": "variables"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "System.out.println(9 / 4);",
+       "options": [
+        "2.25",
+        "2",
+        "3"
+       ],
+       "correct": 1,
+       "explanation": "Both operands are int, so integer division gives 2.",
+       "topic": "input-output"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "int x = 10;\nif (x > 10) {\n    System.out.println(\"A\");\n} else {\n    System.out.println(\"B\");\n}",
+       "options": [
+        "A",
+        "B",
+        "A and B"
+       ],
+       "correct": 1,
+       "explanation": "> excludes equality, so 10 > 10 is false and the else branch runs.",
+       "topic": "numbers"
+      },
+      {
+       "prompt": "Which line declares a constant?",
+       "code": "",
+       "options": [
+        "final int MAX = 5;",
+        "int MAX == 5;",
+        "const MAX = 5"
+       ],
+       "correct": 0,
+       "explanation": "In Java the final keyword prevents a variable from being reassigned.",
+       "topic": "conditions"
+      }
+     ],
+     "tasks": []
+    },
+    {
+     "id": 2,
+     "title": "Decisions and Loops",
+     "description": "Combine conditions, choose between many cases and repeat work with loops.",
+     "objectives": [
+      "Combine conditions with &&, || and !.",
+      "Choose between many fixed values with switch.",
+      "Repeat work a known number of times with for.",
+      "Repeat until a condition changes with while and do-while."
+     ],
+     "lessons": [
+      {
+       "id": "boolean-logic",
+       "title": "Boolean logic",
+       "summary": "&& (and) is true only when both conditions are true, || (or) is true when at least one is true, and ! (not) reverses a boolean.",
+       "body": "&& (and) is true only when both conditions are true, || (or) is true when at least one is true, and ! (not) reverses a boolean.\n\n&& and || short-circuit: Java stops as soon as the answer is known, so in (count > 0 && total / count > 5) the division never runs when count is 0.\n\nThe ternary operator picks one of two values in a single expression: String label = score >= 50 ? \"Pass\" : \"Fail\";",
+       "exampleCode": "int age = 16;\nboolean hasTicket = true;\nSystem.out.println(age >= 12 && hasTicket);\nSystem.out.println(age < 12 || !hasTicket);\nString label = age >= 18 ? \"Adult\" : \"Minor\";\nSystem.out.println(label);",
+       "preparedOutput": "true\nfalse\nMinor",
+       "minutes": 15,
+       "conceptTitle": "Combine conditions with &&, || and !.",
+       "check": {
+        "prompt": "When is a && b true?",
+        "code": null,
+        "options": [
+         "When at least one is true",
+         "Only when both are true",
+         "When both are false"
+        ],
+        "correct": 1,
+        "explanation": "&& requires both sides to be true."
+       }
+      },
+      {
+       "id": "switch",
+       "title": "Switch statements",
+       "summary": "switch compares one value against several case labels. It suits fixed choices such as menu options, days or grade letters.",
+       "body": "switch compares one value against several case labels. It suits fixed choices such as menu options, days or grade letters.\n\nThe arrow form (Java 14 and later) runs only the matching case: case 1 -> System.out.println(\"Start\");. Several labels can share one case: case 6, 7 -> ....\n\ndefault handles every value that no case matches. A switch expression can also produce a value: String name = switch (day) { case 1 -> \"Sun\"; default -> \"Other\"; };",
+       "exampleCode": "int option = 2;\nswitch (option) {\n    case 1 -> System.out.println(\"Start\");\n    case 2 -> System.out.println(\"Settings\");\n    case 3 -> System.out.println(\"Exit\");\n    default -> System.out.println(\"Unknown option\");\n}",
+       "preparedOutput": "Settings",
+       "minutes": 15,
+       "conceptTitle": "Choose between many fixed values with switch.",
+       "check": {
+        "prompt": "Which part of a switch runs when no case matches?",
+        "code": null,
+        "options": [
+         "The first case",
+         "default",
+         "Nothing ever runs"
+        ],
+        "correct": 1,
+        "explanation": "default handles values that no case label matches."
+       }
+      },
+      {
+       "id": "for-loops",
+       "title": "For loops",
+       "summary": "A for loop has three parts: for (int i = 0; i < 5; i++). The start runs once, the condition is checked before every round and the update runs after every round.",
+       "body": "A for loop has three parts: for (int i = 0; i < 5; i++). The start runs once, the condition is checked before every round and the update runs after every round.\n\nUse < n to run n times from 0 and <= n to include n when starting from 1. Getting this boundary wrong is the most common loop bug.\n\nDeclare accumulators such as int total = 0; before the loop and update them inside it.",
+       "exampleCode": "int total = 0;\nfor (int i = 1; i <= 4; i++) {\n    total += i;\n}\nSystem.out.println(total);",
+       "preparedOutput": "10",
+       "minutes": 15,
+       "conceptTitle": "Repeat work a known number of times with for.",
+       "check": {
+        "prompt": "How many times does for (int i = 0; i < 3; i++) run its body?",
+        "code": null,
+        "options": [
+         "2",
+         "3",
+         "4"
+        ],
+        "correct": 1,
+        "explanation": "i takes the values 0, 1 and 2."
+       }
+      },
+      {
+       "id": "while-loops",
+       "title": "While loops",
+       "summary": "while repeats its body as long as the condition is true. It can run zero times when the condition is false from the start.",
+       "body": "while repeats its body as long as the condition is true. It can run zero times when the condition is false from the start.\n\nSomething inside the loop must move the condition towards false; otherwise the loop never ends. break exits a loop early and continue skips to the next round.\n\ndo { ... } while (condition); checks the condition after the body, so the body always runs at least once.",
+       "exampleCode": "int count = 3;\nwhile (count > 0) {\n    System.out.println(count);\n    count--;\n}\nSystem.out.println(\"Go\");",
+       "preparedOutput": "3\n2\n1\nGo",
+       "minutes": 15,
+       "conceptTitle": "Repeat until a condition changes with while and do-while.",
+       "check": {
+        "prompt": "How many times does a do-while body run when the condition is false from the start?",
+        "code": null,
+        "options": [
+         "Zero times",
+         "Once",
+         "Forever"
+        ],
+        "correct": 1,
+        "explanation": "The condition is checked only after the first run."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "int x = 5;\nSystem.out.println(x > 3 && x < 5);",
+       "options": [
+        "true",
+        "false",
+        "5"
+       ],
+       "correct": 1,
+       "explanation": "x < 5 is false because x equals 5, so && gives false.",
+       "topic": "boolean-logic"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "int sum = 0;\nfor (int i = 0; i < 4; i++) {\n    sum += i;\n}\nSystem.out.println(sum);",
+       "options": [
+        "6",
+        "10",
+        "4"
+       ],
+       "correct": 0,
+       "explanation": "i takes 0, 1, 2 and 3, and their sum is 6.",
+       "topic": "switch"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "int n = 1;\nwhile (n < 10) {\n    n *= 2;\n}\nSystem.out.println(n);",
+       "options": [
+        "8",
+        "16",
+        "10"
+       ],
+       "correct": 1,
+       "explanation": "n goes 1, 2, 4, 8, 16; 16 is not below 10, so the loop stops.",
+       "topic": "for-loops"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "int day = 7;\nString type = switch (day) {\n    case 6, 7 -> \"Weekend\";\n    default -> \"Weekday\";\n};\nSystem.out.println(type);",
+       "options": [
+        "Weekday",
+        "Weekend",
+        "7"
+       ],
+       "correct": 1,
+       "explanation": "7 matches the case 6, 7 label.",
+       "topic": "while-loops"
+      }
+     ],
+     "tasks": []
+    },
+    {
+     "id": 3,
+     "title": "Functions and Collections",
+     "description": "Organise code in methods and store many values in arrays, lists and maps.",
+     "objectives": [
+      "Write methods with parameters and return values.",
+      "Store a fixed number of values in an array.",
+      "Use ArrayList for a collection that grows and shrinks.",
+      "Store key-value pairs in a HashMap."
+     ],
+     "lessons": [
+      {
+       "id": "methods",
+       "title": "Methods",
+       "summary": "A method groups reusable steps under a name. static int square(int n) { return n * n; } declares the return type (int), the name and the parameters.",
+       "body": "A method groups reusable steps under a name. static int square(int n) { return n * n; } declares the return type (int), the name and the parameters.\n\nreturn sends a value back to the caller and ends the method. A method declared void returns nothing and is used only for its effect, such as printing.\n\nMethods with the same name but different parameter lists can exist side by side (overloading), for example add(int, int) and add(double, double).",
+       "exampleCode": "public class Main {\n    static int square(int n) {\n        return n * n;\n    }\n\n    public static void main(String[] args) {\n        int result = square(4) + square(2);\n        System.out.println(result);\n    }\n}",
+       "preparedOutput": "20",
+       "minutes": 15,
+       "conceptTitle": "Write methods with parameters and return values.",
+       "check": {
+        "prompt": "What does a method declared with void return?",
+        "code": null,
+        "options": [
+         "An int",
+         "Nothing",
+         "A String"
+        ],
+        "correct": 1,
+        "explanation": "void means the method does not return a value."
+       }
+      },
+      {
+       "id": "arrays",
+       "title": "Arrays",
+       "summary": "An array holds a fixed number of values of one type: int[] scores = {70, 85, 90};. Its size cannot change after it is created.",
+       "body": "An array holds a fixed number of values of one type: int[] scores = {70, 85, 90};. Its size cannot change after it is created.\n\nIndexes start at 0, so the last item is scores[scores.length - 1]. Reading an index outside the array throws ArrayIndexOutOfBoundsException.\n\nThe enhanced for loop visits every value: for (int score : scores). Arrays.toString(scores) prints the whole array, and Arrays.sort(scores) sorts it.",
+       "exampleCode": "int[] scores = {70, 85, 90};\nint total = 0;\nfor (int score : scores) {\n    total += score;\n}\nSystem.out.println(scores.length);\nSystem.out.println(total);",
+       "preparedOutput": "3\n245",
+       "minutes": 15,
+       "conceptTitle": "Store a fixed number of values in an array.",
+       "check": {
+        "prompt": "What is the index of the first element of an array?",
+        "code": null,
+        "options": [
+         "1",
+         "0",
+         "-1"
+        ],
+        "correct": 1,
+        "explanation": "Java arrays start counting at index 0."
+       }
+      },
+      {
+       "id": "lists",
+       "title": "ArrayList",
+       "summary": "ArrayList<String> names = new ArrayList<>(); creates a list that can grow. Import it with import java.util.ArrayList;.",
+       "body": "ArrayList<String> names = new ArrayList<>(); creates a list that can grow. Import it with import java.util.ArrayList;.\n\nadd appends an item, get(i) reads one, set(i, value) replaces one, remove deletes one and size() returns the number of items.\n\nLists hold objects, so whole numbers are stored as Integer: ArrayList<Integer>. Java converts between int and Integer automatically.",
+       "exampleCode": "ArrayList<String> tasks = new ArrayList<>();\ntasks.add(\"Read\");\ntasks.add(\"Code\");\ntasks.add(\"Test\");\ntasks.remove(\"Code\");\nSystem.out.println(tasks.size());\nSystem.out.println(tasks.get(1));",
+       "preparedOutput": "2\nTest",
+       "minutes": 15,
+       "conceptTitle": "Use ArrayList for a collection that grows and shrinks.",
+       "check": {
+        "prompt": "Which method returns the number of items in an ArrayList?",
+        "code": null,
+        "options": [
+         "length",
+         "size()",
+         "count()"
+        ],
+        "correct": 1,
+        "explanation": "ArrayList uses size(); arrays use the length field."
+       }
+      },
+      {
+       "id": "maps",
+       "title": "HashMap",
+       "summary": "A HashMap stores values by key: HashMap<String, Integer> stock = new HashMap<>();. Import it with import java.util.HashMap;.",
+       "body": "A HashMap stores values by key: HashMap<String, Integer> stock = new HashMap<>();. Import it with import java.util.HashMap;.\n\nput(key, value) adds or replaces a value, get(key) reads it and returns null when the key is missing, and containsKey(key) checks whether it exists.\n\ngetOrDefault(key, 0) is handy for counting: counts.put(word, counts.getOrDefault(word, 0) + 1);. A HashMap does not keep any particular order.",
+       "exampleCode": "HashMap<String, Integer> stock = new HashMap<>();\nstock.put(\"pens\", 12);\nstock.put(\"books\", 3);\nstock.put(\"pens\", 10);\nSystem.out.println(stock.get(\"pens\"));\nSystem.out.println(stock.getOrDefault(\"bags\", 0));",
+       "preparedOutput": "10\n0",
+       "minutes": 15,
+       "conceptTitle": "Store key-value pairs in a HashMap.",
+       "check": {
+        "prompt": "What does put do when the key already exists?",
+        "code": null,
+        "options": [
+         "It throws an exception",
+         "It replaces the old value",
+         "It adds a second entry"
+        ],
+        "correct": 1,
+        "explanation": "A key appears only once; put replaces its value."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "int[] a = {4, 8, 15};\nSystem.out.println(a[a.length - 1]);",
+       "options": [
+        "8",
+        "15",
+        "3"
+       ],
+       "correct": 1,
+       "explanation": "length is 3, so index 2 holds the last value, 15.",
+       "topic": "methods"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "static int twice(int n) {\n    return n * 2;\n}\n// in main:\nSystem.out.println(twice(twice(3)));",
+       "options": [
+        "6",
+        "12",
+        "9"
+       ],
+       "correct": 1,
+       "explanation": "twice(3) is 6, and twice(6) is 12.",
+       "topic": "arrays"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "ArrayList<Integer> list = new ArrayList<>();\nlist.add(5);\nlist.add(7);\nlist.add(0, 1);\nSystem.out.println(list);",
+       "options": [
+        "[5, 7, 1]",
+        "[1, 5, 7]",
+        "[1, 7]"
+       ],
+       "correct": 1,
+       "explanation": "add(0, 1) inserts 1 at the front.",
+       "topic": "lists"
+      },
+      {
+       "prompt": "What does map.get(\"missing\") return for a HashMap<String, Integer> without that key?",
+       "code": "",
+       "options": [
+        "0",
+        "null",
+        "An empty String"
+       ],
+       "correct": 1,
+       "explanation": "get returns null when the key is missing; use getOrDefault for a default.",
+       "topic": "maps"
+      }
+     ],
+     "tasks": []
+    }
+   ]
+  },
+  {
+   "language": "csharp",
+   "slug": "csharp-core",
+   "title": "C# learning path",
+   "description": "3 assessed levels from the active application.",
+   "projectTask": "task-manager",
+   "levels": [
+    {
+     "id": 1,
+     "title": "C# Foundations",
+     "description": "Write a first C# program with variables, input, arithmetic and decisions.",
+     "objectives": [
+      "Declare typed variables and print them.",
+      "Read input with Console.ReadLine and use string interpolation.",
+      "Calculate with integer and decimal division correctly.",
+      "Choose a branch with if, else if and else."
+     ],
+     "lessons": [
+      {
+       "id": "variables",
+       "title": "Variables and types",
+       "summary": "Modern C# programs can start with top-level statements: the statements in Program.cs run from top to bottom. Each statement ends with a semicolon.",
+       "body": "Modern C# programs can start with top-level statements: the statements in Program.cs run from top to bottom. Each statement ends with a semicolon.\n\nC# is statically typed. Common types are int, double, bool and string. var lets the compiler infer the type from the value, but the type is still fixed.\n\nConsole.WriteLine prints a value followed by a new line. const declares a value that never changes.",
+       "exampleCode": "string name = \"Maya\";\nint age = 19;\nage = age + 1;\nConsole.WriteLine(name);\nConsole.WriteLine(age);",
+       "preparedOutput": "Maya\n20",
+       "minutes": 15,
+       "conceptTitle": "Declare typed variables and print them.",
+       "check": {
+        "prompt": "What does var count = 5; give count?",
+        "code": null,
+        "options": [
+         "No type",
+         "The type int, inferred by the compiler",
+         "The type string"
+        ],
+        "correct": 1,
+        "explanation": "var asks the compiler to infer the type; 5 is an int, so count is an int."
+       }
+      },
+      {
+       "id": "input-output",
+       "title": "Input and output",
+       "summary": "Console.ReadLine() reads one line typed by the user and returns it as a string.",
+       "body": "Console.ReadLine() reads one line typed by the user and returns it as a string.\n\nConvert text to a number with int.Parse(text) or double.Parse(text). int.TryParse is safer because it does not throw on invalid input.\n\nString interpolation puts values inside text: $\"Hello, {name}!\". Format numbers with {price:F2} for two decimals.",
+       "exampleCode": "string name = Console.ReadLine();\nConsole.WriteLine($\"Hello, {name}!\");",
+       "preparedOutput": "Hello, Maya!",
+       "minutes": 15,
+       "conceptTitle": "Read input with Console.ReadLine and use string interpolation.",
+       "check": {
+        "prompt": "What does Console.ReadLine() return?",
+        "code": null,
+        "options": [
+         "An int",
+         "A string",
+         "Nothing"
+        ],
+        "correct": 1,
+        "explanation": "ReadLine returns the typed line as a string; convert it before doing arithmetic."
+       }
+      },
+      {
+       "id": "numbers",
+       "title": "Operators and arithmetic",
+       "summary": "C# supports +, -, *, / and % (remainder). The operand types decide the result type.",
+       "body": "C# supports +, -, *, / and % (remainder). The operand types decide the result type.\n\nDividing two int values gives an int: 7 / 2 is 3. Use a double, as in 7 / 2.0, to get 3.5.\n\nCompound operators such as += and ++ update a variable in place. Math.Round and Math.Max help with common calculations.",
+       "exampleCode": "int a = 7, b = 2;\nConsole.WriteLine(a / b);\nConsole.WriteLine(a % b);\nConsole.WriteLine(a / 2.0);",
+       "preparedOutput": "3\n1\n3.5",
+       "minutes": 15,
+       "conceptTitle": "Calculate with integer and decimal division correctly.",
+       "check": {
+        "prompt": "What is 7 % 2?",
+        "code": null,
+        "options": [
+         "3",
+         "1",
+         "3.5"
+        ],
+        "correct": 1,
+        "explanation": "% gives the remainder of the division: 7 = 2 × 3 + 1."
+       }
+      },
+      {
+       "id": "conditions",
+       "title": "Conditions and decisions",
+       "summary": "if runs its block when the condition is true. Blocks use curly braces { }.",
+       "body": "if runs its block when the condition is true. Blocks use curly braces { }.\n\nUse else if for more cases and else for the rest. Combine conditions with && (and), || (or) and ! (not).\n\nIn C#, == compares string contents directly: name == \"Maya\" is true when the text matches.",
+       "exampleCode": "int score = 72;\nif (score >= 90)\n{\n    Console.WriteLine(\"Excellent\");\n}\nelse if (score >= 70)\n{\n    Console.WriteLine(\"Passed\");\n}\nelse\n{\n    Console.WriteLine(\"Try again\");\n}",
+       "preparedOutput": "Passed",
+       "minutes": 15,
+       "conceptTitle": "Choose a branch with if, else if and else.",
+       "check": {
+        "prompt": "Which operator means \"and\" in a C# condition?",
+        "code": null,
+        "options": [
+         "&&",
+         "and",
+         "||"
+        ],
+        "correct": 0,
+        "explanation": "&& is true only when both conditions are true."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "int count = 2;\ncount += 3;\nConsole.WriteLine(count);",
+       "options": [
+        "2",
+        "5",
+        "23"
+       ],
+       "correct": 1,
+       "explanation": "count += 3 adds three to 2, giving 5.",
+       "topic": "variables"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "Console.WriteLine(9 / 4);",
+       "options": [
+        "2.25",
+        "2",
+        "3"
+       ],
+       "correct": 1,
+       "explanation": "Both operands are int, so integer division gives 2.",
+       "topic": "input-output"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "string name = \"Maya\";\nConsole.WriteLine($\"Hi {name}\");",
+       "options": [
+        "Hi {name}",
+        "Hi Maya",
+        "Hi name"
+       ],
+       "correct": 1,
+       "explanation": "The $ prefix makes {name} insert the variable's value.",
+       "topic": "numbers"
+      },
+      {
+       "prompt": "Which converts the text \"42\" into a number?",
+       "code": "",
+       "options": [
+        "int.Parse(\"42\")",
+        "\"42\".ToString()",
+        "Console.ReadLine(\"42\")"
+       ],
+       "correct": 0,
+       "explanation": "int.Parse converts numeric text to an int.",
+       "topic": "conditions"
+      }
+     ],
+     "tasks": [
+      {
+       "id": "student-profile",
+       "code": "csharp:student-profile",
+       "kind": "Exercise",
+       "order": 1,
+       "title": "Create a C# learner profile",
+       "description": "Read a name and age, then print a labelled learner profile.",
+       "requirements": "1. Read a name and an integer age on separate lines.\n2. Print Name, Age and Track on separate lines exactly as shown.\n3. Use C# as the track; do not print input prompts.",
+       "input": "Maya\n20",
+       "output": "Name: Maya\nAge: 20\nTrack: C#\n",
+       "starter": "using System;\nstring name = Console.ReadLine() ?? \"\";\nint age = int.Parse(Console.ReadLine() ?? \"0\");\n// Print the three labelled lines.\n",
+       "solution": "using System;\nstring name = Console.ReadLine() ?? \"\";\nint age = int.Parse(Console.ReadLine() ?? \"0\");\nConsole.WriteLine(\"Name: \" + name);\nConsole.WriteLine(\"Age: \" + age);\nConsole.WriteLine(\"Track: C#\");",
+       "explanation": "ReadLine returns text. Parse converts the age to an integer. WriteLine prints each labelled value on its own line.",
+       "verify": null,
+       "tests": [
+        {
+         "input": "Maya\n20",
+         "output": "Name: Maya\nAge: 20\nTrack: C#\n"
+        },
+        {
+         "input": "Omar\n0",
+         "output": "Name: Omar\nAge: 0\nTrack: C#\n"
+        }
+       ],
+       "hints": [
+        "Read the name before reading the age.",
+        "Use Console.WriteLine with the exact labels and spaces."
+       ],
+       "topics": [
+        "variables",
+        "input-output"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 2,
+     "title": "Decisions and Loops",
+     "description": "Combine conditions, choose between many cases and repeat work with loops.",
+     "objectives": [
+      "Combine conditions with &&, || and !.",
+      "Choose between many fixed values with switch.",
+      "Repeat work a known number of times with for and foreach.",
+      "Repeat until a condition changes with while and do-while."
+     ],
+     "lessons": [
+      {
+       "id": "boolean-logic",
+       "title": "Boolean logic",
+       "summary": "&& (and) is true only when both conditions are true, || (or) is true when at least one is true, and ! (not) reverses a bool.",
+       "body": "&& (and) is true only when both conditions are true, || (or) is true when at least one is true, and ! (not) reverses a bool.\n\n&& and || short-circuit: C# stops as soon as the answer is known, so in (count > 0 && total / count > 5) the division never runs when count is 0.\n\nThe conditional operator picks one of two values in a single expression: string label = score >= 50 ? \"Pass\" : \"Fail\";",
+       "exampleCode": "int age = 16;\nbool hasTicket = true;\nConsole.WriteLine(age >= 12 && hasTicket);\nConsole.WriteLine(age < 12 || !hasTicket);\nstring label = age >= 18 ? \"Adult\" : \"Minor\";\nConsole.WriteLine(label);",
+       "preparedOutput": "True\nFalse\nMinor",
+       "minutes": 15,
+       "conceptTitle": "Combine conditions with &&, || and !.",
+       "check": {
+        "prompt": "When is a && b true?",
+        "code": null,
+        "options": [
+         "When at least one is true",
+         "Only when both are true",
+         "When both are false"
+        ],
+        "correct": 1,
+        "explanation": "&& requires both sides to be true."
+       }
+      },
+      {
+       "id": "switch",
+       "title": "Switch statements and expressions",
+       "summary": "A switch statement compares one value against several case labels. In C# every case section must end with break (or return), so execution never falls through by accident.",
+       "body": "A switch statement compares one value against several case labels. In C# every case section must end with break (or return), so execution never falls through by accident.\n\nA switch expression produces a value in one compact form: string name = day switch { 6 or 7 => \"Weekend\", _ => \"Weekday\" };. The underscore _ is the default case.\n\nPatterns make switch expressions powerful: score switch { >= 90 => \"A\", >= 80 => \"B\", _ => \"C\" } chooses by range.",
+       "exampleCode": "int option = 2;\nswitch (option)\n{\n    case 1:\n        Console.WriteLine(\"Start\");\n        break;\n    case 2:\n        Console.WriteLine(\"Settings\");\n        break;\n    default:\n        Console.WriteLine(\"Unknown option\");\n        break;\n}",
+       "preparedOutput": "Settings",
+       "minutes": 15,
+       "conceptTitle": "Choose between many fixed values with switch.",
+       "check": {
+        "prompt": "What does _ mean in a C# switch expression?",
+        "code": null,
+        "options": [
+         "An error",
+         "The default case that matches anything",
+         "An empty string"
+        ],
+        "correct": 1,
+        "explanation": "_ is the discard pattern; it matches every remaining value."
+       }
+      },
+      {
+       "id": "for-loops",
+       "title": "For and foreach loops",
+       "summary": "A for loop has three parts: for (int i = 0; i < 5; i++). The start runs once, the condition is checked before every round and the update runs after every round.",
+       "body": "A for loop has three parts: for (int i = 0; i < 5; i++). The start runs once, the condition is checked before every round and the update runs after every round.\n\nUse < n to run n times from 0 and <= n to include n when starting from 1. Getting this boundary wrong is the most common loop bug.\n\nforeach visits every item of a collection without an index: foreach (var letter in \"code\"). Declare accumulators before the loop.",
+       "exampleCode": "int total = 0;\nfor (int i = 1; i <= 4; i++)\n{\n    total += i;\n}\nConsole.WriteLine(total);",
+       "preparedOutput": "10",
+       "minutes": 15,
+       "conceptTitle": "Repeat work a known number of times with for and foreach.",
+       "check": {
+        "prompt": "How many times does for (int i = 0; i < 3; i++) run its body?",
+        "code": null,
+        "options": [
+         "2",
+         "3",
+         "4"
+        ],
+        "correct": 1,
+        "explanation": "i takes the values 0, 1 and 2."
+       }
+      },
+      {
+       "id": "while-loops",
+       "title": "While loops",
+       "summary": "while repeats its body as long as the condition is true. It can run zero times when the condition is false from the start.",
+       "body": "while repeats its body as long as the condition is true. It can run zero times when the condition is false from the start.\n\nSomething inside the loop must move the condition towards false; otherwise the loop never ends. break exits a loop early and continue skips to the next round.\n\ndo { ... } while (condition); checks the condition after the body, so the body always runs at least once.",
+       "exampleCode": "int count = 3;\nwhile (count > 0)\n{\n    Console.WriteLine(count);\n    count--;\n}\nConsole.WriteLine(\"Go\");",
+       "preparedOutput": "3\n2\n1\nGo",
+       "minutes": 15,
+       "conceptTitle": "Repeat until a condition changes with while and do-while.",
+       "check": {
+        "prompt": "How many times does a do-while body run when the condition is false from the start?",
+        "code": null,
+        "options": [
+         "Zero times",
+         "Once",
+         "Forever"
+        ],
+        "correct": 1,
+        "explanation": "The condition is checked only after the first run."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "int x = 5;\nConsole.WriteLine(x > 3 && x < 5);",
+       "options": [
+        "True",
+        "False",
+        "5"
+       ],
+       "correct": 1,
+       "explanation": "x < 5 is false because x equals 5, so && gives False.",
+       "topic": "boolean-logic"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "int sum = 0;\nfor (int i = 0; i < 4; i++)\n{\n    sum += i;\n}\nConsole.WriteLine(sum);",
+       "options": [
+        "6",
+        "10",
+        "4"
+       ],
+       "correct": 0,
+       "explanation": "i takes 0, 1, 2 and 3, and their sum is 6.",
+       "topic": "switch"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "int n = 1;\nwhile (n < 10)\n{\n    n *= 2;\n}\nConsole.WriteLine(n);",
+       "options": [
+        "8",
+        "16",
+        "10"
+       ],
+       "correct": 1,
+       "explanation": "n goes 1, 2, 4, 8, 16; 16 is not below 10, so the loop stops.",
+       "topic": "for-loops"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "int day = 7;\nstring type = day switch\n{\n    6 or 7 => \"Weekend\",\n    _ => \"Weekday\"\n};\nConsole.WriteLine(type);",
+       "options": [
+        "Weekday",
+        "Weekend",
+        "7"
+       ],
+       "correct": 1,
+       "explanation": "7 matches the 6 or 7 pattern.",
+       "topic": "while-loops"
+      }
+     ],
+     "tasks": [
+      {
+       "id": "number-summary",
+       "code": "csharp:number-summary",
+       "kind": "Exercise",
+       "order": 1,
+       "title": "Summarize numbers in C#",
+       "description": "Use a loop to sum numbers and count positive values.",
+       "requirements": "1. Read n, then n integer values, one per line.\n2. Print Sum: X and Positive: Y on separate lines.\n3. Handle n = 0 without reading another value.",
+       "input": "3\n2\n-1\n4",
+       "output": "Sum: 5\nPositive: 2\n",
+       "starter": "using System;\nint n = int.Parse(Console.ReadLine() ?? \"0\");\nint total = 0, positive = 0;\n// Read the values and print the summary.\n",
+       "solution": "using System;\nint n = int.Parse(Console.ReadLine() ?? \"0\");\nint total = 0, positive = 0;\nfor (int i = 0; i < n; i++)\n{\n    int value = int.Parse(Console.ReadLine() ?? \"0\");\n    total += value;\n    if (value > 0) positive++;\n}\nConsole.WriteLine(\"Sum: \" + total);\nConsole.WriteLine(\"Positive: \" + positive);",
+       "explanation": "The for loop reads exactly n values. An accumulator stores the sum and an if statement counts strictly positive values.",
+       "verify": null,
+       "tests": [
+        {
+         "input": "3\n2\n-1\n4",
+         "output": "Sum: 5\nPositive: 2\n"
+        },
+        {
+         "input": "0",
+         "output": "Sum: 0\nPositive: 0\n"
+        },
+        {
+         "input": "2\n-3\n0",
+         "output": "Sum: -3\nPositive: 0\n"
+        }
+       ],
+       "hints": [
+        "Declare both counters before the loop.",
+        "Zero is not positive; use value > 0."
+       ],
+       "topics": [
+        "for-loops",
+        "boolean-logic"
+       ]
+      }
+     ]
+    },
+    {
+     "id": 3,
+     "title": "Functions and Collections",
+     "description": "Organise code in methods and store many values in arrays, lists and dictionaries.",
+     "objectives": [
+      "Write methods with parameters and return values.",
+      "Store a fixed number of values in an array.",
+      "Use List<T> for a collection that grows and shrinks.",
+      "Store key-value pairs in a Dictionary."
+     ],
+     "lessons": [
+      {
+       "id": "methods",
+       "title": "Methods",
+       "summary": "A method groups reusable steps under a name. int Square(int n) { return n * n; } declares the return type (int), the name and the parameters. In top-level programs such local functions can be written below the code that calls them.",
+       "body": "A method groups reusable steps under a name. int Square(int n) { return n * n; } declares the return type (int), the name and the parameters. In top-level programs such local functions can be written below the code that calls them.\n\nreturn sends a value back to the caller and ends the method. A method declared void returns nothing and is used only for its effect, such as printing.\n\nShort methods can use expression bodies: int Square(int n) => n * n;. Parameters can have default values: string Greet(string name = \"Guest\").",
+       "exampleCode": "int result = Square(4) + Square(2);\nConsole.WriteLine(result);\n\nint Square(int n)\n{\n    return n * n;\n}",
+       "preparedOutput": "20",
+       "minutes": 15,
+       "conceptTitle": "Write methods with parameters and return values.",
+       "check": {
+        "prompt": "What does a method declared with void return?",
+        "code": null,
+        "options": [
+         "An int",
+         "Nothing",
+         "A string"
+        ],
+        "correct": 1,
+        "explanation": "void means the method does not return a value."
+       }
+      },
+      {
+       "id": "arrays",
+       "title": "Arrays",
+       "summary": "An array holds a fixed number of values of one type: int[] scores = { 70, 85, 90 };. Its size cannot change after it is created.",
+       "body": "An array holds a fixed number of values of one type: int[] scores = { 70, 85, 90 };. Its size cannot change after it is created.\n\nIndexes start at 0, so the last item is scores[scores.Length - 1] (or scores[^1]). Reading an index outside the array throws IndexOutOfRangeException.\n\nforeach visits every value, and Array.Sort(scores) sorts the array in place. string.Join(\", \", scores) turns it into readable text.",
+       "exampleCode": "int[] scores = { 70, 85, 90 };\nint total = 0;\nforeach (int score in scores)\n{\n    total += score;\n}\nConsole.WriteLine(scores.Length);\nConsole.WriteLine(total);",
+       "preparedOutput": "3\n245",
+       "minutes": 15,
+       "conceptTitle": "Store a fixed number of values in an array.",
+       "check": {
+        "prompt": "What is the index of the first element of an array?",
+        "code": null,
+        "options": [
+         "1",
+         "0",
+         "-1"
+        ],
+        "correct": 1,
+        "explanation": "C# arrays start counting at index 0."
+       }
+      },
+      {
+       "id": "lists",
+       "title": "List<T>",
+       "summary": "List<string> names = new List<string>(); creates a list that can grow. With the usual implicit usings in .NET 6 and later, no extra using is needed.",
+       "body": "List<string> names = new List<string>(); creates a list that can grow. With the usual implicit usings in .NET 6 and later, no extra using is needed.\n\nAdd appends an item, the indexer names[i] reads or replaces one, Remove deletes one, Insert puts one at a position and Count returns the number of items.\n\nContains checks whether a value exists, and Sort sorts the list in place.",
+       "exampleCode": "List<string> tasks = new List<string>();\ntasks.Add(\"Read\");\ntasks.Add(\"Code\");\ntasks.Add(\"Test\");\ntasks.Remove(\"Code\");\nConsole.WriteLine(tasks.Count);\nConsole.WriteLine(tasks[1]);",
+       "preparedOutput": "2\nTest",
+       "minutes": 15,
+       "conceptTitle": "Use List<T> for a collection that grows and shrinks.",
+       "check": {
+        "prompt": "Which property returns the number of items in a List<T>?",
+        "code": null,
+        "options": [
+         "Length",
+         "Count",
+         "Size()"
+        ],
+        "correct": 1,
+        "explanation": "List<T> uses Count; arrays use Length."
+       }
+      },
+      {
+       "id": "dictionaries",
+       "title": "Dictionary<TKey, TValue>",
+       "summary": "A Dictionary stores values by key: var stock = new Dictionary<string, int>();. Each key appears only once.",
+       "body": "A Dictionary stores values by key: var stock = new Dictionary<string, int>();. Each key appears only once.\n\nstock[key] = value adds or replaces a value. Reading stock[key] for a missing key throws KeyNotFoundException, so check with ContainsKey or use TryGetValue.\n\nGetValueOrDefault(key) returns the default (0 for int) when the key is missing, which is handy for counting.",
+       "exampleCode": "var stock = new Dictionary<string, int>();\nstock[\"pens\"] = 12;\nstock[\"books\"] = 3;\nstock[\"pens\"] = 10;\nConsole.WriteLine(stock[\"pens\"]);\nConsole.WriteLine(stock.GetValueOrDefault(\"bags\"));",
+       "preparedOutput": "10\n0",
+       "minutes": 15,
+       "conceptTitle": "Store key-value pairs in a Dictionary.",
+       "check": {
+        "prompt": "What happens when you read dict[\"missing\"] for a key that does not exist?",
+        "code": null,
+        "options": [
+         "It returns null",
+         "It throws KeyNotFoundException",
+         "It returns 0"
+        ],
+        "correct": 1,
+        "explanation": "The indexer throws; use TryGetValue or GetValueOrDefault for missing keys."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "int[] a = { 4, 8, 15 };\nConsole.WriteLine(a[a.Length - 1]);",
+       "options": [
+        "8",
+        "15",
+        "3"
+       ],
+       "correct": 1,
+       "explanation": "Length is 3, so index 2 holds the last value, 15.",
+       "topic": "methods"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "Console.WriteLine(Twice(Twice(3)));\n\nint Twice(int n) => n * 2;",
+       "options": [
+        "6",
+        "12",
+        "9"
+       ],
+       "correct": 1,
+       "explanation": "Twice(3) is 6, and Twice(6) is 12.",
+       "topic": "arrays"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "var list = new List<int> { 5, 7 };\nlist.Insert(0, 1);\nConsole.WriteLine(string.Join(\", \", list));",
+       "options": [
+        "5, 7, 1",
+        "1, 5, 7",
+        "1, 7"
+       ],
+       "correct": 1,
+       "explanation": "Insert(0, 1) puts 1 at the front.",
+       "topic": "lists"
+      },
+      {
+       "prompt": "Which call reads a Dictionary value safely when the key may be missing?",
+       "code": "",
+       "options": [
+        "dict[key]",
+        "dict.TryGetValue(key, out var value)",
+        "dict.Get(key)"
+       ],
+       "correct": 1,
+       "explanation": "TryGetValue returns false instead of throwing when the key is missing.",
+       "topic": "dictionaries"
+      }
+     ],
+     "tasks": [
+      {
+       "id": "task-manager",
+       "code": "csharp:task-manager",
+       "kind": "FinalProject",
+       "order": 1,
+       "title": "Build a C# Study Task Manager",
+       "description": "A console project that stores study tasks and reports completion.",
+       "requirements": "1. Read n, then n title,status lines, where status is done or todo.\n2. Store the records in a List and use a method to count done records.\n3. Print Completed: X/N and handle an empty list.",
+       "input": "2\nRead,done\nCode,todo",
+       "output": "Completed: 1/2\n",
+       "starter": "using System;\nusing System.Collections.Generic;\nint n = int.Parse(Console.ReadLine() ?? \"0\");\nvar tasks = new List<(string Title, bool Done)>();\n// Read records, count completed tasks and print the summary.\n",
+       "solution": "using System;\nusing System.Collections.Generic;\nint n = int.Parse(Console.ReadLine() ?? \"0\");\nvar tasks = new List<(string Title, bool Done)>();\nfor (int i = 0; i < n; i++)\n{\n    string[] parts = (Console.ReadLine() ?? \"\").Split(',', 2);\n    tasks.Add((parts[0], parts[1] == \"done\"));\n}\nstatic int CountDone(List<(string Title, bool Done)> items)\n{\n    int count = 0;\n    foreach (var item in items) if (item.Done) count++;\n    return count;\n}\nConsole.WriteLine($\"Completed: {CountDone(tasks)}/{tasks.Count}\");",
+       "explanation": "A list stores the task records. CountDone visits each record and returns the number whose Done value is true. The empty list naturally produces zero.",
+       "verify": null,
+       "tests": [
+        {
+         "input": "2\nRead,done\nCode,todo",
+         "output": "Completed: 1/2\n"
+        },
+        {
+         "input": "0",
+         "output": "Completed: 0/0\n"
+        },
+        {
+         "input": "2\nLearn,done\nBuild,done",
+         "output": "Completed: 2/2\n"
+        }
+       ],
+       "hints": [
+        "Split each input record at the first comma.",
+        "Count only records whose status is done.",
+        "An empty list must produce Completed: 0/0."
+       ],
+       "topics": [
+        "methods",
+        "lists"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "language": "cpp",
+   "slug": "cpp-core",
+   "title": "C++ learning path",
+   "description": "1 assessed levels from the active application.",
+   "projectTask": null,
+   "levels": [
+    {
+     "id": 1,
+     "title": "C++ Foundations",
+     "description": "Write a first C++ program with variables, input, arithmetic and decisions.",
+     "objectives": [
+      "Declare typed variables and print them.",
+      "Read input with std::cin and print with std::cout.",
+      "Calculate with integer and decimal division correctly.",
+      "Choose a branch with if, else if and else."
+     ],
+     "lessons": [
+      {
+       "id": "variables",
+       "title": "Variables and types",
+       "summary": "A C++ program starts in int main(). Include <iostream> to use input and output, and end each statement with a semicolon.",
+       "body": "A C++ program starts in int main(). Include <iostream> to use input and output, and end each statement with a semicolon.\n\nC++ is statically typed: int stores whole numbers, double stores decimals, bool stores true/false and std::string (from <string>) stores text.\n\nstd::cout << value prints a value; std::endl or \"\\n\" ends the line. const makes a value read-only.",
+       "exampleCode": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name = \"Maya\";\n    int age = 19;\n    age = age + 1;\n    std::cout << name << \"\\n\";\n    std::cout << age << \"\\n\";\n    return 0;\n}",
+       "preparedOutput": "Maya\n20",
+       "minutes": 15,
+       "conceptTitle": "Declare typed variables and print them.",
+       "check": {
+        "prompt": "Which header do you include to use std::cout?",
+        "code": null,
+        "options": [
+         "<string>",
+         "<iostream>",
+         "<cmath>"
+        ],
+        "correct": 1,
+        "explanation": "std::cout and std::cin are declared in <iostream>."
+       }
+      },
+      {
+       "id": "input-output",
+       "title": "Input and output",
+       "summary": "std::cin >> variable reads the next value, separated by spaces, into a variable of the right type.",
+       "body": "std::cin >> variable reads the next value, separated by spaces, into a variable of the right type.\n\nstd::getline(std::cin, line) reads a whole line, including spaces, into a std::string.\n\nChain several values in one statement: std::cout << \"Hello, \" << name << \"!\\n\";",
+       "exampleCode": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name;\n    std::getline(std::cin, name);\n    std::cout << \"Hello, \" << name << \"!\\n\";\n}",
+       "preparedOutput": "Hello, Maya!",
+       "minutes": 15,
+       "conceptTitle": "Read input with std::cin and print with std::cout.",
+       "check": {
+        "prompt": "Which reads a full line that may contain spaces?",
+        "code": null,
+        "options": [
+         "std::cin >> line",
+         "std::getline(std::cin, line)",
+         "std::cout << line"
+        ],
+        "correct": 1,
+        "explanation": "std::getline reads up to the end of the line; >> stops at the first space."
+       }
+      },
+      {
+       "id": "numbers",
+       "title": "Operators and arithmetic",
+       "summary": "C++ supports +, -, *, / and % (remainder, for integers). The operand types decide the result type.",
+       "body": "C++ supports +, -, *, / and % (remainder, for integers). The operand types decide the result type.\n\nDividing two int values performs integer division: 7 / 2 is 3. Use a double, as in 7 / 2.0, to get 3.5.\n\nCompound operators such as += and ++ update a variable in place.",
+       "exampleCode": "int a = 7, b = 2;\nstd::cout << a / b << \"\\n\";\nstd::cout << a % b << \"\\n\";\nstd::cout << a / 2.0 << \"\\n\";",
+       "preparedOutput": "3\n1\n3.5",
+       "minutes": 15,
+       "conceptTitle": "Calculate with integer and decimal division correctly.",
+       "check": {
+        "prompt": "What does 7 / 2.0 produce?",
+        "code": null,
+        "options": [
+         "3",
+         "3.5",
+         "4"
+        ],
+        "correct": 1,
+        "explanation": "One double operand makes the division produce a double, 3.5."
+       }
+      },
+      {
+       "id": "conditions",
+       "title": "Conditions and decisions",
+       "summary": "if runs its block when the condition is true. Blocks use curly braces { }.",
+       "body": "if runs its block when the condition is true. Blocks use curly braces { }.\n\nUse else if for more cases and else for the rest. Combine conditions with && (and), || (or) and ! (not).\n\nBe careful: = assigns while == compares. if (x = 5) assigns 5 and is always true, which is a common bug.",
+       "exampleCode": "int score = 72;\nif (score >= 90) {\n    std::cout << \"Excellent\\n\";\n} else if (score >= 70) {\n    std::cout << \"Passed\\n\";\n} else {\n    std::cout << \"Try again\\n\";\n}",
+       "preparedOutput": "Passed",
+       "minutes": 15,
+       "conceptTitle": "Choose a branch with if, else if and else.",
+       "check": {
+        "prompt": "Which operator compares two values for equality?",
+        "code": null,
+        "options": [
+         "=",
+         "==",
+         "!="
+        ],
+        "correct": 1,
+        "explanation": "== compares; a single = assigns a value."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "int count = 2;\ncount += 3;\nstd::cout << count;",
+       "options": [
+        "2",
+        "5",
+        "23"
+       ],
+       "correct": 1,
+       "explanation": "count += 3 adds three to 2, giving 5.",
+       "topic": "variables"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "std::cout << 9 / 4;",
+       "options": [
+        "2.25",
+        "2",
+        "3"
+       ],
+       "correct": 1,
+       "explanation": "Both operands are int, so integer division gives 2.",
+       "topic": "input-output"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "int x = 10;\nif (x > 10) {\n    std::cout << \"A\";\n} else {\n    std::cout << \"B\";\n}",
+       "options": [
+        "A",
+        "B",
+        "AB"
+       ],
+       "correct": 1,
+       "explanation": "> excludes equality, so the else branch runs.",
+       "topic": "numbers"
+      },
+      {
+       "prompt": "Input is: Maya Ali. What does std::cin >> name store?",
+       "code": "",
+       "options": [
+        "Maya Ali",
+        "Maya",
+        "Nothing"
+       ],
+       "correct": 1,
+       "explanation": ">> stops reading at the first space, so name holds Maya.",
+       "topic": "conditions"
+      }
+     ],
+     "tasks": []
+    }
+   ]
+  },
+  {
+   "language": "typescript",
+   "slug": "typescript-core",
+   "title": "TypeScript learning path",
+   "description": "1 assessed levels from the active application.",
+   "projectTask": null,
+   "levels": [
+    {
+     "id": 1,
+     "title": "TypeScript Foundations",
+     "description": "Write typed TypeScript with variables, functions, arithmetic and decisions.",
+     "objectives": [
+      "Declare variables with explicit or inferred types.",
+      "Annotate parameters and return types.",
+      "Calculate and format results.",
+      "Choose a branch and narrow a union type."
+     ],
+     "lessons": [
+      {
+       "id": "variables",
+       "title": "Variables and type annotations",
+       "summary": "TypeScript is JavaScript with static types. The compiler checks types before the code runs, then outputs plain JavaScript.",
+       "body": "TypeScript is JavaScript with static types. The compiler checks types before the code runs, then outputs plain JavaScript.\n\nAdd a type after a colon: let age: number = 19. Basic types are number, string and boolean. When you assign a value directly, TypeScript usually infers the type for you.\n\nUse const for a binding that never changes and let for one that does. Assigning a value of the wrong type, such as age = \"twenty\", is a compile error.",
+       "exampleCode": "const name: string = \"Maya\";\nlet age: number = 19;\nage += 1;\nconsole.log(name);\nconsole.log(age);",
+       "preparedOutput": "Maya\n20",
+       "minutes": 15,
+       "conceptTitle": "Declare variables with explicit or inferred types.",
+       "check": {
+        "prompt": "What happens with let age: number = 19; age = \"twenty\";?",
+        "code": null,
+        "options": [
+         "It runs and prints twenty",
+         "The compiler reports a type error",
+         "age becomes 0"
+        ],
+        "correct": 1,
+        "explanation": "A string cannot be assigned to a variable declared as number."
+       }
+      },
+      {
+       "id": "functions",
+       "title": "Typed functions",
+       "summary": "Give each parameter a type and, optionally, the return type: function add(a: number, b: number): number { return a + b; }.",
+       "body": "Give each parameter a type and, optionally, the return type: function add(a: number, b: number): number { return a + b; }.\n\nCalling a function with the wrong argument types or the wrong number of arguments is a compile error, which catches many bugs early.\n\nMark a parameter optional with ?, as in greet(name?: string). A function that returns nothing has the return type void.",
+       "exampleCode": "function add(a: number, b: number): number {\n  return a + b;\n}\nconsole.log(add(3, 4));",
+       "preparedOutput": "7",
+       "minutes": 15,
+       "conceptTitle": "Annotate parameters and return types.",
+       "check": {
+        "prompt": "What does the : number after the parentheses describe?",
+        "code": null,
+        "options": [
+         "The first parameter",
+         "The return type",
+         "The function name"
+        ],
+        "correct": 1,
+        "explanation": "The annotation after the parameter list is the type the function returns."
+       }
+      },
+      {
+       "id": "numbers",
+       "title": "Operators and template strings",
+       "summary": "TypeScript uses JavaScript's operators: +, -, *, / and %. There is one number type, so 7 / 2 is 3.5.",
+       "body": "TypeScript uses JavaScript's operators: +, -, *, / and %. There is one number type, so 7 / 2 is 3.5.\n\nUse Math.floor(7 / 2) for whole-number division. toFixed(2) formats a number with two decimals as a string.\n\nTemplate strings use backticks and ${}: `Total: ${price * qty}`. The + operator joins text when either side is a string.",
+       "exampleCode": "const price: number = 2.5;\nconst qty: number = 3;\nconsole.log(7 / 2);\nconsole.log(`Total: ${(price * qty).toFixed(2)}`);",
+       "preparedOutput": "3.5\nTotal: 7.50",
+       "minutes": 15,
+       "conceptTitle": "Calculate and format results.",
+       "check": {
+        "prompt": "What does 7 / 2 produce in TypeScript?",
+        "code": null,
+        "options": [
+         "3",
+         "3.5",
+         "4"
+        ],
+        "correct": 1,
+        "explanation": "TypeScript has a single number type, so division keeps the fractional part."
+       }
+      },
+      {
+       "id": "conditions",
+       "title": "Conditions and union types",
+       "summary": "if, else if and else choose a branch. Prefer === and !== because they compare without type conversion.",
+       "body": "if, else if and else choose a branch. Prefer === and !== because they compare without type conversion.\n\nA union type allows several types: let id: number | string. Inside if (typeof id === \"string\") TypeScript knows id is a string; this is called narrowing.\n\nCombine conditions with && (and), || (or) and ! (not).",
+       "exampleCode": "const score: number = 72;\nif (score >= 90) {\n  console.log(\"Excellent\");\n} else if (score >= 70) {\n  console.log(\"Passed\");\n} else {\n  console.log(\"Try again\");\n}",
+       "preparedOutput": "Passed",
+       "minutes": 15,
+       "conceptTitle": "Choose a branch and narrow a union type.",
+       "check": {
+        "prompt": "Which type lets a variable hold either a number or a string?",
+        "code": null,
+        "options": [
+         "number & string",
+         "number | string",
+         "any[]"
+        ],
+        "correct": 1,
+        "explanation": "The | operator creates a union type."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "Which declaration has an explicit type annotation?",
+       "code": "",
+       "options": [
+        "let count = 5;",
+        "let count: number = 5;",
+        "let count == 5;"
+       ],
+       "correct": 1,
+       "explanation": "The : number part is an explicit type annotation.",
+       "topic": "variables"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "const total: number = 2;\nconsole.log(`Items: ${total + 3}`);",
+       "options": [
+        "Items: 23",
+        "Items: 5",
+        "Items: ${total + 3}"
+       ],
+       "correct": 1,
+       "explanation": "The expression inside ${} is evaluated to 5.",
+       "topic": "functions"
+      },
+      {
+       "prompt": "When are TypeScript type errors reported?",
+       "code": "",
+       "options": [
+        "Only when the program crashes",
+        "When the code is compiled or checked",
+        "Never"
+       ],
+       "correct": 1,
+       "explanation": "The compiler checks types before the JavaScript runs.",
+       "topic": "numbers"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "function half(n: number): number {\n  return n / 2;\n}\nconsole.log(half(5));",
+       "options": [
+        "2",
+        "2.5",
+        "3"
+       ],
+       "correct": 1,
+       "explanation": "number division keeps the fraction, so 5 / 2 is 2.5.",
+       "topic": "conditions"
+      }
+     ],
+     "tasks": []
+    }
+   ]
+  },
+  {
+   "language": "c",
+   "slug": "c-core",
+   "title": "C learning path",
+   "description": "1 assessed levels from the active application.",
+   "projectTask": null,
+   "levels": [
+    {
+     "id": 1,
+     "title": "C Foundations",
+     "description": "Write a first C program with variables, input, arithmetic and decisions.",
+     "objectives": [
+      "Declare typed variables and print them with printf.",
+      "Read values with scanf and the address operator.",
+      "Calculate with integer and decimal division correctly.",
+      "Choose a branch with if, else if and else."
+     ],
+     "lessons": [
+      {
+       "id": "variables",
+       "title": "Variables and types",
+       "summary": "A C program starts in int main(void). Include <stdio.h> for input and output, and end each statement with a semicolon.",
+       "body": "A C program starts in int main(void). Include <stdio.h> for input and output, and end each statement with a semicolon.\n\nCommon types are int for whole numbers, double for decimals and char for a single character. Text is stored as an array of char, such as char name[] = \"Maya\".\n\nprintf prints formatted text using placeholders: %d for int, %f for double, %c for char and %s for text. \\n ends the line.",
+       "exampleCode": "#include <stdio.h>\n\nint main(void) {\n    char name[] = \"Maya\";\n    int age = 19;\n    age = age + 1;\n    printf(\"%s\\n\", name);\n    printf(\"%d\\n\", age);\n    return 0;\n}",
+       "preparedOutput": "Maya\n20",
+       "minutes": 15,
+       "conceptTitle": "Declare typed variables and print them with printf.",
+       "check": {
+        "prompt": "Which placeholder prints an int with printf?",
+        "code": null,
+        "options": [
+         "%s",
+         "%d",
+         "%c"
+        ],
+        "correct": 1,
+        "explanation": "%d formats a signed integer."
+       }
+      },
+      {
+       "id": "input-output",
+       "title": "Input with scanf",
+       "summary": "scanf reads formatted input: scanf(\"%d\", &age) reads an int into age.",
+       "body": "scanf reads formatted input: scanf(\"%d\", &age) reads an int into age.\n\nThe & operator passes the variable's address so scanf can store the value there. For a char array, the array name is already an address: scanf(\"%19s\", name).\n\n%s in scanf stops at the first space. Use a width such as %19s so the input cannot overflow a 20-character array.",
+       "exampleCode": "#include <stdio.h>\n\nint main(void) {\n    int age;\n    scanf(\"%d\", &age);\n    printf(\"Next year: %d\\n\", age + 1);\n    return 0;\n}",
+       "preparedOutput": "Next year: 20",
+       "minutes": 15,
+       "conceptTitle": "Read values with scanf and the address operator.",
+       "check": {
+        "prompt": "Why is &age used in scanf(\"%d\", &age)?",
+        "code": null,
+        "options": [
+         "To print age",
+         "To give scanf the address where it should store the value",
+         "To convert age to text"
+        ],
+        "correct": 1,
+        "explanation": "scanf needs the variable's address to write the input into it."
+       }
+      },
+      {
+       "id": "numbers",
+       "title": "Operators and arithmetic",
+       "summary": "C supports +, -, *, / and % (remainder, for integers). The operand types decide the result type.",
+       "body": "C supports +, -, *, / and % (remainder, for integers). The operand types decide the result type.\n\nDividing two int values performs integer division: 7 / 2 is 3. Use a double, as in 7 / 2.0, to get 3.5, and print it with %.1f or %.2f.\n\nCompound operators such as += and ++ update a variable in place.",
+       "exampleCode": "int a = 7, b = 2;\nprintf(\"%d\\n\", a / b);\nprintf(\"%d\\n\", a % b);\nprintf(\"%.1f\\n\", a / 2.0);",
+       "preparedOutput": "3\n1\n3.5",
+       "minutes": 15,
+       "conceptTitle": "Calculate with integer and decimal division correctly.",
+       "check": {
+        "prompt": "What does printf(\"%d\", 7 / 2) print?",
+        "code": null,
+        "options": [
+         "3.5",
+         "3",
+         "4"
+        ],
+        "correct": 1,
+        "explanation": "Both operands are int, so integer division gives 3."
+       }
+      },
+      {
+       "id": "conditions",
+       "title": "Conditions and decisions",
+       "summary": "if runs its block when the condition is true. In C, any nonzero value counts as true and 0 counts as false.",
+       "body": "if runs its block when the condition is true. In C, any nonzero value counts as true and 0 counts as false.\n\nUse else if for more cases and else for the rest. Combine conditions with && (and), || (or) and ! (not).\n\n= assigns while == compares. if (x = 5) assigns 5 and is always true, a common bug.",
+       "exampleCode": "int score = 72;\nif (score >= 90) {\n    printf(\"Excellent\\n\");\n} else if (score >= 70) {\n    printf(\"Passed\\n\");\n} else {\n    printf(\"Try again\\n\");\n}",
+       "preparedOutput": "Passed",
+       "minutes": 15,
+       "conceptTitle": "Choose a branch with if, else if and else.",
+       "check": {
+        "prompt": "In a C condition, what does the value 0 mean?",
+        "code": null,
+        "options": [
+         "true",
+         "false",
+         "an error"
+        ],
+        "correct": 1,
+        "explanation": "0 is false; any nonzero value is true."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "int count = 2;\ncount += 3;\nprintf(\"%d\", count);",
+       "options": [
+        "2",
+        "5",
+        "23"
+       ],
+       "correct": 1,
+       "explanation": "count += 3 adds three to 2, giving 5.",
+       "topic": "variables"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "printf(\"%d\", 9 / 4);",
+       "options": [
+        "2.25",
+        "2",
+        "3"
+       ],
+       "correct": 1,
+       "explanation": "Both operands are int, so integer division gives 2.",
+       "topic": "input-output"
+      },
+      {
+       "prompt": "Which header provides printf and scanf?",
+       "code": "",
+       "options": [
+        "<stdlib.h>",
+        "<stdio.h>",
+        "<string.h>"
+       ],
+       "correct": 1,
+       "explanation": "Standard input and output functions are declared in <stdio.h>.",
+       "topic": "numbers"
+      },
+      {
+       "prompt": "Which call reads an int correctly?",
+       "code": "",
+       "options": [
+        "scanf(\"%d\", n);",
+        "scanf(\"%d\", &n);",
+        "scanf(n);"
+       ],
+       "correct": 1,
+       "explanation": "scanf needs the address of n, written &n.",
+       "topic": "conditions"
+      }
+     ],
+     "tasks": []
+    }
+   ]
+  },
+  {
+   "language": "php",
+   "slug": "php-core",
+   "title": "PHP learning path",
+   "description": "1 assessed levels from the active application.",
+   "projectTask": null,
+   "levels": [
+    {
+     "id": 1,
+     "title": "PHP Foundations",
+     "description": "Write first PHP scripts with variables, output, arithmetic and decisions.",
+     "objectives": [
+      "Store values in $variables and print them.",
+      "Join and interpolate strings.",
+      "Calculate and format numbers.",
+      "Choose a branch with if, elseif and else."
+     ],
+     "lessons": [
+      {
+       "id": "variables",
+       "title": "Variables and types",
+       "summary": "PHP code is written between <?php and ?>. Each statement ends with a semicolon.",
+       "body": "PHP code is written between <?php and ?>. Each statement ends with a semicolon.\n\nVariable names start with $, as in $name = \"Maya\";. PHP is dynamically typed: the value decides the type (int, float, string, bool).\n\necho prints text. Use \"\\n\" for a new line in the command line, or <br> in a web page.",
+       "exampleCode": "<?php\n$name = \"Maya\";\n$age = 19;\n$age = $age + 1;\necho $name . \"\\n\";\necho $age . \"\\n\";",
+       "preparedOutput": "Maya\n20",
+       "minutes": 15,
+       "conceptTitle": "Store values in $variables and print them.",
+       "check": {
+        "prompt": "How does every PHP variable name start?",
+        "code": null,
+        "options": [
+         "With @",
+         "With $",
+         "With #"
+        ],
+        "correct": 1,
+        "explanation": "PHP variables always start with the $ sign."
+       }
+      },
+      {
+       "id": "input-output",
+       "title": "Strings and output",
+       "summary": "The dot operator joins strings: \"Hello, \" . $name.",
+       "body": "The dot operator joins strings: \"Hello, \" . $name.\n\nInside double quotes, variables are replaced by their values: \"Hello, $name!\". Single quotes print the text exactly as written.\n\nIn a web page, form values arrive in $_GET or $_POST. Always escape them with htmlspecialchars before printing them in HTML.",
+       "exampleCode": "<?php\n$name = \"Maya\";\necho \"Hello, $name!\\n\";\necho 'Hello, $name!';",
+       "preparedOutput": "Hello, Maya!\nHello, $name!",
+       "minutes": 15,
+       "conceptTitle": "Join and interpolate strings.",
+       "check": {
+        "prompt": "Which operator joins two strings in PHP?",
+        "code": null,
+        "options": [
+         "+",
+         ".",
+         "&"
+        ],
+        "correct": 1,
+        "explanation": "PHP uses the dot operator for string concatenation."
+       }
+      },
+      {
+       "id": "numbers",
+       "title": "Operators and arithmetic",
+       "summary": "PHP supports +, -, *, / and % (remainder). ** raises to a power.",
+       "body": "PHP supports +, -, *, / and % (remainder). ** raises to a power.\n\n/ always gives the exact result: 7 / 2 is 3.5. Use intdiv(7, 2) for whole-number division, which gives 3.\n\nnumber_format($value, 2) formats a number with two decimals. Compound operators such as += and ++ also work.",
+       "exampleCode": "<?php\necho 7 / 2 . \"\\n\";\necho intdiv(7, 2) . \"\\n\";\necho 7 % 2 . \"\\n\";\necho number_format(2.5 * 3, 2);",
+       "preparedOutput": "3.5\n3\n1\n7.50",
+       "minutes": 15,
+       "conceptTitle": "Calculate and format numbers.",
+       "check": {
+        "prompt": "What does intdiv(7, 2) return?",
+        "code": null,
+        "options": [
+         "3.5",
+         "3",
+         "4"
+        ],
+        "correct": 1,
+        "explanation": "intdiv performs integer division and drops the fraction."
+       }
+      },
+      {
+       "id": "conditions",
+       "title": "Conditions and decisions",
+       "summary": "if runs its block when the condition is true. PHP writes the middle case as elseif.",
+       "body": "if runs its block when the condition is true. PHP writes the middle case as elseif.\n\n== compares values after type conversion, while === also requires the same type. Prefer === to avoid surprises: \"5\" == 5 is true but \"5\" === 5 is false.\n\nCombine conditions with && (and), || (or) and ! (not).",
+       "exampleCode": "<?php\n$score = 72;\nif ($score >= 90) {\n    echo \"Excellent\";\n} elseif ($score >= 70) {\n    echo \"Passed\";\n} else {\n    echo \"Try again\";\n}",
+       "preparedOutput": "Passed",
+       "minutes": 15,
+       "conceptTitle": "Choose a branch with if, elseif and else.",
+       "check": {
+        "prompt": "What is the value of \"5\" === 5?",
+        "code": null,
+        "options": [
+         "true",
+         "false",
+         "an error"
+        ],
+        "correct": 1,
+        "explanation": "=== requires the same type; a string and an int are different types."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "<?php\n$count = 2;\n$count += 3;\necho $count;",
+       "options": [
+        "2",
+        "5",
+        "23"
+       ],
+       "correct": 1,
+       "explanation": "$count += 3 adds three to 2, giving 5.",
+       "topic": "variables"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "<?php\n$name = \"Ali\";\necho \"Hi $name\";",
+       "options": [
+        "Hi $name",
+        "Hi Ali",
+        "Hi name"
+       ],
+       "correct": 1,
+       "explanation": "Double-quoted strings replace variables with their values.",
+       "topic": "input-output"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "<?php\necho 9 / 4;",
+       "options": [
+        "2",
+        "2.25",
+        "3"
+       ],
+       "correct": 1,
+       "explanation": "PHP's / operator returns the exact result, 2.25.",
+       "topic": "numbers"
+      },
+      {
+       "prompt": "Which keyword is used for the middle branch in PHP?",
+       "code": "",
+       "options": [
+        "elif",
+        "elseif",
+        "else if only"
+       ],
+       "correct": 1,
+       "explanation": "PHP uses elseif (else if also works, but elseif is the standard form).",
+       "topic": "conditions"
+      }
+     ],
+     "tasks": []
+    }
+   ]
+  },
+  {
+   "language": "ruby",
+   "slug": "ruby-core",
+   "title": "Ruby learning path",
+   "description": "1 assessed levels from the active application.",
+   "projectTask": null,
+   "levels": [
+    {
+     "id": 1,
+     "title": "Ruby Foundations",
+     "description": "Write first Ruby programs with variables, input, arithmetic and decisions.",
+     "objectives": [
+      "Store values and print them with puts.",
+      "Read a line with gets and insert values into text.",
+      "Calculate with Integer and Float division correctly.",
+      "Choose a branch with if, elsif and else."
+     ],
+     "lessons": [
+      {
+       "id": "variables",
+       "title": "Variables and values",
+       "summary": "Ruby needs no type declarations or semicolons: name = \"Maya\" creates a variable.",
+       "body": "Ruby needs no type declarations or semicolons: name = \"Maya\" creates a variable.\n\nEverything in Ruby is an object, including numbers. Common values are Integer, Float, String, true/false and nil (no value).\n\nputs prints a value followed by a new line; print does not add a new line.",
+       "exampleCode": "name = \"Maya\"\nage = 19\nage += 1\nputs name\nputs age",
+       "preparedOutput": "Maya\n20",
+       "minutes": 15,
+       "conceptTitle": "Store values and print them with puts.",
+       "check": {
+        "prompt": "Which method prints a value and then moves to a new line?",
+        "code": null,
+        "options": [
+         "print",
+         "puts",
+         "echo"
+        ],
+        "correct": 1,
+        "explanation": "puts adds a newline after the value; print does not."
+       }
+      },
+      {
+       "id": "input-output",
+       "title": "Input and interpolation",
+       "summary": "gets reads one line typed by the user, including the newline at the end. gets.chomp removes that newline.",
+       "body": "gets reads one line typed by the user, including the newline at the end. gets.chomp removes that newline.\n\nConvert text to numbers with to_i (Integer) or to_f (Float): gets.chomp.to_i.\n\nInterpolation puts values inside double-quoted strings: \"Hello, #{name}!\".",
+       "exampleCode": "name = gets.chomp\nputs \"Hello, #{name}!\"",
+       "preparedOutput": "Hello, Maya!",
+       "minutes": 15,
+       "conceptTitle": "Read a line with gets and insert values into text.",
+       "check": {
+        "prompt": "Why is chomp used after gets?",
+        "code": null,
+        "options": [
+         "To convert the text to a number",
+         "To remove the newline at the end of the input",
+         "To print the input"
+        ],
+        "correct": 1,
+        "explanation": "gets keeps the newline the user typed; chomp removes it."
+       }
+      },
+      {
+       "id": "numbers",
+       "title": "Operators and arithmetic",
+       "summary": "Ruby supports +, -, *, / and % (remainder), plus ** for powers.",
+       "body": "Ruby supports +, -, *, / and % (remainder), plus ** for powers.\n\nDividing two Integers gives an Integer: 7 / 2 is 3. Use a Float, as in 7 / 2.0 or 7.fdiv(2), to get 3.5.\n\nround(2) rounds a Float to two decimals; format(\"%.2f\", value) returns a formatted string.",
+       "exampleCode": "puts 7 / 2\nputs 7 % 2\nputs 7 / 2.0\nputs format(\"%.2f\", 2.5 * 3)",
+       "preparedOutput": "3\n1\n3.5\n7.50",
+       "minutes": 15,
+       "conceptTitle": "Calculate with Integer and Float division correctly.",
+       "check": {
+        "prompt": "What does 7 / 2 print in Ruby?",
+        "code": null,
+        "options": [
+         "3.5",
+         "3",
+         "4"
+        ],
+        "correct": 1,
+        "explanation": "Both values are Integers, so Ruby performs integer division."
+       }
+      },
+      {
+       "id": "conditions",
+       "title": "Conditions and decisions",
+       "summary": "if runs its block when the condition is true and the block ends with end. The middle case is written elsif.",
+       "body": "if runs its block when the condition is true and the block ends with end. The middle case is written elsif.\n\nOnly false and nil are falsy in Ruby; 0 and empty strings count as true.\n\nCombine conditions with && (and), || (or) and ! (not). A short check can be written after a statement: puts \"Passed\" if score >= 70.",
+       "exampleCode": "score = 72\nif score >= 90\n  puts \"Excellent\"\nelsif score >= 70\n  puts \"Passed\"\nelse\n  puts \"Try again\"\nend",
+       "preparedOutput": "Passed",
+       "minutes": 15,
+       "conceptTitle": "Choose a branch with if, elsif and else.",
+       "check": {
+        "prompt": "Which values are falsy in Ruby?",
+        "code": null,
+        "options": [
+         "0 and \"\"",
+         "false and nil",
+         "Only 0"
+        ],
+        "correct": 1,
+        "explanation": "In Ruby only false and nil are falsy; 0 is truthy."
+       }
+      }
+     ],
+     "quiz": [
+      {
+       "prompt": "What is printed?",
+       "code": "count = 2\ncount += 3\nputs count",
+       "options": [
+        "2",
+        "5",
+        "23"
+       ],
+       "correct": 1,
+       "explanation": "count += 3 adds three to 2, giving 5.",
+       "topic": "variables"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "puts 9 / 4",
+       "options": [
+        "2.25",
+        "2",
+        "3"
+       ],
+       "correct": 1,
+       "explanation": "Both values are Integers, so the result is 2.",
+       "topic": "input-output"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "name = \"Ali\"\nputs \"Hi #{name}\"",
+       "options": [
+        "Hi #{name}",
+        "Hi Ali",
+        "Hi name"
+       ],
+       "correct": 1,
+       "explanation": "#{} inserts the value of name into the double-quoted string.",
+       "topic": "numbers"
+      },
+      {
+       "prompt": "What is printed?",
+       "code": "puts \"yes\" if 0",
+       "options": [
+        "yes",
+        "Nothing",
+        "An error"
+       ],
+       "correct": 0,
+       "explanation": "0 is truthy in Ruby, so the message is printed.",
+       "topic": "conditions"
+      }
+     ],
+     "tasks": []
+    }
+   ]
+  }
+ ]
+}

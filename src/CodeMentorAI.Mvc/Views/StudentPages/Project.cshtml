@@ -1,0 +1,95 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script>
+    <noscript><meta http-equiv="refresh" content="0;url=../auth/login.html"><style>body{display:none!important}</style></noscript>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Final Project | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css"><link rel="stylesheet" href="../../css/interaction-kit.css">
+    <script src="../../js/language-catalog.js" defer></script><script src="../../js/learning-language.js" defer></script><script src="../../js/placement-banks.js" defer></script><script src="../../js/placement-engine.js" defer></script><script src="../../js/placement-store.js" defer></script>
+    <script src="../../js/workspace-shell.js" defer></script>
+    <script src="../../js/learning-context.js" defer></script>
+    <script src="../../js/student-workspace.js" defer></script>
+    <script src="../../js/python-lessons.js" defer></script><script src="../../js/subscription-store.js" defer></script><script src="../../js/python-extension.js" defer></script><script src="../../js/curriculum-registry.js" defer></script><script src="../../js/curricula/python.js" defer></script><script src="../../js/curricula/javascript.js" defer></script><script src="../../js/curricula/lessons-only.js" defer></script><script src="../../js/domain/learning.js" defer></script><script src="../../js/data/learning-repository.js" defer></script><script src="../../js/python-curriculum.js" defer></script><script src="../../js/project.js" defer></script>
+    <script src="../../js/interaction-kit.js" defer></script>
+    <link rel="stylesheet" href="../../css/student-redesign.css">
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+
+<body class="workspace-page student-ui glass-ui">
+    <a href="#project-main" class="skip-link">Skip to content</a>
+
+    <aside class="workspace-sidebar" id="workspace-sidebar">
+        <a href="../../index.html" class="logo">CodeMentor AI</a>
+        <p class="sidebar-label">STUDENT WORKSPACE</p>
+
+        <nav class="workspace-navigation" aria-label="Student navigation">
+            <a href="../../pages/student/dashboard.html">Dashboard</a>
+            <a href="../../pages/student/learning-path.html">Learning path</a>
+            <a href="../../pages/student/practice.html">Practice tasks</a>
+            <a href="../../pages/student/mentor.html">AI Mentor</a>
+            <a href="../../pages/student/progress.html">My progress</a>
+            <a href="../../pages/student/project.html" aria-current="page">Projects</a>
+            <a href="../../pages/student/certificates.html">Completion badge</a>
+            <a href="../../pages/student/workspace.html">Coding workspace</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../pages/student/profile.html">Profile settings</a>
+            <button type="button" id="logout-button">Log out</button>
+        </div>
+    </aside>
+
+    <div class="workspace-body">
+        <header class="workspace-topbar">
+    <script src="../../js/theme.js"></script>
+            <div class="workspace-topbar-left">
+                <button
+                    type="button"
+                    class="workspace-menu-toggle"
+                    id="workspace-menu-toggle"
+                    aria-label="Open navigation"
+                    aria-controls="workspace-sidebar"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <span>Student workspace / Final project</span>
+            </div>
+
+            <a href="../../pages/student/profile.html" class="account-pill">
+                <span class="account-initials" id="account-initials">S</span>
+                <span id="account-name">Student</span>
+            </a>
+        </header>
+
+        <main class="workspace-main" id="project-main">
+ <a class="module-back" href="learning-path.html">Back to learning path</a>
+ <p class="eyebrow">PYTHON / FINAL PROJECT</p><h1>Build a Study Task Manager</h1>
+ <p class="workspace-intro">Combine functions, lists and dictionaries in a program you can run and test.</p>
+ <p id="workspace-message" class="form-message" role="status"></p>
+ <section class="dashboard-card"><h2 id="project-status-title">Your project</h2><p id="project-status-description"></p><a id="project-workspace" class="button button-primary" href="workspace.html?task=task-manager">Open project workspace</a><a class="button button-outline" href="code-review.html?task=task-manager">Review test results</a></section>
+ <section class="dashboard-card module-section"><h2>The brief</h2><p>Read a number of task records. Each record has a title and a status: done or todo. Store the tasks in a list of dictionaries and write count_done(tasks) to count completed records.</p><p>Print a summary in the form Completed: X/N. Your solution must also handle an empty task list.</p><pre class="lesson-output">Input:
+2
+Read,done
+Code,todo
+
+Output:
+Completed: 1/2</pre><p>The workspace includes starter code, detailed requirements and automated test cases. Start there, then use the test results to improve your solution.</p></section>
+ <section class="dashboard-card module-section"><h2>After you pass</h2><p>Extend your own version with commands to add, list and complete tasks. Keep the tested version as a baseline before adding features.</p></section>
+</main>
+    </div>
+</body>
+</html>
+
+

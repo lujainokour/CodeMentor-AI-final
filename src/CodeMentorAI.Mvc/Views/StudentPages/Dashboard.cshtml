@@ -1,0 +1,205 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script>
+    <noscript><meta http-equiv="refresh" content="0;url=../auth/login.html"><style>body{display:none!important}</style></noscript>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css"><link rel="stylesheet" href="../../css/interaction-kit.css">
+    <script src="../../js/language-catalog.js" defer></script><script src="../../js/learning-language.js" defer></script><script src="../../js/placement-banks.js" defer></script><script src="../../js/placement-engine.js" defer></script><script src="../../js/placement-store.js" defer></script>
+    <script src="../../js/workspace-shell.js" defer></script><script src="../../js/subscription-store.js" defer></script>
+    <script src="../../js/placement-data.js" defer></script>
+    <script src="../../js/python-lessons.js" defer></script><script src="../../js/python-extension.js" defer></script><script src="../../js/curriculum-registry.js" defer></script><script src="../../js/curricula/python.js" defer></script><script src="../../js/curricula/javascript.js" defer></script><script src="../../js/curricula/lessons-only.js" defer></script><script src="../../js/domain/learning.js" defer></script><script src="../../js/data/learning-repository.js" defer></script><script src="../../js/python-curriculum.js" defer></script><script src="../../js/student-services-store.js" defer></script><script src="../../js/learning-support.js" defer></script><script src="../../js/progress-insights.js" defer></script><script src="../../js/domain/onboarding.js" defer></script><script src="../../js/student-overview.js" defer></script><script src="../../js/interaction-kit.js" defer></script><script src="../../js/student-premium.js" defer></script><script src="../../js/community-membership.js" defer></script><script src="../../js/getting-started.js" defer></script><script src="../../js/achievement-moments.js" defer></script><script src="../../js/ui/evidence-feedback.js" defer></script><script src="../../js/dashboard.js" defer></script>
+    <link rel="stylesheet" href="../../css/student-redesign.css">
+    <link rel="stylesheet" href="../../css/insights.css?v=20261208f"><script src="../../js/today-card.js?v=20261204a" defer></script>
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="workspace-page student-premium glass-ui">
+    <a href="#dashboard-main" class="skip-link">Skip to content</a>
+
+    <aside class="workspace-sidebar" id="workspace-sidebar">
+        <a href="../../index.html" class="logo">CodeMentor AI</a>
+        <p class="sidebar-label">STUDENT WORKSPACE</p>
+
+        <nav class="workspace-navigation" aria-label="Student navigation">
+            <a href="../../pages/student/dashboard.html" aria-current="page">Dashboard</a>
+            <a href="../../pages/student/learning-path.html">Learning path</a>
+            <a href="../../pages/student/practice.html">Practice tasks</a>
+            <a href="../../pages/student/mentor.html">AI Mentor</a>
+            <a href="../../pages/student/progress.html">My progress</a>
+            <a href="../../pages/student/project.html">Projects</a>
+            <a href="../../pages/student/certificates.html">Completion badge</a>
+            <a href="../../pages/student/workspace.html">Coding workspace</a>
+            <a href="../../pages/services/community.html">Student Community</a>
+            <a href="../../pages/services/peer-mentoring.html">Peer Mentoring</a>
+            <a href="../../pages/services/showcase.html">Student Showcase</a>
+            <a href="../../pages/services/freelance-services.html">Student services</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../pages/student/profile.html">Profile settings</a>
+            <button type="button" id="logout-button">Log out</button>
+        </div>
+    </aside>
+
+    <div class="workspace-body">
+        <header class="workspace-topbar">
+    <script src="../../js/theme.js"></script>
+            <div class="workspace-topbar-left">
+                <button
+                    type="button"
+                    class="workspace-menu-toggle"
+                    id="workspace-menu-toggle"
+                    aria-label="Open navigation"
+                    aria-controls="workspace-sidebar"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <span>Student workspace / Dashboard</span>
+            </div>
+
+            <a href="../../pages/student/profile.html" class="account-pill">
+                <span class="account-initials" id="account-initials">S</span>
+                <span id="account-name">Student</span>
+            </a>
+        </header>
+
+        <main class="workspace-main sp-page" id="dashboard-main" aria-busy="true">
+    <p id="dashboard-message" class="form-message sp-message" role="status" aria-live="polite"></p>
+
+    <!-- B. Hero: greeting, one real-progress sentence and the ONE next action -->
+    <section class="sp-hero" aria-labelledby="dashboard-greeting">
+        <div class="sp-hero-intro">
+            <p class="sp-eyebrow" id="hero-date">Your dashboard</p>
+            <h1 id="dashboard-greeting">Welcome back.</h1>
+            <p class="sp-lead" id="hero-line"><span class="sp-skeleton sp-skeleton-line"></span></p>
+        </div>
+        <article class="sp-card sp-next" aria-labelledby="next-title">
+            <div class="sp-next-meta"><span class="sp-chip sp-chip-brand" id="next-chip">Next step</span><span class="sp-next-level" id="current-level"><span class="sp-skeleton sp-skeleton-word"></span></span></div>
+            <h2 id="next-title" class="sp-next-title"><span class="sp-skeleton sp-skeleton-title"></span></h2>
+            <p id="next-description" class="sp-muted"></p>
+            <div class="sp-next-progress">
+                <progress id="level-progress-bar" class="sp-progress" max="100" value="0" aria-label="Current level completion"></progress>
+                <span id="level-progress-label" class="sp-small"></span>
+            </div>
+            <div id="next-actions" class="sp-next-actions"></div>
+        </article>
+    </section>
+
+    <!-- Today: plan item, level and minutes studied today (AI features in one place) -->
+    <section class="sp-card today-card is-loading" id="today-card" aria-labelledby="today-title" aria-busy="true">
+        <div class="sp-card-head"><h2 class="sp-card-title" id="today-title">Today <span class="ins-ai-chip">AI</span></h2><p class="sp-small" id="today-date"></p></div>
+        <div class="today-grid">
+            <article class="today-tile">
+                <p class="today-label">Today's plan</p>
+                <p class="today-main" id="today-plan-main"></p>
+                <p class="sp-small" id="today-plan-sub"></p>
+                <a class="sp-text-link" id="today-plan-link" href="study-plan.html">Open my study plan</a>
+            </article>
+            <article class="today-tile">
+                <p class="today-label">My level</p>
+                <div class="today-main today-level" id="today-level-main"></div>
+                <p class="sp-small" id="today-level-sub"></p>
+                <a class="sp-text-link" href="progress.html">See my progress</a>
+            </article>
+            <article class="today-tile">
+                <p class="today-label">Studied today</p>
+                <p class="today-main" id="today-time-main"></p>
+                <progress class="sp-progress today-progress" id="today-time-bar" max="1" value="0"></progress>
+                <p class="sp-small" id="today-time-sub"></p>
+            </article>
+        </div>
+    </section>
+
+    <!-- Getting started (new or low-progress students; computed from real state) -->
+    <section class="sp-card sp-checklist" id="getting-started" aria-labelledby="gs-title" hidden></section>
+
+    <!-- C. Four KPI tiles -->
+    <section class="sp-kpis" aria-label="Your numbers" data-ik-stagger>
+        <article class="kpi-tile" tabindex="0" aria-describedby="kpi-lessons-tip" data-kpi="lessons">
+            <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg></span>
+            <p class="kpi-value" id="recorded-lessons"><span class="sp-skeleton sp-skeleton-num"></span></p>
+            <p class="kpi-label">Lessons completed</p>
+            <p class="kpi-sub" id="kpi-lessons-sub"></p>
+            <span class="kpi-tip" role="tooltip" id="kpi-lessons-tip">Lessons you finished in the active language. Placement never adds lessons.</span>
+        </article>
+        <article class="kpi-tile" tabindex="0" aria-describedby="kpi-tasks-tip" data-kpi="tasks">
+            <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m8 6-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+            <p class="kpi-value" id="recorded-tasks"><span class="sp-skeleton sp-skeleton-num"></span></p>
+            <p class="kpi-label">Coding tasks passed</p>
+            <p class="kpi-sub" id="kpi-tasks-sub"></p>
+            <span class="kpi-tip" role="tooltip" id="kpi-tasks-tip">Tasks where every test passed. The 7-day change uses the saved time of each passing run.</span>
+        </article>
+        <article class="kpi-tile" tabindex="0" aria-describedby="kpi-streak-tip" data-kpi="streak">
+            <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22c4 0 7-2.7 7-6.6 0-3.2-2-5.4-3.6-7.2-.4 1.8-1.4 3-2.6 3.6.3-3.3-1-6.3-3.8-8.8.2 3.4-1.4 5.3-3 7.2C4.8 11.5 5 13.2 5 15.4 5 19.3 8 22 12 22z"/></svg></span>
+            <p class="kpi-value" id="kpi-streak"><span class="sp-skeleton sp-skeleton-num"></span></p>
+            <p class="kpi-label">Current streak</p>
+            <p class="kpi-sub" id="kpi-streak-sub"></p>
+            <span class="kpi-tip" role="tooltip" id="kpi-streak-tip">Consecutive days with saved activity: lesson checks, task runs, quizzes or placement.</span>
+        </article>
+        <article class="kpi-tile" tabindex="0" aria-describedby="kpi-days-tip" data-kpi="days">
+            <span class="kpi-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v16H4zM4 9h16M8 3v4M16 3v4M8 13h2M12 13h2M8 17h2"/></svg></span>
+            <p class="kpi-value" id="kpi-days"><span class="sp-skeleton sp-skeleton-num"></span></p>
+            <p class="kpi-label">Active days this month</p>
+            <p class="kpi-sub" id="kpi-days-sub"></p>
+            <span class="kpi-tip" role="tooltip" id="kpi-days-tip">Days this month with saved activity. Learning time is not tracked, so hours are not shown.</span>
+        </article>
+    </section>
+
+    <!-- D. Level progress ring + weekly activity -->
+    <div class="sp-row">
+        <section class="sp-card" aria-labelledby="ring-title">
+            <h2 class="sp-card-title" id="ring-title">Level progress</h2>
+            <div class="sp-ring-layout">
+                <div class="sp-ring" id="progress-ring" role="img" aria-label="Overall progress loading"></div>
+                <dl class="sp-ring-facts">
+                    <div><dt>Current level</dt><dd id="ring-level">—</dd></div>
+                    <div><dt>Lessons in this level</dt><dd id="ring-lessons">—</dd></div>
+                    <div><dt>Levels completed</dt><dd id="ring-levels">—</dd></div>
+                </dl>
+            </div>
+            <p class="sp-unlock" id="ring-unlock"></p>
+        </section>
+        <section class="sp-card" aria-labelledby="week-title">
+            <div class="sp-card-head"><h2 class="sp-card-title" id="week-title">This week</h2><p class="sp-small" id="streak-summary"></p></div>
+            <div id="week-chart" class="sp-week" role="group" aria-label="Activity in the last 7 days"></div>
+            <ul id="week-table" class="sp-visually-hidden"></ul>
+            <p class="sp-empty" id="week-empty" hidden></p>
+            <p class="sp-small" id="week-note">Counts lesson checks, coding-task runs, quizzes and placement saved with a time on this device. Lesson completions have no saved time and are not counted here.</p>
+        </section>
+    </div>
+
+    <!-- E. Recent activity + one system suggestion -->
+    <section class="sp-card" aria-labelledby="recent-title">
+        <div class="sp-card-head"><h2 class="sp-card-title" id="recent-title">Recent activity</h2><a class="sp-text-link" href="../../pages/student/progress.html">See all progress</a></div>
+        <ol class="sp-timeline" id="recent-activity"></ol>
+        <p class="sp-empty" id="recent-empty" hidden></p>
+        <p class="sp-suggestion" id="suggested-next"></p>
+    </section>
+
+    <!-- F. Links (no copies of other pages) -->
+    <nav class="sp-links" aria-label="Go to" data-ik-stagger>
+        <a href="../../pages/student/progress.html"><strong>My progress</strong><span>Badges, insights and your level roadmap</span></a>
+        <a href="../../pages/student/learning-path.html"><strong>Learning path</strong><span>Every level and lesson</span></a>
+        <a href="../../pages/student/practice.html"><strong>Practice</strong><span>Coding tasks with real tests</span></a>
+        <a href="../../pages/services/community.html"><strong>Community</strong><span>Ask and help other students</span></a>
+    </nav>
+    <p class="sp-footnote" id="dashboard-provenance">Your progress is saved to your account.</p>
+</main>
+    </div>
+</body>
+</html>
+
+
+

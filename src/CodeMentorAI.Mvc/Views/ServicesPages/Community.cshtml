@@ -1,0 +1,115 @@
+@{ Layout = null; }
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Community | CodeMentor AI</title>
+<script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script><script src="../../js/access-guard.js"></script><script src="../../js/theme.js"></script>
+<link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+<link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css"><link rel="stylesheet" href="../../css/interaction-kit.css"><link rel="stylesheet" href="../../css/community.css">
+<script src="../../js/language-catalog.js" defer></script><script src="../../js/workspace-shell.js" defer></script><script src="../../js/main.js" defer></script><script src="../../js/community-membership.js" defer></script><script src="../../js/community-store.js" defer></script><script src="../../js/community-challenges.js" defer></script><script src="../../js/community-highlight.js" defer></script><script src="../../js/interaction-kit.js" defer></script><script src="../../js/community.js" defer></script>
+    <link rel="stylesheet" href="../../css/student-redesign.css">
+    <link rel="stylesheet" href="../../css/community-redesign.css">
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="services-page student-ui glass-ui" data-service-page="community">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header services-header"><nav class="container navbar" aria-label="Main navigation"><a class="logo" href="../../index.html">CodeMentor AI</a><a class="button button-outline" href="../student/dashboard.html">Workspace</a></nav></header>
+<main id="main" class="container services-main community-v2">
+<header class="community-header cmx-hero">
+  <div class="community-header-text">
+    <p class="eyebrow">STUDENT COMMUNITY</p>
+    <h1>Community<span class="cmx-spark" aria-hidden="true"><i></i><i></i><i></i></span></h1>
+    <p>Ask questions, help others, and share what you build.</p>
+    <div class="community-header-actions">
+      <button type="button" id="community-ask" class="button button-primary community-new-post"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>New Post</button>
+      <button type="button" id="community-notifications" class="button button-outline community-bell" aria-expanded="false" aria-controls="community-notification-panel"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Notifications <span id="community-notification-count" class="community-count-badge" hidden>0</span></button>
+    </div>
+    <p class="community-storage-note">Saved in this browser only, not synced. Text shows as plain text; code is never run.</p>
+  </div>
+  <div class="cmx-hero-art" aria-hidden="true">
+    <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="cmxWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6b1a26"/><stop offset="1" stop-color="#500B15"/></linearGradient>
+        <linearGradient id="cmxGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#dfeef4" stop-opacity=".7"/></linearGradient>
+        <filter id="cmxShadow" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#500B15" flood-opacity=".28"/></filter>
+      </defs>
+      <ellipse cx="225" cy="128" rx="190" ry="58" fill="none" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.5" transform="rotate(-10 225 128)"/>
+      <g filter="url(#cmxShadow)" transform="rotate(-8 230 120)">
+        <rect x="128" y="34" width="200" height="160" rx="18" fill="url(#cmxWin)"/>
+        <rect x="128" y="34" width="200" height="34" rx="18" fill="#ffffff" fill-opacity=".07"/>
+        <circle cx="152" cy="51" r="5" fill="#e9a3ad"/><circle cx="168" cy="51" r="5" fill="#e9a3ad" fill-opacity=".7"/><circle cx="184" cy="51" r="5" fill="#e9a3ad" fill-opacity=".45"/>
+        <path d="M200 106 L178 126 L200 146 M256 106 L278 126 L256 146 M238 100 L218 152" fill="none" stroke="#dfeef4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+      <g filter="url(#cmxShadow)" transform="rotate(8 330 150)">
+        <rect x="290" y="108" width="86" height="86" rx="18" fill="url(#cmxGlass)" stroke="#ffffff"/>
+        <path d="M333 132 L360 144 L333 156 L306 144 Z" fill="#500B15"/><path d="M316 149 v12 c0 6 34 6 34 0 v-12" fill="#500B15"/><path d="M360 144 v14" stroke="#500B15" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g filter="url(#cmxShadow)" transform="rotate(-6 100 70)">
+        <rect x="70" y="38" width="62" height="62" rx="16" fill="url(#cmxGlass)" stroke="#ffffff"/>
+        <text x="101" y="80" text-anchor="middle" font-family="Consolas, monospace" font-size="28" font-weight="700" fill="#500B15">{ }</text>
+      </g>
+    </svg>
+  </div>
+</header>
+<section id="community-notification-panel" class="community-panel community-notification-panel" hidden aria-label="Notifications"></section>
+<div class="community-mobile-tabs" role="tablist" aria-label="Community sections">
+  <button type="button" role="tab" id="community-tab-channels" aria-controls="community-left" aria-selected="false" data-section="channels">Channels</button>
+  <button type="button" role="tab" id="community-tab-feed" aria-controls="community-center" aria-selected="true" data-section="feed">Feed</button>
+  <button type="button" role="tab" id="community-tab-highlights" aria-controls="community-right" aria-selected="false" data-section="highlights">Highlights</button>
+</div>
+<div class="community-layout" id="community-layout" data-section="feed">
+<aside class="community-sidebar" id="community-left" aria-label="Channels">
+  <div class="cmx-side-card cmx-channels-card">
+    <h2 class="community-side-title">Channels</h2>
+    <nav id="community-channels" aria-label="Discussion channels"></nav>
+  </div>
+  <div id="community-directory" class="community-groups" hidden></div>
+</aside>
+<section class="community-feed" id="community-center" aria-label="Community discussions">
+  <section id="community-access" class="community-panel community-gate" hidden></section>
+  <form hidden id="community-composer" class="community-panel community-composer">
+    <h2 class="community-composer-title" id="community-composer-title">Ask a question, share a tip, show your project</h2>
+    <div class="community-composer-row">
+      <label for="post-channel">Channel<select id="post-channel" name="channel"></select></label>
+      <label for="post-title" class="community-composer-grow">Title<input id="post-title" name="title" required maxlength="140" placeholder="What do you want to ask or share?" dir="auto"></label>
+    </div>
+    <div id="community-similar" class="community-similar" aria-live="polite" hidden></div>
+    <p id="community-related" class="community-related-draft" hidden></p>
+    <label for="post-body">Details</label><textarea id="post-body" name="body" maxlength="5000" rows="3" placeholder="What did you try? What happened? What did you expect?" dir="auto"></textarea>
+    <details class="community-code-details"><summary>Add a code block</summary>
+      <div class="community-code-fields"><label for="post-language">Code language<select id="post-language" name="language"><option value="python">Python</option><option value="javascript">JavaScript</option><option value="csharp">C#</option><option value="cpp">C++</option><option value="text">Plain text</option></select></label><label for="post-code">Code<textarea id="post-code" name="code" maxlength="4000" rows="5" spellcheck="false" dir="ltr" class="community-code-input" placeholder="Paste a small example. It is shown as text, never run."></textarea></label></div>
+    </details>
+    <label for="post-tags">Tags <span class="community-hint">(optional, up to 5, comma separated)</span></label><input id="post-tags" name="tags" maxlength="140" placeholder="loops, errors" autocomplete="off">
+    <div class="community-composer-footer"><span>Make it helpful. Keep it kind.</span><span class="community-composer-buttons"><button class="button button-outline" type="button" id="community-composer-cancel">Cancel</button><button class="button button-primary" type="submit">Publish post</button></span></div>
+  </form>
+  <div class="community-toolbar" hidden>
+    <div id="community-tabs" class="community-tabs" role="tablist" aria-label="Sort and filter discussions"></div>
+    <div class="community-toolbar-fields">
+      <label class="community-search" for="community-search"><span class="community-visually-hidden">Search discussions</span><input type="search" id="community-search" placeholder="Search a topic, code or tag…"></label>
+      <label for="community-tag"><span class="community-visually-hidden">Tag</span><select id="community-tag"><option value="">All tags</option></select></label>
+    </div>
+  </div>
+  <p id="community-status" role="status" aria-live="polite"></p>
+  <div class="community-feed-heading"><h2 id="community-feed-title">All discussions</h2><span id="community-count"></span></div>
+  <div id="community-posts"></div>
+  <nav id="community-pagination" class="community-pagination" aria-label="Discussion pages" hidden></nav>
+</section>
+<aside class="community-info" id="community-right" aria-label="Community highlights">
+  <section class="community-widget community-profile" aria-labelledby="community-profile-title"><h2 id="community-profile-title">Your community profile</h2><div id="community-profile"></div></section>
+  <section class="community-widget" aria-labelledby="community-unanswered-title"><h2 id="community-unanswered-title">Unanswered — can you help?</h2><div id="community-unanswered"></div></section>
+  <section class="community-widget" aria-labelledby="community-solved-title"><h2 id="community-solved-title">Solved today</h2><div id="community-solved"></div></section>
+  <section class="community-widget" aria-labelledby="community-helpers-title"><h2 id="community-helpers-title">Top helpers this week</h2><div id="community-helpers"></div></section>
+  <section class="community-widget" aria-labelledby="community-trending-title"><h2 id="community-trending-title">Trending tags</h2><div id="community-trending"></div></section>
+  <section class="community-widget community-challenge" aria-labelledby="community-challenge-title"><h2 id="community-challenge-title">Weekly challenge</h2><div id="community-challenge"></div></section>
+  <details class="community-widget community-guidelines"><summary>Community guidelines</summary><ul><li>Include what you tried and a small example.</li><li>Explain ideas in your own words; do not post full graded solutions.</li><li>Be kind and give constructive feedback.</li><li>Keep personal details private.</li><li>There are no private messages here, and learners under 18 are never contacted privately.</li><li>Report anything unsafe. A moderator reviews every report.</li></ul></details>
+</aside>
+</div>
+<dialog id="community-post-dialog" class="community-drawer" aria-labelledby="community-drawer-title"></dialog>
+<noscript><p class="services-notice">Enable JavaScript and sign in to use the community.</p></noscript>
+</main>
+<footer class="services-footer cmx-footer"><div class="container"><a href="../../index.html" class="logo">CodeMentor AI</a><p>&copy; 2026 CodeMentor AI · Learn with clarity. Grow together.</p></div></footer>
+</body></html>

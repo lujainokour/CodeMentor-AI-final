@@ -1,0 +1,117 @@
+/* =========================================================================
+   CodeMentor AI · Public homepage only (2026-12-08)
+   1) Palette one shade darker than the global white-glass palette.
+   2) Every homepage section fills the screen height (content centred).
+   Loaded ONLY by Views/RootPages/Index.cshtml, after brand-glass.css, and
+   every selector is scoped to body.home-page, so internal pages are untouched.
+   To undo: remove the <link> to this file from Index.cshtml.
+   ========================================================================= */
+
+/* 1. TOKENS, ONE SHADE DARKER ---------------------------------------------- */
+html body.home-page,
+html[data-theme="dark"] body.home-page {
+    --primary: #3F0810;          /* was #500B15 */
+    --primary-dark: #28040A;     /* was #350609 */
+    --primary-hover: #5A0F1D;    /* was #701525 */
+
+    --background: #EEF4F9;       /* was #FFFFFF */
+    --surface: #E3EDF5;          /* was #F8FBFF */
+
+    --baby-blue: #9CCBEA;        /* was #B5DDF5 */
+    --baby-blue-light: #C6E2F5;  /* was #D8EEFC */
+    --glass-border: #C2D9EA;     /* was #D6E8F5 */
+
+    --text-primary: #1A0E10;     /* was #241518 */
+    --text-secondary: #545D69;   /* was #68717D */
+
+    --glass-white: rgba(246,250,253,0.80);
+    --blue-reflection: rgba(156,203,234,0.38);
+    --glass-shadow: 0 8px 30px rgba(70,125,165,0.16);
+
+    --brand-line-strong: #A6C6DD;
+    --brand-tint-50: #E8F1F8;
+    --brand-tint-100: #DCEAF5;
+    --brand-shadow-1: 0 1px 2px rgba(70,125,165,.14), 0 8px 30px rgba(70,125,165,.16);
+    --brand-shadow-2: 0 2px 8px rgba(70,125,165,.18), 0 18px 44px rgba(70,125,165,.24);
+    --brand-focus: 0 0 0 3px #EEF4F9, 0 0 0 5px var(--primary);
+    --brand-page: radial-gradient(ellipse at 95% 5%, rgba(156,203,234,0.34), transparent 35%),
+                  radial-gradient(ellipse at 10% 95%, rgba(198,226,245,0.30), transparent 30%),
+                  #EEF4F9;
+    --brand-glass: linear-gradient(135deg, rgba(246,250,253,0.96), rgba(234,242,248,0.88), rgba(198,226,245,0.45));
+    --brand-sidebar: linear-gradient(180deg, #28040A 0%, #3F0810 100%);
+
+    /* derived tokens are re-declared here so they pick up the darker values */
+    --color-page: var(--baby-blue-light);
+    --color-surface: #F3F7FB;    /* was #FFFFFF: section paper + light text on burgundy */
+    --color-action: var(--primary);
+    --color-text-muted: var(--text-secondary);
+    --color-line: var(--glass-border);
+    --color-line-strong: var(--brand-line-strong);
+    --color-action-soft: var(--brand-tint-50);
+    --page-bg: #EEF4F9;
+    --surface-bg: #F3F7FB;
+    --surface-alt: var(--surface);
+    --text-color: var(--text-primary);
+    --text-muted: var(--text-secondary);
+    --line-color: var(--brand-line-strong);
+    --action-bg: var(--primary);
+    --sage: var(--surface);
+    --card: #F6FAFD;
+    --border: var(--glass-border);
+    --muted: var(--text-secondary);
+}
+
+/* the home sections read their colours from --hc-* set on .home-content */
+html body.home-page .home-content {
+    --hc-ice: var(--color-page);
+    --hc-paper: var(--color-surface);
+    --hc-line: var(--color-line-strong);
+    --hc-muted: var(--color-text-muted);
+}
+
+/* plain sections: a soft blue-grey paper instead of pure white */
+html body.home-page .home-content > .hc-section:not(.hc-dark):not(.hc-blue) {
+    background: linear-gradient(180deg, #F1F6FA, #E8F0F7);
+}
+
+/* "blue" sections and the closing band (brand-glass paints these white with !important) */
+html body.home-page .home-content :is(.hc-blue, .hc-closing) {
+    background: radial-gradient(ellipse at 95% 0%, rgba(156,203,234,0.36), transparent 45%),
+                radial-gradient(ellipse at 0% 100%, rgba(198,226,245,0.40), transparent 40%),
+                linear-gradient(180deg, #EAF1F7, #DDE9F3) !important;
+}
+
+/* hero: same video, just a touch darker so it sits on the new paper */
+html body.home-page .hero-video-shell { background: var(--background); }
+html body.home-page .hero-video-background video {
+    filter: url(#cm-palette-tone) brightness(0.93);
+}
+
+/* 2. FULL-SCREEN SECTIONS --------------------------------------------------- */
+html body.home-page {
+    --home-header-h: 89px; /* sticky header (88px bar + 1px border) */
+}
+
+/* the hero shares the first screen with the sticky header */
+html body.home-page main > .hero-video-shell {
+    min-height: calc(100vh - var(--home-header-h));
+    min-height: calc(100svh - var(--home-header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* every other section fills the screen under the header; it can still grow
+   taller when its content needs more room, so nothing is ever cut off */
+html body.home-page .home-content > :is(.hc-section, .hc-closing) {
+    min-height: calc(100vh - var(--home-header-h));
+    min-height: calc(100svh - var(--home-header-h));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    scroll-margin-top: var(--home-header-h);
+}
+
+@media (max-width: 900px) {
+    html body.home-page { --home-header-h: 73px; }
+}

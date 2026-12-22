@@ -1,0 +1,101 @@
+/* Home page FAQ: a burgundy stage. Questions on the left, the robot answering in a speech bubble on the right. */
+.faqbot { --w: #3F0810; --ice: #BCDDF3; --gold: #F1D9A8; --paper: #FFF4F5; }
+.fq-head { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 60px; align-items: end; margin-bottom: 40px; }
+.fq-head .hc-section-label { grid-column: 1 / -1; margin-bottom: 0; }
+html body.home-page .faqbot .fq-title { margin: 0; font-size: clamp(40px, 5vw, 66px) !important; line-height: 1.02 !important; letter-spacing: -.03em; font-weight: 800; color: #1E0307 !important; }
+html body.home-page .faqbot .fq-title span { color: var(--w) !important; }
+.fq-lead { margin: 0; max-width: 34ch; font-size: 19px; line-height: 1.6; color: #3A2226; }
+
+.fq-stage {
+    position: relative; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 0;
+    border-radius: 32px; overflow: hidden; min-height: 460px;
+    background:
+        radial-gradient(ellipse at 78% 85%, rgba(188, 221, 243, .16), transparent 45%),
+        radial-gradient(ellipse at 0% 0%, rgba(241, 217, 168, .07), transparent 40%),
+        linear-gradient(160deg, #4E0D19, #3F0810 45%, #26040A);
+    box-shadow: 0 50px 90px -50px rgba(63, 8, 16, .8);
+}
+
+/* Questions */
+.fq-menu { padding: 44px 0 44px 44px; display: flex; align-items: center; }
+.fq-list { list-style: none; margin: 0; padding: 0; width: 100%; }
+.fq-list li + li { border-top: 1px solid rgba(255, 255, 255, .1); }
+.fq-q {
+    width: 100%; display: grid; grid-template-columns: 44px 1fr 28px; align-items: center; gap: 12px;
+    padding: 22px 24px 22px 18px; border: 0; border-radius: 18px; background: transparent; cursor: pointer; text-align: left;
+    color: rgba(255, 244, 245, .82); font: inherit; transition: background .25s, color .25s;
+}
+.fq-n { font: 800 14px ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--gold); }
+.fq-qt { font-size: 19px; font-weight: 700; line-height: 1.35; }
+.fq-arrow { font-size: 20px; opacity: 0; transform: translateX(-6px); transition: opacity .25s, transform .25s; }
+.fq-q:hover { color: #FFFFFF; background: rgba(255, 255, 255, .05); }
+.fq-q:hover .fq-arrow { opacity: .7; transform: none; }
+.fq-q.is-on { background: var(--ice); color: var(--w); }
+.fq-q.is-on .fq-n { color: var(--w); }
+.fq-q.is-on .fq-arrow { opacity: 1; transform: none; }
+.fq-list li:has(.is-on), .fq-list li:has(.is-on) + li { border-color: transparent; }
+.fq-q:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* The robot and its bubble */
+.fq-scene { position: relative; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 44px 44px 36px 56px; }
+.fq-bubble {
+    position: relative; align-self: stretch; margin-bottom: 26px; padding: 24px 26px 26px; border-radius: 26px 26px 26px 8px;
+    background: #FFFFFF; color: #2A1A1D; min-height: 150px;
+    box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .55);
+}
+.fq-bubble::after {
+    content: ""; position: absolute; left: 46px; bottom: -12px; width: 26px; height: 26px; background: #FFFFFF;
+    transform: rotate(45deg); border-radius: 0 0 6px 0;
+}
+.fq-asked { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #9E4253; }
+.fq-answer { margin: 0; font-size: 18px; line-height: 1.6; color: #2A1A1D; }
+.fq-bubble.thinking .fq-answer::before { content: "• • •"; letter-spacing: 4px; color: var(--w); animation: fq-blink 1s infinite; }
+@keyframes fq-blink { 50% { opacity: .3; } }
+.fq-robot { position: relative; z-index: 1; width: 150px; height: auto; margin-left: 4px; filter: drop-shadow(0 18px 22px rgba(0,0,0,.35)); animation: fq-bob 4s ease-in-out infinite; }
+.fq-glow { position: absolute; left: 40px; bottom: 22px; width: 190px; height: 26px; border-radius: 50%; background: radial-gradient(ellipse, rgba(188, 221, 243, .45), transparent 70%); }
+@keyframes fq-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+.fq-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Without JavaScript: the plain list on the stage */
+.fb-faq details { padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.12); color: var(--paper); }
+.fb-faq summary { font-weight: 800; cursor: pointer; }
+.fb-faq p { margin: 8px 0 0; color: rgba(255,244,245,.85); }
+
+@media (max-width: 900px) {
+    .fq-head { grid-template-columns: 1fr; }
+    .fq-stage { grid-template-columns: 1fr; }
+    .fq-menu { padding: 26px 18px 0; }
+    .fq-scene { padding: 26px; }
+    .fq-robot { width: 110px; }
+}
+@media (prefers-reduced-motion: reduce) { .fq-robot, .fq-bubble.thinking .fq-answer::before { animation: none; } }
+
+/* Compact proportions: the whole section fits on one laptop screen */
+html body.home-page .home-content > .faqbot { padding-top: 64px !important; padding-bottom: 64px !important; }
+.fq-head { margin-bottom: 26px; gap: 10px 48px; }
+html body.home-page .faqbot .fq-title { font-size: clamp(30px, 3vw, 44px) !important; }
+.fq-lead { font-size: 17px; }
+.fq-stage { min-height: 0; max-width: 1120px; margin: 0 auto; border-radius: 26px; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.fq-menu { padding: 26px 0 26px 28px; }
+.fq-q { padding: 13px 18px 13px 12px; grid-template-columns: 36px 1fr 22px; border-radius: 14px; }
+.fq-n { font-size: 12.5px; }
+.fq-qt { font-size: 16.5px; }
+.fq-arrow { font-size: 17px; }
+.fq-scene { padding: 26px 30px 22px 40px; }
+.fq-bubble { min-height: 96px; padding: 16px 20px 18px; margin-bottom: 18px; border-radius: 20px 20px 20px 6px; }
+.fq-bubble::after { left: 34px; width: 20px; height: 20px; bottom: -9px; }
+.fq-asked { font-size: 11px; margin-bottom: 6px; }
+.fq-answer { font-size: 16px; line-height: 1.55; }
+.fq-robot { width: 92px; }
+.fq-glow { left: 28px; bottom: 14px; width: 130px; height: 18px; }
+.fq-head { max-width: 1120px; margin-left: auto; margin-right: auto; }
+
+/* The robot sits in a light avatar disc so its dark outline reads on burgundy */
+.fq-robot {
+    width: 104px; height: 104px; padding: 12px; margin-left: -8px; box-sizing: border-box; border-radius: 50%;
+    background: radial-gradient(circle at 50% 32%, #FFFFFF 0 45%, #DCEEFA 75%, #C4E0F4);
+    box-shadow: 0 0 0 5px rgba(188, 221, 243, .22), 0 0 0 1px rgba(255, 255, 255, .6) inset, 0 16px 26px -10px rgba(0, 0, 0, .55);
+    filter: none;
+}
+.fq-glow { display: none; }

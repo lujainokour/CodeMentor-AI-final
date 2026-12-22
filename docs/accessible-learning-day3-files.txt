@@ -1,0 +1,8 @@
+C:\Users\user\Desktop\lojiii final\src\CodeMentorAI.Mvc\wwwroot\js\accessible-editor.js
+C:\Users\user\Desktop\lojiii final\src\CodeMentorAI.Mvc\wwwroot\js\speech-learning.js
+C:\Users\user\Desktop\lojiii final\tools\accessible-editor-dom.test.cjs
+C:\Users\user\Desktop\lojiii final\tools\speech-learning.test.cjs
+C:\Users\user\Desktop\lojiii final\docs\accessible-learning-day3-plan.md
+C:\Users\user\Desktop\lojiii final\docs\accessible-learning-day3-report.md
+C:\Users\user\Desktop\lojiii final\docs\accessible-learning-verification.md
+C:\Users\user\Desktop\lojiii final\docs\accessible-learning-day3-files.txt

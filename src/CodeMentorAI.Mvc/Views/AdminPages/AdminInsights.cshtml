@@ -1,0 +1,130 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script><script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student insights (AI) | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css">
+    <script src="../../js/language-catalog.js" defer></script>
+    <script src="../../js/workspace-shell.js?v=20261207t" defer></script>
+    <script src="../../js/admin-server.js" defer></script><script src="../../js/admin-workspace.js" defer></script>
+    <script src="../../js/admin-student-insights.js?v=20261204b" defer></script>
+    <link rel="stylesheet" href="../../css/admin-redesign.css?v=20261207t">
+    <link rel="stylesheet" href="../../css/insights.css?v=20261208f">
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+
+<body class="workspace-page admin-page glass-ui">
+    <a href="#insights-main" class="skip-link">Skip to content</a>
+
+    <aside class="workspace-sidebar" id="workspace-sidebar">
+        <a href="../../index.html" class="logo">CodeMentor AI</a>
+        <p class="sidebar-label">ADMIN WORKSPACE</p>
+        <nav class="workspace-navigation" aria-label="Admin navigation">
+            <a href="../../pages/admin/admin-dashboard.html">Dashboard</a>
+            <a href="../../pages/admin/admin-students.html">Students</a>
+            <a href="../../pages/admin/admin-insights.html" aria-current="page">Student insights (AI)</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="../../index.html">View website</a>
+            <button type="button" id="admin-exit-button">Exit admin preview</button>
+        </div>
+    </aside>
+
+    <div class="workspace-body">
+        <header class="workspace-topbar">
+            <div class="workspace-topbar-left">
+                <button type="button" class="workspace-menu-toggle" id="workspace-menu-toggle" aria-label="Open navigation" aria-controls="workspace-sidebar" aria-expanded="false">☰</button>
+                <span>Admin workspace / Student insights</span>
+            </div>
+            <span class="admin-preview-label">Admin preview</span>
+        </header>
+
+        <main class="workspace-main" id="insights-main">
+            <p class="eyebrow">ADMIN / STUDENT INSIGHTS</p>
+            <h1>Student insights <span class="ins-ai-chip">AI</span></h1>
+            <p class="workspace-intro">
+                Every student's level, topic mastery and study rhythm, computed on the server from quizzes, lesson checks,
+                code submissions and study time. A machine-learning model flags students who may need a check-in.
+            </p>
+
+            <p class="mentor-demo-notice" id="ins-model-note">
+                Pilot model: logistic regression trained on simulated learning data (test AUC 0.68).
+                Use it to decide whom to check on, not to grade anyone.
+            </p>
+
+            <div id="ins-stats" class="ins-stats" aria-live="polite"></div>
+
+            <section class="dashboard-card ins-filters" aria-labelledby="ins-filter-title">
+                <h2 id="ins-filter-title" class="student-filter-title">Filter</h2>
+                <div class="form-field">
+                    <label for="ins-search">Search by name or email</label>
+                    <input type="search" id="ins-search" placeholder="Search students...">
+                </div>
+                <div class="form-field">
+                    <label for="ins-level">Level</label>
+                    <select id="ins-level"><option value="all">All levels</option></select>
+                </div>
+                <div class="form-field">
+                    <label for="ins-language">Learning path</label>
+                    <select id="ins-language"><option value="all">All paths</option></select>
+                </div>
+                <label class="ins-check"><input type="checkbox" id="ins-risk-only"> Needs attention only</label>
+                <label class="ins-check"><input type="checkbox" id="ins-show-test"> Show test accounts</label>
+                <button type="button" class="button" id="ins-recompute">Recompute now</button>
+            </section>
+
+            <section class="dashboard-card" aria-labelledby="ins-table-title">
+                <h2 id="ins-table-title">Students</h2>
+                <p class="form-message" id="ins-message" role="status" aria-live="polite"></p>
+                <div class="student-table-scroll">
+                    <table class="student-table ins-table">
+                        <caption class="admin-visually-hidden">Student level, mastery and risk</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">Student</th>
+                                <th scope="col">Path</th>
+                                <th scope="col">Level</th>
+                                <th scope="col">Mastery</th>
+                                <th scope="col">Model</th>
+                                <th scope="col">Study (7 days)</th>
+                                <th scope="col">Main reason</th>
+                                <th scope="col"><span class="admin-visually-hidden">Action</span></th>
+                            </tr>
+                        </thead>
+                        <tbody id="ins-body"></tbody>
+                    </table>
+                </div>
+                <div id="ins-empty" class="review-empty-state" hidden>
+                    <h3>No matching students.</h3>
+                    <p>Clear the filters or show test accounts.</p>
+                </div>
+            </section>
+
+            <footer class="workspace-footer">CodeMentor AI · Student insights</footer>
+        </main>
+    </div>
+
+    <dialog class="ins-drawer" id="ins-drawer" aria-labelledby="ins-d-name">
+        <div class="ins-drawer-inner">
+            <header class="ins-drawer-head">
+                <div>
+                    <p class="eyebrow" id="ins-d-path"></p>
+                    <h2 id="ins-d-name">Student</h2>
+                    <p class="ins-muted" id="ins-d-email"></p>
+                </div>
+                <button type="button" class="ins-close" id="ins-d-close" aria-label="Close">✕</button>
+            </header>
+            <div id="ins-d-body"><p class="ins-muted">Loading…</p></div>
+        </div>
+    </dialog>
+</body>
+</html>

@@ -1,0 +1,2503 @@
+text,intent
+how do i check my level please,progress
+لو سمحت ساعدني بالتمرين يعطيك العافيه,hint
+عندي ايرور System.IndexOutOfRangeException: Index was outside the bounds of the array.,error
+"hey, write the code for this task please",hint
+i get IndentationError: expected an indented block after 'for' statement,error
+what's the weather today,off_topic
+نجحت بالكويز؟ هلا,progress
+how are you?,off_topic
+i get TypeError,error
+بدي انشر تدريب؟,platform
+who is the president in this lesson,off_topic
+ممكن تشرحلي ادخال بجافاسكربت,concept
+what is inheritance,concept
+يا ريت انت مين هلا,off_topic
+help: ReferenceError: count is not defined,error
+simple explanation of let your program communicate please,concept
+تلميح لتمرين اف بسرعه,hint
+شو هو css,concept
+كيف اتمرن,platform
+ما فهمت هاد الخطأ System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.,error
+لو سمحت تلميح لتمرين غلط؟,hint
+مش فاهم شو يعني اسينك,concept
+انت chatgpt,platform
+كيف اطبخ مقلوبه,off_topic
+شو هو CodeMentor,platform
+stack vs queue,concept
+what's your favourite color now,off_topic
+يا ريت خلينا نلعب؟,off_topic
+لو سمحت حللي واجب الرياضيات هلا,off_topic
+what is the syntax for strings in JavaScript,concept
+"please i'm stuck, help?",hint
+كيف اضيف درس,platform
+error my function returns None in PHP,error
+how do i fix Uncaught SyntaxError: Unexpected end of input,error
+html vs css,concept
+مرحبا قديش متقدم عندي هلا,progress
+how am i doing?,progress
+how do i manage courses,platform
+ليش بطلعلي System.FormatException: Input string was not in a correct format.,error
+ليش بنحتاج وراثه,concept
+what is CodeMentor AI,platform
+got this error: java.lang.NullPointerException,error
+what is love,off_topic
+"sorry, help me with this task!",hint
+"hey, show my score!",progress
+ok who are you,off_topic
+"hey, hi",off_topic
+احجزلي طياره يعطيك العافيه,off_topic
+"sorry, i am stuck on the repeat until a condition changes with while and do-while practice!",hint
+"how do choose a branch with if, elseif and else work",concept
+quick question: platform analytics in this lesson,progress
+ما فهمت هاد الخطأ NameError: name 'total' is not defined,error
+خلينا نلعب,off_topic
+object oriented programming,concept
+اسمع بدي hint,hint
+i get System.NullReferenceException,error
+"hi, how far am i in JavaScript",progress
+ما فهمت هاد الخطأ TypeError: 'NoneType' object is not iterable,error
+شو هو sql,concept
+وين الشارات,platform
+what should i study next in this lesson,progress
+شو فكرة الموقع,platform
+what is encapsulation,concept
+لو سمحت كيف اعلم المساعد اجوبه جديده,platform
+كائن شو فايدتها,concept
+"hi, any tip for this exercise?",hint
+مش فاهم شو يعني شروط,concept
+ok recruitment overview in this lesson,progress
+TypeError: 'int' object is not callable,error
+الكود بطلع java.lang.ArithmeticException شو الحل,error
+شو هي confusion matrix,concept
+وين التمارين,platform
+سؤال: قديش طالب عنا هلا,progress
+please help me with this task please,hint
+كيف اكتب فنكشن بلغة سي,concept
+الحلقه ما بتخلص شو المشكله,error
+decline a booking,platform
+"hi, what can you do!",off_topic
+سؤال: مش عارف من وين ابدا يعطيك العافيه,hint
+شو هو overfitting,concept
+شو يعني async,concept
+"hi, my study plan",progress
+am i on track,progress
+سؤال: علقت بتمرين قسمه لو سمحت,hint
+what is bitcoin price now,off_topic
+كيف احجز جلسه تعليميه,platform
+"hi, i'm stuck, help please",hint
+i don't understand properties,concept
+سؤال: شو الخطوه الجايه بسرعه,hint
+quick question: what time is it,off_topic
+شو هو unit test,concept
+i get error CS1002: ; expected,error
+دوال النصوص,concept
+استثناء شو فايدتها,concept
+مرحبا بدي الجواب يعطيك العافيه,hint
+please hi please,off_topic
+quick question: i am stuck on the keep named fields together in an object practice,hint
+كيف بتساعدني,off_topic
+what is my progress,progress
+"hey, i am stuck on the for loops and ranges practice?",hint
+what is a breakpoint,concept
+best language for beginners,concept
+what is linq,concept
+can i teach a session,platform
+مرحبا التحليلات,progress
+معلومات الشركه,platform
+how is mastery calculated,progress
+لو سمحت تلميح لتمرين سلسله بسرعه,hint
+شو المواضيع اللي ضعيفه فيها لو سمحت,progress
+how do i cook pasta thanks,off_topic
+امتى بستخدم حلقه,concept
+error SyntaxError: '(' was never closed in PHP,error
+"sorry, what is bitcoin price please",off_topic
+ممكن تشرحلي ستريم بسي بلس بلس,concept
+اسمع قديش طالب عنا بسرعه,progress
+"sorry, i need a tip thanks",hint
+can i get a hint please thanks,hint
+اسمع مستواي بالبرمجه,progress
+what can you do?,off_topic
+"hi, how am i doing",progress
+ok play a game with me please,off_topic
+error error: cannot find symbol in C,error
+please can you book me a flight!,off_topic
+quick question: how many applicants do i have please,progress
+اسمع شو هو البريميوم بسرعه,platform
+please how do i reset my password,platform
+سؤال: قديش متقنه وراثه؟,progress
+"sorry, play a game with me?",off_topic
+مرحبا قديش متقنه شرط,progress
+قديش الساعه هلا,off_topic
+quick question: what is bitcoin price in this lesson,off_topic
+كيف استخدم هاش بجافا,concept
+ok what technologies is this site built with,platform
+شرح بسيط عن قسمه,concept
+بدي hint,hint
+how many applicants do i have,progress
+اسمع كيف بتساعدني,off_topic
+يا ريت شو الخطوه الجايه هلا,hint
+you are great?,off_topic
+كيف اتدربت,platform
+play a game with me,off_topic
+what is my mastery in variables and types,progress
+switch language,platform
+please how can i solve this exercise now,hint
+مش فاهم شو يعني اف,concept
+مرحبا شو ادرس هلا؟,progress
+مرحبا اعطيني فكره صغيره بدون الحل,hint
+please show my progress in this lesson,progress
+شو يعني TypeError,error
+"sorry, what is the capital of france now",off_topic
+my code says ZeroDivisionError,error
+شهاده الاكمال,platform
+"hey, who won the football match in this lesson",off_topic
+"hi, bye please",off_topic
+تلميح لتمرين شرط,hint
+can i get a hint please,hint
+كيف ابعت رساله لطالب,platform
+لو سمحت شكرا,off_topic
+"hi, my study plan?",progress
+do my math homework!,off_topic
+قديش متقنه خاصيه هلا,progress
+يا ريت كيفك,off_topic
+الكود بطلع Uncaught ReferenceError: x is not defined شو الحل,error
+كيفك هلا,off_topic
+مش عارفه ابلش؟,hint
+how does the risk model work,platform
+the answer is wrong and i don't know why what am i doing wrong,error
+ok i forgot my password now,platform
+اسمع اعطيني تلميح,hint
+اعطيني مثال على استثناء,concept
+بدي الجواب يعطيك العافيه,hint
+مرحبا شو تقدمي لو سمحت,progress
+اسمع قديش متقنه خاصيه يعطيك العافيه,progress
+IndexError: list index out of range,error
+اعطيني تلميح لو سمحت,hint
+"hey, search for candidates thanks",platform
+نسيت الباسورد,platform
+لو سمحت قديش نقاطي؟,progress
+اسمع خطتي الدراسيه لو سمحت,progress
+ok i tried everything and it still doesn't pass the tests,hint
+الكود بطلع error CS1503: Argument 1: cannot convert from 'int' to 'string' شو الحل,error
+i get java.lang.ArithmeticException: / by zero,error
+يا ريت شو ادرس هلا بسرعه,progress
+شو يعني mastery بسرعه,progress
+ما فهمت دوال,concept
+يا ريت نجحت بالكويز؟ هلا,progress
+قائمه المدفوعات,platform
+مش فاهم شو يعني جينيريك,concept
+سؤال: وين وصلت هلا,progress
+what is the tech stack,platform
+how do i use switch statements and expressions,concept
+مرحبا كيف اعدل بروفايل الشركه يعطيك العافيه,platform
+why do i get IndentationError,error
+كيف بنحسب وقت الدراسه,platform
+ما فهمت هاد الخطأ ModuleNotFoundError: No module named 'numpy',error
+الفرق بين interface و abstract,concept
+لو سمحت مش فاهمه شو بده التمرين,hint
+كيف امنع sql injection,concept
+اسمع كيف اعمل بورتفوليو,platform
+كيفك؟,off_topic
+علقت بتمرين لامدا؟,hint
+يا ريت شو لونك المفضل,off_topic
+"hi, do my math homework now",off_topic
+my progress page thanks,progress
+لو سمحت شو الدرس الجاي؟,progress
+write my history essay,off_topic
+what is a primary key,concept
+مين انت بسرعه,off_topic
+وين صرت بسي بلس بلس لو سمحت,progress
+اكتبلي موضوع تعبير لو سمحت,off_topic
+اسمع تلميح لتمرين اف لو سمحت,hint
+i'm stuck on this exercise in this lesson,hint
+اعطيني مثال على ملفات,concept
+ممكن تشرحلي نطاق بروبي,concept
+شو يعني الاتقان لو سمحت,progress
+please how many students are there!,progress
+"hi, add a lesson in this lesson",platform
+what is an ide,concept
+مرحبا وجهني هلا,hint
+اسمع كيف بتساعدني يعطيك العافيه,off_topic
+please what do you know,off_topic
+what is none in python,concept
+how does boolean logic work in C#,concept
+"sorry, i want to give up thanks",off_topic
+got this error: IndentationError,error
+كيف الطقس اليوم بسرعه,off_topic
+"sorry, what is mastery now",progress
+"hey, what can you do now",off_topic
+i get my loop never stops,error
+quick question: what do i get with premium,platform
+التعقيد الزمني,concept
+كيف اسال المساعد بسرعه,platform
+"Traceback (most recent call last): File ""main.py"", line 35, in <module> TypeError: missing 1 required positional argument: 'name'",error
+لو سمحت عاش لو سمحت,off_topic
+got this error: SyntaxError: missing ) after argument list,error
+سؤال: هلا بسرعه,off_topic
+how many students are there please,progress
+my code says the result is NaN after dividing by count,error
+ok how is it going,off_topic
+الكود بطلع TypeError: Assignment to constant variable. شو الحل,error
+الباك اند بشو مكتوب,platform
+الكود بطلع TypeError شو الحل,error
+"hi, what is my mastery in classes thanks",progress
+"hey, how should i approach this problem",hint
+مرحبا مين فاز بالمباراه يعطيك العافيه,off_topic
+مش عارف من وين ابدا,hint
+what is my study plan,platform
+when should i use linq,concept
+اكتبلي شعر,off_topic
+كيف احل هاد التمرين يعطيك العافيه,hint
+"my code fails: Python refuses to join a str and an int and raises TypeError: can only concatenate str (not ""int"") to str.",error
+سؤال: مش عارف من وين ابدا بسرعه,hint
+سؤال: مستواي بالبرمجه يعطيك العافيه,progress
+شو بستفيد من الاشتراك,platform
+ok play a game with me in this lesson,off_topic
+لو سمحت مع السلامه لو سمحت,off_topic
+ok my progress page now,progress
+سؤال: اكتبلي شعر بسرعه,off_topic
+اعطيني الحل,hint
+when should i use comments,concept
+error TypeError: x.map is not a function in C#,error
+الحلقه ما بتخلص,error
+"hey, which lesson is next in this lesson",progress
+what language is the backend,platform
+مرحبا شو الفريم ورك يعطيك العافيه,platform
+الكود بطلع IndexError شو الحل,error
+كيف بنحسب الاتقان لو سمحت,progress
+when should i use data types,concept
+وجهني,hint
+translate this to french,off_topic
+"hi, a small tip please thanks",hint
+هلا,off_topic
+ليش بطلعلي ModuleNotFoundError: No module named 'numpy',error
+hint for the use a loop counter and an accumulator exercise now,hint
+اكتبلي موضوع تعبير بسرعه,off_topic
+what is __init__,concept
+suspend an account,platform
+لو سمحت شو اول خطوه بسرعه,hint
+quick question: platform analytics!,progress
+what is a set,concept
+"sorry, i need a tip now",hint
+لو سمحت مع السلامه يعطيك العافيه,off_topic
+شو ادرس هلا,progress
+please recruitment overview?,progress
+لو سمحت وين صرت بسي بلس بلس,progress
+what is a constructor,concept
+سؤال: علقت بتمرين تعاود,hint
+شو خلصت هالاسبوع,progress
+مرحبا كيف انزل وزني لو سمحت,off_topic
+who made this website,platform
+مرحبا كيف انشر وظيفه,platform
+error CS1002: ; expected what am i doing wrong,error
+"got this error: Exception in thread ""main"" java.lang.NullPointerException",error
+"sorry, good morning?",off_topic
+please what is my mastery in variables and types now,progress
+اسمع تلميح لتمرين شرط,hint
+لو سمحت انقبل حجزي يعطيك العافيه,platform
+قديش متقنه موديول بسرعه,progress
+كيف بيفتح المستوى الجاي,platform
+what's the point of exceptions,concept
+كيف بتنعمل الخطه بسرعه,platform
+شرح بسيط عن تعليق,concept
+مرحبا شو علاماتي يعطيك العافيه,progress
+شو يعني مصفوفه,concept
+صفحه التقدم,progress
+what did i complete this week!,progress
+"hey, give me a hint thanks",hint
+what is csrf,concept
+"my code fails: The default sort compares text, giving [100, 40, 5].",error
+مرحبا وين ال AI بالموقع يعطيك العافيه,platform
+بدي hint هلا,hint
+"hey, how many applicants do i have please",progress
+why do we need build a task summary,concept
+when should i use pointers,concept
+"hey, play a game with me!",off_topic
+لو سمحت وين صرت ببي اتش بي؟,progress
+can i get a hint please please,hint
+مرحبا شو يعني الاتقان هلا,progress
+مرحبا وين الاشعارات,platform
+please who won the football match!,off_topic
+كيف اصلح System.ArgumentOutOfRangeException: Index was out of range,error
+"sorry, how far am i in JavaScript please",progress
+error it only prints the last item in C++,error
+شو بتقدر تعمل؟,off_topic
+فهمني اف لو سمحت,concept
+التحليلات,progress
+create an internship,platform
+what is binary search,concept
+"hi, what should i do next?",hint
+سؤال: احصائيات المنصه بسرعه,progress
+i am stuck on the repeat until a condition changes with while and do-while practice,hint
+what is love!,off_topic
+approve accounts,platform
+how to use interfaces in Java,concept
+please thank you so much!,off_topic
+got this error: System.Collections.Generic.KeyNotFoundException,error
+what does error CS1503: Argument 1: cannot convert from 'int' to 'string' mean,error
+شو هو html,concept
+سؤال: مستواي بالبرمجه,progress
+شو بتقدر تعمل,off_topic
+اسمع يعطيك العافيه لو سمحت,off_topic
+عندي ايرور ReferenceError,error
+i get AttributeError: 'NoneType' object has no attribute 'append',error
+what are the AI features,platform
+شو بتعرف هلا,off_topic
+please solve this for me now,hint
+quick question: nice answer now,off_topic
+explain constants,concept
+كيف اصلح error CS0246: The type or namespace name 'Studnet' could not be found,error
+مرحبا شو علاماتي,progress
+how do i manage students in this lesson,platform
+thanks!,off_topic
+يا ريت شو يعني mastery بسرعه,progress
+شو هو الباك اند,concept
+"sorry, how should i approach this problem now",hint
+ok what is my mastery in variables and types now,progress
+ok who are you dating!,off_topic
+what's the point of repeat until a condition changes with while and do-while,concept
+مش عارفه ابلش,hint
+ok what is love,off_topic
+what does this site do,platform
+ايش الفرق بين داله وغلط,concept
+اسمع مش عارفه ابلش هلا,hint
+مرحبا وين الشارات يعطيك العافيه,platform
+شو يعني it prints the wrong number,error
+how do i retrain the assistant,platform
+recommend a movie,off_topic
+"Traceback (most recent call last): File ""main.py"", line 35, in <module> java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0",error
+"hey, where did i stop thanks",progress
+شو يعني __init__,concept
+why is my study time 0,platform
+is variables and type annotations the same as look up a value by its key,concept
+مين عمل الموقع؟,platform
+i get error CS0246: The type or namespace name 'Studnet' could not be found,error
+how is study time counted,platform
+ليش بنحتاج ثابت,concept
+قديش متقنه وراثه؟,progress
+"my tests are failing, what should i check now",hint
+show my score,progress
+كيف بيشتغل select,concept
+how do i pass a level!,platform
+"hi, good morning in this lesson",off_topic
+يا ريت حللي واجب الرياضيات؟,off_topic
+عاش,off_topic
+عندي ايرور AttributeError,error
+سؤال: ليش المستوى مقفل,platform
+اشرحلي نصوص,concept
+how do i check my level,progress
+كيف اوقف حساب؟,platform
+مش فاهم شو يعني صح,concept
+what's my level,progress
+مرحبا اعطيني تلميح يعطيك العافيه,hint
+شو هو csrf,concept
+please show statistics please,progress
+دليل المواهب بسرعه,platform
+how to fix merge conflict,concept
+كيف احدد مقابله,platform
+كيف اتعلم برمجه بسرعه,concept
+كيف بتشتغل خطه الدراسه,platform
+"sorry, what do i get with premium thanks",platform
+مرحبا قديش نقاطي هلا,progress
+مرحبا كيف اعرف مستواي لو سمحت,progress
+يا ريت قديش نقاطي هلا,progress
+missing update javascript,error
+اعطيني الحل يعطيك العافيه,hint
+can you book me a flight in this lesson,off_topic
+مرحبا علقت بتمرين قسمه,hint
+قديش متقدم عندي,progress
+how do i pass a level,platform
+how do i edit my company profile,platform
+وين ال AI بالموقع,platform
+ok nudge me in the right direction?,hint
+"hi, any tip for this exercise? in this lesson",hint
+who is the developer of this platform now,platform
+how do i use the assistant now,platform
+الدفعه فشلت,platform
+اشرحلي نوع,concept
+اسمع صفحه التقدم هلا,progress
+"sorry, how many points do i have?",progress
+لو سمحت تعبت,off_topic
+can you explain for loops and ranges in Java,concept
+"hey, i am stuck on the keep named fields together in an object practice",hint
+كيف بتشتغل متغير,concept
+ليش اللوب بلف مره زياده,error
+please what is this website please,platform
+كيف اغير كلمه السر,platform
+"hey, can i get a hint please",hint
+ليش بطلعلي SyntaxError,error
+AttributeError: 'NoneType' object has no attribute 'append' what am i doing wrong,error
+what is sql injection,concept
+يا ريت ساعدني بالتمرين لو سمحت,hint
+انت جيميناي,platform
+الفرق بين set و list,concept
+قديش متقنه شرط يعطيك العافيه,progress
+which topics should i review,progress
+مرحبا عاش لو سمحت,off_topic
+please play a game with me now,off_topic
+TypeError: x.map is not a function,error
+what's list comprehensions,concept
+لو سمحت كيف احل هاد التمرين؟,hint
+طلعلي هاد الخطأ Uncaught SyntaxError: Unexpected end of input,error
+foreign key,concept
+الموافقه على الحسابات لو سمحت,platform
+"please i'm stuck, help please",hint
+كيف بتشتغل قاموس,concept
+طلعلي هاد الخطأ error CS1002: ; expected,error
+ok what does mastery 76 mean,progress
+SyntaxError: invalid syntax what am i doing wrong,error
+please i tried everything and it still doesn't pass the tests,hint
+مرحبا قديش ضايلي بالكورس لو سمحت,progress
+"hi, how to lose weight now",off_topic
+quick question: skill analysis page,platform
+what is student insights,platform
+مرحبا انقبل حجزي؟,platform
+what is git,concept
+ok what does mastery 76 mean?,progress
+what does my code prints nothing mean,error
+شو خلصت هالاسبوع؟,progress
+file handling in PHP?,concept
+اسمع قديش متقنه وراثه,progress
+شو بتقدر تعمل هلا,off_topic
+احجزلي طياره؟,off_topic
+شو هي http methods,concept
+انسحبت مصاري,platform
+error: package java.utils does not exist ساعدني,error
+سؤال: شو يعني الاتقان,progress
+الكود بطلع the if statement always goes to else شو الحل,error
+شو علاماتي؟,progress
+i get the while loop does not end,error
+اسمع تلميح لتمرين شرط بسرعه,hint
+"hey, hint for the use a loop counter and an accumulator exercise thanks",hint
+java.util.InputMismatchException on line 25,error
+يا ريت مستواي بالبرمجه لو سمحت,progress
+وين الاشعارات,platform
+"sorry, i am stuck on the keep named fields together in an object practice",hint
+NameError: name 'pritn' is not defined,error
+quick question: i am stuck on the read lines and format results with template literals practice please,hint
+what is an api,concept
+ok what is mastery please,progress
+سؤال: كيف بنحسب الاتقان,progress
+please who is the president please,off_topic
+الكود بطلع my loop never stops شو الحل,error
+كيف اتعامل مع الاخطاء,concept
+"sorry, i need a tip please",hint
+"hi, good morning",off_topic
+System.ArgumentOutOfRangeException: Index was out of range on line 25,error
+how to use keep named fields together in an object in C,concept
+لو سمحت احصائيات المنصه هلا,progress
+لو سمحت التحليلات؟,progress
+لو سمحت شو اول خطوه,hint
+quick question: did i pass the quiz please,progress
+وين حجوزاتي,platform
+filter rows in sql,concept
+امتى بستخدم شروط,concept
+يا ريت حللي التمرين بسرعه,hint
+ما فهمت هاد الخطأ infinite loop,error
+كيف استخدم المساعد,platform
+لو سمحت قديش متقنه وراثه,progress
+what are operators,concept
+change password,platform
+اسمع احصائيات المنصه,progress
+please what's your favourite color,off_topic
+tell me about this platform please,platform
+do my math homework,off_topic
+what does store a fixed number of values in an array mean,concept
+شو يعني error: bad operand types for binary operator,error
+i want to give up,off_topic
+لو سمحت تعبت لو سمحت,off_topic
+الفرق بين library و framework,concept
+sql where clause,concept
+"hi, what is the first step for this task now",hint
+please i am stuck on the keep named fields together in an object practice in this lesson,hint
+خطتي الدراسيه,progress
+بدي احجز مدرس,platform
+what is the capital of france,off_topic
+يا ريت تلميح لتمرين سلسله هلا,hint
+يا ريت علقت بتمرين لامدا لو سمحت,hint
+you are great thanks,off_topic
+احكيلي عن المنصه,platform
+error: incompatible types: String cannot be converted to int what am i doing wrong,error
+"ما فهمت هاد الخطأ error: class, interface, or enum expected",error
+got this error: SyntaxError,error
+ok how far am i in TypeScript please,progress
+please how many students are there?,progress
+سؤال: ساعدني بالتمرين بسرعه,hint
+please what should i do next!,hint
+سؤال: ورجيني تقدمي هلا,progress
+اشرحلي الوراثه,concept
+علقت بالتمرين بسرعه,hint
+"i'm stuck, help in this lesson",hint
+صباح الخير لو سمحت,off_topic
+شو بتعرف,off_topic
+كيف اضيف درس بسرعه,platform
+quick question: can you give me a small hint without the answer,hint
+احسن خوارزميه ترتيب,concept
+الكود بطلع TypeError: Cannot read properties of null (reading 'value') شو الحل,error
+"error java.lang.StringIndexOutOfBoundsException: index 3, length 3 in C",error
+what's the point of properties,concept
+اسمع كيف اطبخ مقلوبه يعطيك العافيه,off_topic
+can i learn another language,platform
+the condition is never true on line 11,error
+quick question: how many lessons have i finished thanks,progress
+ما هو اشكال,concept
+who is the president,off_topic
+how is the study plan made,platform
+"my code fails: count never changes, so the condition is always True and the loop never ends.",error
+مش فاهمه انبوت,concept
+شو هي arrow function,concept
+كيف الاقي الغلط بالكود,concept
+سؤال: شو لازم اراجع؟,progress
+"sorry, how do notifications work",platform
+بقدر اتخطى دروس,platform
+"sorry, how old are you in this lesson",off_topic
+علقت بتمرين لامدا هلا,hint
+"hey, show my progress!",progress
+اسمع علقت بتمرين لامدا يعطيك العافيه,hint
+كيف اصلح it only prints the last item,error
+مرحبا غنيلي هلا,off_topic
+ما فهمت هاد الخطأ my loop never stops,error
+سؤال: شو الدرس الجاي,progress
+quick question: nice answer thanks,off_topic
+"hey, where is my portfolio",platform
+من وين ابدا,platform
+please who are you dating!,off_topic
+pointers in c,concept
+لو سمحت حللي التمرين؟,hint
+شو علاماتي بسرعه,progress
+سؤال: احكيلي نكته بسرعه,off_topic
+"hey, completion badge in this lesson",platform
+quick question: recruitment overview thanks,progress
+ok which lesson is next please,progress
+ok how is mastery calculated in this lesson,progress
+شو يعني fatal error: iostream.h: No such file or directory,error
+"sorry, how far am i in Java please",progress
+"hey, write the code for this task now",hint
+"sorry, my progress page!",progress
+i am stuck on the for loops and ranges practice now,hint
+ما هو بيانات,concept
+quick question: write my history essay in this lesson,off_topic
+كيف بتشتغل الاشعارات,platform
+"sorry, what is my mastery in return a result separately from displaying it",progress
+لو سمحت اكتبلي شعر,off_topic
+"hi, where can i see my progress thanks",progress
+please how many points do i have now,progress
+شو الذكاء الاصطناعي بالموقع,platform
+احكيلي نكته,off_topic
+how many students are there,progress
+who designed this site,platform
+طلعلي هاد الخطأ my loop never stops,error
+ok who is the developer of this platform in this lesson,platform
+مرحبا شو يعني الاتقان يعطيك العافيه,progress
+"sorry, good morning now",off_topic
+ما فهمت هاد الخطأ KeyError,error
+how many points do i have?,progress
+help: error CS1513: } expected,error
+انت مين,off_topic
+who paid,platform
+please how far am i in Java in this lesson,progress
+لو سمحت كم درس ضايل لو سمحت,progress
+i get SyntaxError: invalid character,error
+انت رائع يعطيك العافيه,off_topic
+"hey, what should i do next!",hint
+"hey, best phone to buy?",off_topic
+لو سمحت جربت كل اشي وما زبط,hint
+quick question: a small tip please now,hint
+اعطيني مثال على مكتبه,concept
+شو الخطط,platform
+what did i complete this week now,progress
+where do i start,hint
+كيف احدث الموديل,platform
+لو سمحت شو بتقدر تعمل,off_topic
+please how do i check my level now,progress
+how do parameters work,concept
+hint for the while loops exercise?,hint
+what is mastery?,progress
+مرحبا انسحبت مصاري يعطيك العافيه,platform
+اشرحلي مجموعه,concept
+why is the next level locked,platform
+talent directory,platform
+error TypeError: Cannot read properties of null (reading 'value') in PHP,error
+"hey, bye in this lesson",off_topic
+"hey, hello",off_topic
+ليش بطلعلي the output is wrong but there is no error,error
+شو التقنيات المستخدمه بالموقع,platform
+شو يعني الاتقان,progress
+please how do i set session prices!,platform
+"my code fails: This prints False because of tiny binary rounding errors. Round before comparing, or compare with a small tolerance.",error
+المؤشرات بلغه سي,concept
+ReferenceError: Cannot access 'value' before initialization ساعدني,error
+please i feel lost thanks,off_topic
+وين الدفعات,platform
+"hey, what is cliq?",platform
+how far am i in TypeScript,progress
+TypeError: 'int' object is not callable on line 18,error
+"sorry, what is my progress in this lesson",progress
+الاوقات والاسعار,platform
+what does mastery 76 mean in this lesson,progress
+how do i pay,platform
+expecting int() to round python,error
+"hey, write the code for this task!",hint
+the while loop does not end ساعدني,error
+quick question: where are the practice tasks thanks,platform
+يا ريت اعطيني فكره صغيره بدون الحل يعطيك العافيه,hint
+سؤال: شو الاخبار بسرعه,off_topic
+سؤال: صفحه التقدم؟,progress
+i don't get what the task wants!,hint
+صفحه التقدم لو سمحت,progress
+شو يعني push,concept
+i don't understand exceptions,concept
+اسمع تلميح لتمرين سلسله هلا,hint
+يا ريت حاسس حالي ضايع بسرعه,off_topic
+ليش بطلعلي java.lang.ArithmeticException,error
+يا ريت وين الشارات؟,platform
+سؤال: قديش متقنه خاصيه؟,progress
+null vs undefined,concept
+how do i message a student,platform
+"ok my tests are failing, what should i check!",hint
+"please i'm stuck, help thanks",hint
+ليش بنحتاج جينيريك,concept
+وين رابط الاجتماع,platform
+i am stuck on the read lines and format results with template literals practice please,hint
+using = instead of == python,error
+سؤال: مين انت يعطيك العافيه,off_topic
+help me with this task,hint
+اعطيني مثال على ماب,concept
+سؤال: احصائيات المنصه,progress
+how do i fix System.IndexOutOfRangeException: Index was outside the bounds of the array.,error
+ok what is my mastery in lists and indexing,progress
+اسمع صباح الخير,off_topic
+كيف بتشتغل ليست,concept
+quick question: how can i solve this exercise,hint
+resetting the accumulator inside the loop python,error
+my code says error CS0103: The name 'total' does not exist in the current context,error
+i get AttributeError,error
+لو سمحت يعطيك العافيه بسرعه,off_topic
+please what is love thanks,off_topic
+quick question: which lesson is next,progress
+لو سمحت شو احسن تلفون يعطيك العافيه,off_topic
+كيف احل هاد التمرين,hint
+book a tutor,platform
+يا ريت مرحبا يعطيك العافيه,off_topic
+مرحبا قديش متقنه موديول يعطيك العافيه,progress
+مرحبا علقت بتمرين قسمه؟,hint
+"my code fails: Local variables have no default value, so the compiler reports: variable total might not have been initialized.",error
+System.NullReferenceException: Object reference not set to an instance of an object. ساعدني,error
+لو سمحت وين حجوزاتي لو سمحت,platform
+hint for the give a value a name exercise in this lesson,hint
+IndentationError: expected an indented block after 'if' statement on line 3 ساعدني,error
+اوامر git الاساسيه,concept
+كيف اوقف حساب,platform
+hint for the while loops exercise,hint
+what is the bell icon,platform
+عندي ايرور ValueError: invalid literal for int() with base 10: '',error
+لو سمحت شو احسن تلفون,off_topic
+قاموس شو فايدتها,concept
+سؤال: شو الدرس الجاي هلا,progress
+سؤال: قديش ضايلي بالكورس,progress
+لو سمحت مش عارفه ابلش بسرعه,hint
+شو هاد الموقع,platform
+سؤال: تلميح لتمرين شرط هلا,hint
+التحليلات؟,progress
+شو يعني استيراد,concept
+"sorry, can you book me a flight thanks",off_topic
+مرحبا مرحبا يعطيك العافيه,off_topic
+اسمع قديش عمرك بسرعه,off_topic
+شو هي خطتي الدراسيه,platform
+لو سمحت قديش الساعه,off_topic
+مرحبا كيفك,off_topic
+who is the president thanks,off_topic
+error,error
+what is the difference between return a result separately from displaying it and inheritance,concept
+tell me about the news?,off_topic
+"hi, i tried everything and it still doesn't pass the tests!",hint
+ok how much is left in my course thanks,progress
+شو هو كليك,platform
+ZeroDivisionError: integer division or modulo by zero what am i doing wrong,error
+payment not completed,platform
+"hey, who is the developer of this platform",platform
+"what is the difference between different values, different types and read a line with gets and insert values into text",concept
+help: the average prints Infinity,error
+ZeroDivisionError: division by zero on line 12,error
+"hi, where are the applicants thanks",platform
+بدي اغير الباسورد,platform
+what is a compiler,concept
+quick question: good job in this lesson,off_topic
+skill analysis page,platform
+quick question: what's the weather today in this lesson,off_topic
+ما هو تحويل,concept
+how do i fix the while loop does not end,error
+اسمع مين انت هلا,off_topic
+what is entity framework,concept
+سؤال: التستات ما بتمرق شو اعمل لو سمحت,hint
+شو اسمك هلا,off_topic
+كيف اصلح ZeroDivisionError: integer division or modulo by zero,error
+اسمع مش فاهمه شو بده التمرين هلا,hint
+اسمع اعطيني فكره صغيره بدون الحل بسرعه,hint
+please how do notifications work?,platform
+اسمع عاش لو سمحت,off_topic
+please what is bitcoin price,off_topic
+شو يعني O(n),concept
+error SyntaxError: invalid character in C#,error
+ok what's the weather today in this lesson,off_topic
+ليش البرنامج علق,error
+quick question: what are my weak topics!,progress
+شو يعني where,concept
+how do notifications work,platform
+كيف بتشتغل ميثود,concept
+bye,off_topic
+where is my portfolio,platform
+ما فهمت حرف,concept
+what does the condition is never true mean,error
+what does java.lang.ArithmeticException mean,error
+can i send a screenshot,platform
+how do i review companies,platform
+how do i fix SyntaxError,error
+كيف اعمل بورتفوليو,platform
+offer a session,platform
+سؤال: شكرا بسرعه,off_topic
+اعطيني مثال على كونستركتور,concept
+ما فهمت تحويل,concept
+احسن لغه للمبتدئين,concept
+قديش درس خلصت؟,progress
+parseInt returns NaN what am i doing wrong,error
+كيف احدث الموديل بسرعه,platform
+"hey, what is my progress please",progress
+ورجيني تقدمي,progress
+يا ريت اقترحلي فيلم,off_topic
+UnboundLocalError: local variable 'count' referenced before assignment what am i doing wrong,error
+tell me about this platform,platform
+"hi, any tip?",hint
+thanks,off_topic
+what is bitcoin price please,off_topic
+"sorry, bye thanks",off_topic
+"hey, i am tired?",off_topic
+UnboundLocalError: local variable 'count' referenced before assignment,error
+كيف ادفع لو سمحت,platform
+what is promises,concept
+سؤال: قديش متقنه شرط هلا,progress
+اسمع مش عارف من وين ابدا لو سمحت,hint
+قديش متقنه موديول,progress
+"hi, just give me the answer",hint
+ممكن تشرحلي مصفوفه بسي بلس بلس,concept
+يا ريت قديش متقنه خاصيه بسرعه,progress
+what is conditions and union types,concept
+how should i approach this problem now,hint
+مراجعه جلسات الطلاب,platform
+مرحبا وين وقفت لو سمحت,progress
+what is machine learning,concept
+شو تقدمي,progress
+"hey, i feel lost",off_topic
+please show my progress!,progress
+inheritance in c#,concept
+البرمجه صعبه,off_topic
+is properties the same as while loops,concept
+"sorry, where did i stop now",progress
+اسمع شو لازم اراجع يعطيك العافيه,progress
+what are inheritance,concept
+ok what are my weak topics?,progress
+لو سمحت هلا بسرعه,off_topic
+لو سمحت مين الرئيس لو سمحت,off_topic
+اسمع جربت كل اشي وما زبط,hint
+which lesson is next,progress
+قديش متقنه موديول؟,progress
+thank you so much,off_topic
+اسمع قديش متقدم عندي يعطيك العافيه,progress
+can you guide me!,hint
+"sorry, where did i stop?",progress
+ما هو اندكس,concept
+عندي ايرور TypeError: 'str' object does not support item assignment,error
+did i pass the quiz!,progress
+how do i fix ModuleNotFoundError: No module named 'numpy',error
+"sorry, what's my level thanks",progress
+"why do i get java.lang.NumberFormatException: For input string: ""12a""",error
+علمني جيسون,concept
+what is onnx,concept
+شو هو mvc,concept
+لو سمحت اكتبلي الكود,hint
+modules in C?,concept
+كيف اصلح SyntaxError: unterminated string literal,error
+"hi, write the code for this task!",hint
+what is a framework,concept
+TypeError: unsupported operand type(s) for +: 'int' and 'str' ساعدني,error
+please best phone to buy thanks,off_topic
+Uncaught SyntaxError: Cannot use import statement outside a module ساعدني,error
+لو سمحت شو احسن تلفون هلا,off_topic
+شو هو اختبار تحديد المستوى,platform
+"hi, what does mastery 76 mean",progress
+بتحبني,off_topic
+لو سمحت شو تقدمي بسرعه,progress
+اسمع بدي hint؟,hint
+كيفك,off_topic
+why do we need read lines and format results with template literals,concept
+اسمع شو اسمك لو سمحت,off_topic
+جواب حلو,off_topic
+"hi, who won the football match thanks",off_topic
+الكود بطلع TypeError: 'int' object is not callable شو الحل,error
+"what is the difference between type conversion and separate parsing, data and counting",concept
+ok what is my mastery in lists and indexing please,progress
+"hey, what should i do next",hint
+شو صفحه المجتمع,platform
+how do i debug my code,concept
+got this error: IndexError,error
+"hey, thank you so much please",off_topic
+how is it going,off_topic
+why do i get parseInt returns NaN,error
+كيف انزل وزني يعطيك العافيه,off_topic
+edit learning paths?,platform
+سؤال: حاسس حالي ضايع يعطيك العافيه,off_topic
+شو هي نوع,concept
+مرحبا مين صمم هاد الموقع بسرعه,platform
+مرحبا شو احسن تلفون؟,off_topic
+"hi, what are you please",off_topic
+simple explanation of input with scanf please,concept
+"Traceback (most recent call last): File ""main.py"", line 23, in <module> ZeroDivisionError: division by zero",error
+مرحبا جربت كل اشي وما زبط هلا,hint
+error error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive in C#,error
+teach me for and foreach loops,concept
+IndentationError: unindent does not match any outer indentation level on line 35,error
+why do i get System.FormatException: Input string was not in a correct format.,error
+"sorry, what should i study next",progress
+quick question: what is the virtual internship please,platform
+ok how to lose weight please,off_topic
+جواب حلو؟,off_topic
+علقت بتمرين تعاود؟,hint
+how do i apply for an internship,platform
+how is it going now,off_topic
+يا ريت ساعدني بالتمرين,hint
+كيف اخذ شهاده,platform
+what is unit testing,concept
+"sorry, i'm stuck on this exercise in this lesson",hint
+what should i study next,progress
+اسمع شو ادرس هلا لو سمحت,progress
+what is polymorphism,concept
+what is mvc,concept
+لو سمحت قديش ضايلي بالكورس بسرعه,progress
+simple explanation of operators and arithmetic please,concept
+"Traceback (most recent call last): File ""main.py"", line 33, in <module> SyntaxError: '(' was never closed",error
+"hey, good job please",off_topic
+how far am i in JavaScript,progress
+اعطيني مثال على ميثود,concept
+اسمع وين صرت بسي بلس بلس بسرعه,progress
+please how many applicants do i have now,progress
+سؤال: قديش متقدم عندي,progress
+please what's the solution!,hint
+لو سمحت سعر البيتكوين؟,off_topic
+"hi, write the code for this task thanks",hint
+"Traceback (most recent call last): File ""main.py"", line 9, in <module> Parse error: syntax error, unexpected end of file",error
+"sorry, did i pass the quiz in this lesson",progress
+سؤال: التستات ما بتمرق شو اعمل,hint
+difference between list and tuple,concept
+add a platform session,platform
+"hey, i'm stuck on this exercise please",hint
+لو سمحت كيفك لو سمحت,off_topic
+مرحبا وين وصلت هلا,progress
+مرحبا شو اخبارك هلا,off_topic
+try catch,concept
+how do i check my level in this lesson,progress
+give me a hint,hint
+ملخص التوظيف يعطيك العافيه,progress
+no idea how to start in this lesson,hint
+got this error: the answer is wrong and i don't know why,error
+مرحبا شو هو التدريب الافتراضي لو سمحت,platform
+who are you,off_topic
+بدي انشر تدريب,platform
+"hey, play a game with me",off_topic
+اسمع وين صرت بسي بلس بلس لو سمحت,progress
+احسن محرر كود,concept
+سؤال: وجهني,hint
+حللي التمرين,hint
+quick question: skill analysis page!,platform
+مرحبا اعطيني فكره صغيره بدون الحل يعطيك العافيه,hint
+لو سمحت كيفك,off_topic
+"sorry, nudge me in the right direction",hint
+نصايح للديباغ,concept
+hint for the give a value a name exercise,hint
+i am tired in this lesson,off_topic
+حاسس حالي ضايع هلا,off_topic
+شو هو التدريب الافتراضي,platform
+"sorry, solve this for me?",hint
+شو يعني الوراثه,concept
+please give me a hint please,hint
+يا ريت كيف اعرف مستواي لو سمحت,progress
+يا ريت مش عارفه ابلش يعطيك العافيه,hint
+what does switch statements mean,concept
+"hi, which topics should i review!",progress
+شو يعني TypeError: Assignment to constant variable.,error
+يا ريت قديش ضايلي بالكورس,progress
+وين وصلت,progress
+write my history essay?,off_topic
+"hi, show statistics now",progress
+quick question: can you book me a flight?,off_topic
+يسلمو,off_topic
+تلميح لتمرين اف,hint
+ما فهمت هاد الخطأ the while loop does not end,error
+كيف استخدم الديباغر,concept
+مين فاز بالمباراه,off_topic
+what is an declare typed variables and print them,concept
+اسمع انت رائع,off_topic
+please how far am i in Java,progress
+why do i get ReferenceError,error
+quick question: sing me a song!,off_topic
+error IndexError: pop from empty list in Ruby,error
+"hey, i don't know how to start this task now",hint
+my code says ValueError: invalid literal for int() with base 10: '',error
+ما فهمت هاد الخطأ TypeError,error
+"hey, how am i doing",progress
+اسمع جربت كل اشي وما زبط بسرعه,hint
+how do i commit,concept
+how do properties work,concept
+what is the difference between == and ===,concept
+bubble sort شو هو,concept
+where are the practice tasks,platform
+كيف بتنعمل الخطه,platform
+how are you now,off_topic
+وجهني لو سمحت,hint
+علمني ريترن,concept
+ليش بطبع اخر عنصر بس,error
+"sorry, how do i become a tutor now",platform
+who created this project,platform
+البرنامج ما بوقف شو المشكله,error
+quick question: hint for the use a loop counter and an accumulator exercise?,hint
+الموافقه على الحسابات يعطيك العافيه,platform
+"Traceback (most recent call last): File ""main.py"", line 30, in <module> java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5",error
+سؤال: مين المطور يعطيك العافيه,platform
+quick question: how do i pay please,platform
+help: Uncaught SyntaxError: Unexpected end of input,error
+لو سمحت احجزلي طياره بسرعه,off_topic
+تعديل المسارات,platform
+يا ريت كيف بنحسب الاتقان بسرعه,progress
+hint for the use a loop counter and an accumulator exercise,hint
+help: IndentationError,error
+hi,off_topic
+python or java,concept
+basic git commands,concept
+i get SyntaxError,error
+اسمع اعطيني تلميح بسرعه,hint
+"sorry, where are the jobs",platform
+يا ريت كيف ادفع هلا,platform
+"hi, can you guide me!",hint
+يا ريت شو لازم اراجع لو سمحت,progress
+الفرق بين array و linked list,concept
+يا ريت وين رسائل الشركات,platform
+بايثون ولا جافا,concept
+لو سمحت قديش درس خلصت هلا,progress
+why do i get ZeroDivisionError: float division by zero,error
+i get IndexError: pop from empty list,error
+لو سمحت قديش متقنه شرط لو سمحت,progress
+قديش متقنه وراثه,progress
+quick question: what is mastery please,progress
+اسمع علقت بتمرين قسمه,hint
+ليش بنحتاج نصوص,concept
+best phone to buy,off_topic
+"hi, what is skill analysis!",platform
+i don't get what the task wants thanks,hint
+مش فاهمه شو بده التمرين يعطيك العافيه,hint
+please my progress page please,progress
+how do i fix TabError,error
+teach me store a fixed number of values in an array,concept
+please hi?,off_topic
+مين عمل الموقع,platform
+لو سمحت اكتبلي الكود يعطيك العافيه,hint
+how does scope work in C++,concept
+using = instead of == c#,error
+quick question: write my history essay please,off_topic
+وين محرر الكود,platform
+can i talk to other students,platform
+"hi, i am stuck on the for loops and ranges practice!",hint
+يا ريت مين صاحبة المشروع,platform
+please hint for the conditions and branches exercise in this lesson,hint
+عندي ايرور expected ';' before '}' token,error
+قديش متقنه موديول يعطيك العافيه,progress
+مين دفع,platform
+طلعلي هاد الخطأ NameError: name 'total' is not defined,error
+what's a choose one outcome with if and else,concept
+explain algorithm,concept
+مين انت؟,off_topic
+how does binary search work,concept
+"sorry, any tip for this exercise?",hint
+"sorry, what should i do next thanks",hint
+لو سمحت شو يعني mastery لو سمحت,progress
+please how do i practice coding now,platform
+شو هو join,concept
+hint for the conditions and branches exercise,hint
+الدفع بكليك,platform
+what is the first step for this task,hint
+why do i get KeyError,error
+"hey, help me with this task!",hint
+"hey, what is the first step for this task",hint
+مرحبا كيف حالك؟,off_topic
+i forgot my password,platform
+"sorry, availability and pricing in this lesson",platform
+شو الكلاس,concept
+error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive ساعدني,error
+got this error: error,error
+how do i set session prices thanks,platform
+دقايق الدراسه,platform
+غنيلي يعطيك العافيه,off_topic
+ok you are great,off_topic
+can i skip lessons,platform
+i get ZeroDivisionError: float division by zero,error
+"hey, where can i see my progress",progress
+ما هو اخراج,concept
+يا ريت احكيلي نكته يعطيك العافيه,off_topic
+علمني ملف,concept
+علقت بتمرين عامل هلا,hint
+لو سمحت كيف استخدم المساعد هلا,platform
+"java.lang.NumberFormatException: For input string: ""12a"" on line 29",error
+overfitting vs underfitting,concept
+how do i fix KeyError: 'name',error
+كيف بيشتغل الدفع,platform
+how do i fix System.NullReferenceException: Object reference not set to an instance of an object.,error
+no idea how to start,hint
+please write a poem about the sea thanks,off_topic
+الفرق بين parameter و argument,concept
+how do I change my programming language,platform
+سؤال: وين محرر الكود؟,platform
+كم درس ضايل هلا,progress
+سؤال: شو تقدمي,progress
+my code says error: ';' expected,error
+please hi in this lesson,off_topic
+got this error: ReferenceError: count is not defined,error
+سؤال: كيف ابلش اتعلم؟,platform
+what do you know,off_topic
+يا ريت خطتي الدراسيه,progress
+ok i need a tip!,hint
+شو لازم اراجع,progress
+ModuleNotFoundError: No module named 'numpy',error
+يا ريت صفحه التقدم يعطيك العافيه,progress
+what's the point of if statements,concept
+i need a tip?,hint
+hello,off_topic
+where do i begin,platform
+فهمني عدد لو سمحت,concept
+"sorry, how many lessons have i finished thanks",progress
+how do i book a session,platform
+how do i edit my company profile!,platform
+اسمع سعر البيتكوين,off_topic
+سعر البيتكوين,off_topic
+quick question: how is mastery calculated now,progress
+اعطيني تلميح,hint
+اسمع التستات ما بتمرق شو اعمل؟,hint
+كيف اصلح SyntaxError: invalid syntax,error
+"sorry, i am stuck on the for loops and ranges practice thanks",hint
+please hello in this lesson,off_topic
+علمني قيمه,concept
+why do i get error,error
+قديش متقنه شرط,progress
+طلعلي هاد الخطأ error: package java.utils does not exist,error
+"hey, platform analytics",progress
+علقت بتمرين عامل,hint
+hello now,off_topic
+يا ريت خلينا نلعب يعطيك العافيه,off_topic
+مرحبا علقت بتمرين تعاود بسرعه,hint
+help: fatal error: iostream.h: No such file or directory,error
+كيف استخدم مصفوفات ببي اتش بي,concept
+please what is my mastery in return a result separately from displaying it,progress
+what does SyntaxError mean,error
+شو هي ديكشنري,concept
+امتى بستخدم ارقام,concept
+what is logistic regression,concept
+كيف اقدم على تدريب,platform
+مرحبا حللي التمرين؟,hint
+skill analysis page now,platform
+please what time is it in this lesson,off_topic
+where are my badges,platform
+الفرق بين get و post,concept
+شو الفريم ورك,platform
+لو سمحت الدفع بكليك بسرعه,platform
+nudge me in the right direction,hint
+كيف استخدم ريكيرجن بلغة سي,concept
+help: KeyError,error
+TypeError: 'NoneType' object is not subscriptable,error
+what does ModuleNotFoundError mean,error
+شو يعني عمليات,concept
+ok am i on track in this lesson,progress
+quick question: what are you,off_topic
+اسمع صفحه التقدم,progress
+why do i get UnboundLocalError,error
+الكود بطلع SyntaxError شو الحل,error
+any tip for this exercise? now,hint
+can you explain for loops in Java,concept
+please create an internship,platform
+يا ريت جربت كل اشي وما زبط لو سمحت,hint
+ok i'm stuck on this exercise please,hint
+ok i am tired?,off_topic
+كيف ادرب المساعد,platform
+give me an example of join and interpolate strings,concept
+please any tip? please,hint
+what is skill analysis now,platform
+كيف اصلح it prints the wrong number,error
+what's your favourite color in this lesson,off_topic
+مش فاهمه شو بده التمرين,hint
+صنف شو فايدتها,concept
+ok hint for the conditions and branches exercise,hint
+how can i solve this exercise thanks,hint
+"sorry, where are my bookings in this lesson",platform
+please what should i do next now,hint
+شو المواضيع اللي ضعيفه فيها بسرعه,progress
+سؤال: مش فاهمه شو بده التمرين,hint
+how am i doing,progress
+عندي ايرور TypeError,error
+لو سمحت ورجيني تقدمي,progress
+what does mastery 76 mean?,progress
+اسمع اقترحلي فيلم؟,off_topic
+i tried everything and it still doesn't pass the tests thanks,hint
+who built CodeMentor,platform
+سؤال: كيف بتشتغل الاشعارات هلا,platform
+التستات ما بتمرق شو اعمل,hint
+ما فهمت هاد الخطأ ReferenceError: count is not defined,error
+internship project,platform
+error System.NullReferenceException: Object reference not set to an instance of an object. in C#,error
+is this gemini,platform
+please recommend a movie?,off_topic
+"what does Parse error: syntax error, unexpected end of file mean",error
+where are the payments,platform
+help: ValueError,error
+سؤال: تعبت؟,off_topic
+سؤال: مش عارفه ابلش هلا,hint
+"sorry, what is my progress",progress
+please what's the solution in this lesson,hint
+لو سمحت قديش نقاطي,progress
+please can i get a hint please,hint
+مش فاهمه خطا,concept
+النتيجه غلط بس ما في ايرور شو المشكله,error
+كيف احل conflict,concept
+a small tip please,hint
+why do i get Error: Cannot find module 'express',error
+يا ريت بدي الجواب؟,hint
+what is my mastery in return a result separately from displaying it,progress
+"sorry, i am tired thanks",off_topic
+كيف بتشتغل ارقام,concept
+رموز الحاله,concept
+اعطيني فكره صغيره بدون الحل,hint
+IndexError: list index out of range what am i doing wrong,error
+"sorry, privacy",platform
+what are my weak topics,progress
+كيف اراجع الطلبات,platform
+privacy,platform
+سؤال: شو يعني mastery لو سمحت,progress
+لو سمحت وين صرت بسي بلس بلس هلا,progress
+error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive on line 11,error
+what is the difference between read a line with gets and insert values into text and read values with scanf and the address operator,concept
+لو سمحت قديش عمرك,off_topic
+how do i get a certificate,platform
+اسمع مش عارفه ابلش بسرعه,hint
+سؤال: تلميح لتمرين اف لو سمحت,hint
+بقدر ابعت صوره,platform
+"sorry, i am stuck on the for loops and ranges practice",hint
+"hi, which topics should i review",progress
+لو سمحت شو اول خطوه لو سمحت,hint
+كيف اصلح java.lang.ArrayIndexOutOfBoundsException,error
+"hi, what is the virtual internship in this lesson",platform
+why do i get SyntaxError: invalid character,error
+i don't know how to start this task,hint
+i am stuck on the repeat until a condition changes with while and do-while practice in this lesson,hint
+how do i use input with scanf,concept
+"hi, how is mastery calculated in this lesson",progress
+got this error: TypeError: 'NoneType' object is not iterable,error
+ليش بنحتاج لوب,concept
+مرحبا اعطيني تلميح؟,hint
+"hi, teach the assistant new answers?",platform
+سؤال: علقت بتمرين عامل يعطيك العافيه,hint
+review student tutors,platform
+كيف اطبخ مقلوبه هلا,off_topic
+is maps the same as choose a branch and narrow a union type,concept
+شو هو الحب يعطيك العافيه,off_topic
+what's a switch statements,concept
+سؤال: جربت كل اشي وما زبط؟,hint
+my code says SyntaxError: '(' was never closed,error
+سؤال: كيف اقبل شركه بسرعه,platform
+set vs list,concept
+how do i fix ValueError: invalid literal for int() with base 10: '',error
+انت مين لو سمحت,off_topic
+switch language please,platform
+يا ريت حللي التمرين؟,hint
+"hey, i'm stuck, help please",hint
+شو الفرق بين الكلاس والاوبجكت,concept
+how old are you please,off_topic
+why do we need read a line with gets and insert values into text,concept
+"hi, i am stuck on the for loops and ranges practice now",hint
+شو يعني IndentationError: expected an indented block after function definition,error
+كيف اصلح ModuleNotFoundError: No module named 'request',error
+what is placement,platform
+اسمع خطتي الدراسيه بسرعه,progress
+يا ريت قديش عمرك هلا,off_topic
+"hi, what is the first step for this task thanks",hint
+help: error: cannot find symbol symbol: variable total,error
+quick question: completion badge!,platform
+اشرحلي model view controller,concept
+quick question: what is my mastery in return a result separately from displaying it,progress
+اسمع قديش نقاطي,progress
+"sorry, which students need help?",platform
+how do repeat work a known number of times with for and foreach work,concept
+شو يعني جيسون,concept
+شو الاخبار,off_topic
+لو سمحت علقت بتمرين تعاود,hint
+اسمع كيف اعرف مستواي؟,progress
+ما هو تعدد,concept
+"sorry, can you give me a small hint without the answer please",hint
+كيف استخدم اندكس بجافا,concept
+"hi, how to lose weight in this lesson",off_topic
+كيف ادير الكورسات,platform
+فهمني طباعه لو سمحت,concept
+"hey, who created this project",platform
+سؤال: وين بشوف تقدمي بسرعه,progress
+how do scope work,concept
+لو سمحت قديش متقنه وراثه هلا,progress
+سؤال: مع السلامه؟,off_topic
+"sorry, what is the first step for this task?",hint
+مرحبا شو عاصمه فرنسا هلا,off_topic
+ساعدني بالتمرين؟,hint
+ما الفرق بين نص وارقام,concept
+ok how much is left in my course please,progress
+how do i use variables and types,concept
+"i'm stuck, help",hint
+بدي استسلم,off_topic
+اسمع وين الشارات بسرعه,platform
+can you explain streams in C++,concept
+ليش بطلعلي java.lang.NullPointerException,error
+how do i fix java.util.InputMismatchException,error
+بتستخدم api,platform
+لو سمحت تلميح لتمرين شرط؟,hint
+recruitment overview,progress
+completion badge,platform
+why do i get ModuleNotFoundError: No module named 'request',error
+i need a tip!,hint
+مرحبا نجحت بالكويز؟؟,progress
+سؤال: تلميح لتمرين اف,hint
+وين صرت ببي اتش بي,progress
+كيف اعلم المساعد اجوبه جديده,platform
+كيف بتشتغل,platform
+صباح الخير يعطيك العافيه,off_topic
+شو يعني error CS0246: The type or namespace name 'Studnet' could not be found,error
+"my code fails: The semicolon ends the if with an empty statement, so the block below runs every time.",error
+what does SyntaxError: expected ':' mean,error
+مرحبا شو اسمك,off_topic
+مين الطلاب اللي بحاجه مساعده,platform
+"hi, recruitment overview now",progress
+how to learn programming fast,concept
+رقم شو فايدتها,concept
+بتحبني بسرعه,off_topic
+what are read a line with gets and insert values into text,concept
+"my code fails: total is recreated every round, and it is not even visible after the loop.",error
+لو سمحت مين انت هلا,off_topic
+مرحبا علقت بتمرين لامدا؟,hint
+what does System.FormatException mean,error
+what is sorting,concept
+فهمني كلاس لو سمحت,concept
+مرحبا حاسس حالي ضايع بسرعه,off_topic
+ok i am stuck on the repeat until a condition changes with while and do-while practice please,hint
+quick question: any tip for this exercise? please,hint
+quick question: how can i solve this exercise!,hint
+my payment failed,platform
+ok play a game with me,off_topic
+can you explain sets in C,concept
+شرح بسيط عن قوائم,concept
+لو سمحت تلميح لتمرين اف يعطيك العافيه,hint
+got this error: SyntaxError: Unexpected token '}',error
+شو هو CodeMentor؟,platform
+what is authentication,concept
+اسمع علقت بتمرين عامل,hint
+"hey, i am stuck on the read lines and format results with template literals practice?",hint
+وين وقفت,progress
+what time is it!,off_topic
+عندي ايرور the loop runs one time too many,error
+عندي ايرور error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive,error
+"hey, what did i complete this week!",progress
+"error Exception in thread ""main"" java.lang.NullPointerException in Ruby",error
+شو هي getters و setters,concept
+what is an algorithm,concept
+"hi, how can you help me",off_topic
+وين بشوف تقدمي,progress
+ممكن تشرحلي ملف بسي بلس بلس,concept
+what is my mastery in lists and indexing,progress
+شو هو json,concept
+احكيلي عن الشخص اللي صمم الموقع,platform
+مرحبا ورجيني تقدمي؟,progress
+do you store my chats,platform
+"عندي ايرور TypeError: list indices must be integers or slices, not str",error
+"hey, how to lose weight thanks",off_topic
+كيف اقبل شركه,platform
+مشروع التدريب,platform
+tell me a joke?,off_topic
+لو سمحت كيف اتدربت,platform
+what is the placement test,platform
+اكتبلي الكود,hint
+"hi, what is love now",off_topic
+ما هو اسينك,concept
+what's the solution!,hint
+مرحبا علقت بالتمرين هلا,hint
+ok how is it going thanks,off_topic
+how does the study plan work,platform
+علقت بتمرين تعاود لو سمحت,hint
+بدي الجواب,hint
+is variables and types the same as list<t>,concept
+quick question: i'm stuck on this exercise now,hint
+help: ReferenceError: Cannot access 'value' before initialization,error
+سؤال: كيف اضيف درس؟,platform
+"hey, my progress page please",progress
+كيف اسال المساعد,platform
+"hi, what is my progress please",progress
+اسمع شو الاخبار؟,off_topic
+where can i see my progress thanks,progress
+امتى بستخدم قيمه,concept
+ليش بطلعلي TypeError: object of type 'int' has no len(),error
+الكود بطلع error شو الحل,error
+كيف اكتب ريكيرجن بجافا,concept
+what does lists and indexing mean,concept
+شو الدرس الجاي بسرعه,progress
+how to publish an opportunity,platform
+"hey, how do notifications work",platform
+ليش المستوى مقفل,platform
+i need a tip,hint
+"hi, how many applicants do i have!",progress
+"sorry, translate this to french please",off_topic
+platform analytics,progress
+is there machine learning here,platform
+اضيف جلسه,platform
+سؤال: ساعدني بالتمرين؟,hint
+how should i approach this problem,hint
+يا ريت بدي الجواب لو سمحت,hint
+كيف اصلح TabError: inconsistent use of tabs and spaces in indentation,error
+اسمع مستواي بالبرمجه يعطيك العافيه,progress
+who is the developer of this platform,platform
+quick question: how do i cook pasta thanks,off_topic
+التستات ما بتمرق شو اعمل يعطيك العافيه,hint
+يا ريت مين انت بسرعه,off_topic
+"sorry, what is the capital of france!",off_topic
+شو يعني f1,concept
+سؤال: قديش متقنه خاصيه بسرعه,progress
+مرحبا شو الدرس الجاي يعطيك العافيه,progress
+help: java.lang.IndexOutOfBoundsException,error
+what time is it in this lesson,off_topic
+التستات ما بتمرق شو اعمل؟,hint
+سؤال: بقدر اعطي جلسه يعطيك العافيه,platform
+ليش بطلعلي IndexError,error
+صندوق الرسائل,platform
+اسمع كيف انزل وزني,off_topic
+تلميح لتمرين سلسله يعطيك العافيه,hint
+"sorry, i'm stuck on this exercise",hint
+طلعلي هاد الخطأ TypeError,error
+لو سمحت اعطيني فكره صغيره بدون الحل,hint
+لو سمحت مش فاهمه شو بده التمرين لو سمحت,hint
+"hi, what is mastery in this lesson",progress
+what is the first step for this task in this lesson,hint
+"sorry, how can i solve this exercise!",hint
+edit learning paths,platform
+شو يعني التغليف,concept
+what is async and await,concept
+"please i'm stuck, help now",hint
+سؤال: مع السلامه بسرعه,off_topic
+اسمع قديش متقدم عندي,progress
+"how does choose a branch with if, elsif and else work in C#",concept
+مرحبا علقت ساعدني,hint
+كيف اصلح NameError: name 'pritn' is not defined,error
+مرحبا شو اخبارك,off_topic
+يا ريت شو الاخبار بسرعه,off_topic
+library vs framework,concept
+"i get TypeError: can only concatenate str (not ""int"") to str",error
+please what does mastery 76 mean,progress
+"hi, how old are you now",off_topic
+"hey, what is my mastery in classes?",progress
+عندي ايرور my function returns None,error
+كيف بصير مدرس,platform
+quick question: any tip? in this lesson,hint
+ساعدني بالتمرين,hint
+i am tired,off_topic
+quick question: how should i approach this problem please,hint
+where is the code editor please,platform
+شو هو None,concept
+شو المواضيع اللي ضعيفه فيها,progress
+اسمع مين فاز بالمباراه,off_topic
+شو يعني Uncaught SyntaxError: Cannot use import statement outside a module,error
+ok what's my level in this lesson,progress
+"sorry, what is the bell icon",platform
+"hey, what is my mastery in return a result separately from displaying it now",progress
+my code fails: ${ } only works inside backticks. With quotes it is printed literally.,error
+i don't get what the task wants,hint
+شو اخبارك,off_topic
+يا ريت مع السلامه هلا,off_topic
+اسمع حاسس حالي ضايع بسرعه,off_topic
+please which topics should i review?,progress
+i tried everything and it still doesn't pass the tests?,hint
+شو هو tuple,concept
+"hey, play a game with me please",off_topic
+"Traceback (most recent call last): File ""main.py"", line 18, in <module> ImportError: cannot import name 'sqrt' from 'math'",error
+سؤال: بتستخدم api هلا,platform
+مرحبا وين وصلت لو سمحت,progress
+what does SyntaxError: Unexpected token '}' mean,error
+لو سمحت شو خلصت هالاسبوع,progress
+company inbox,platform
+سؤال: خلينا نلعب هلا,off_topic
+you are great,off_topic
+i get error CS1513: } expected,error
+what does the total is always 0 mean,error
+اسمع شو الذكاء الاصطناعي بالموقع بسرعه,platform
+"Traceback (most recent call last): File ""main.py"", line 15, in <module> TypeError: 'int' object is not callable",error
+مرحبا حللي واجب الرياضيات بسرعه,off_topic
+مش فاهمه عامل,concept
+please who won the football match thanks,off_topic
+اسمع خلينا نلعب هلا,off_topic
+بقدر اتعلم لغه ثانيه يعطيك العافيه,platform
+help: TypeError: Cannot read properties of undefined (reading 'length'),error
+how do i use pointers,concept
+where are my notifications,platform
+please can i talk to other students?,platform
+"hi, where are my bookings",platform
+"hey, write the code for this task?",hint
+كيف بنحسب الاتقان,progress
+== vs === in javascript,concept
+ايش الفرق بين سلسله وحلقات,concept
+how do i set session prices,platform
+سؤال: مين بشوف بياناتي يعطيك العافيه,platform
+"sorry, where are the practice tasks?",platform
+سؤال: سعر البيتكوين يعطيك العافيه,off_topic
+why do i get IndentationError: unexpected indent,error
+what technologies is this site built with,platform
+لو سمحت كيف اعرف مستواي لو سمحت,progress
+كيف اعرف مستواي يعطيك العافيه,progress
+"hey, i am stuck on the read lines and format results with template literals practice in this lesson",hint
+"hey, a small tip please",hint
+ok can you book me a flight please,off_topic
+يا ريت بدي hint,hint
+got this error: it prints the wrong number,error
+my study plan,progress
+model view controller,concept
+please decline a booking,platform
+لو سمحت شو يعني mastery,progress
+explain tf idf,concept
+مراقبه المدرسين,platform
+شو الفرق بين break و continue,concept
+كيف اصلح the result is NaN after dividing by count,error
+ok my study plan,progress
+لو سمحت ورجيني تقدمي هلا,progress
+"hi, i don't know how to start this task thanks",hint
+what is a variable scope,concept
+يا ريت كيف اقبل شركه,platform
+what is an constructors,concept
+بقدر اتعلم لغه ثانيه,platform
+ok what is my mastery in variables and types thanks,progress
+شو هي مقارنه,concept
+"what's dictionary<tkey, tvalue>",concept
+ليش بطلعلي IndentationError,error
+شو يعني NameError,error
+explain big o notation,concept
+why do i get error: incompatible types: String cannot be converted to int,error
+كيف اصلح my function returns None,error
+"what does TypeError: list indices must be integers or slices, not str mean",error
+مرحبا تلميح لتمرين سلسله بسرعه,hint
+كيف الطقس اليوم,off_topic
+how far am i in JavaScript?,progress
+شو هو الترتيب,concept
+شو هو onnx,concept
+اسمع كيف بنحسب وقت الدراسه هلا,platform
+help: error,error
+سؤال: انت مين بسرعه,off_topic
+why do we need sets,concept
+TypeError: missing 1 required positional argument: 'name' ساعدني,error
+وين صرت ببي اتش بي؟,progress
+"Traceback (most recent call last): File ""main.py"", line 26, in <module> System.NullReferenceException: Object reference not set to an instance of an object.",error
+Error: Cannot find module 'express' ساعدني,error
+good job,off_topic
+وين الاشعارات هلا,platform
+اشرحلي اسينك,concept
+how is it going!,off_topic
+اسمع بدي الجواب هلا,hint
+how do i fix TypeError,error
+accept a candidate,platform
+teach me break a task into smaller steps,concept
+اسمع شو هو التدريب الافتراضي؟,platform
+help: ValueError: invalid literal for int() with base 10: 'abc',error
+اسمع شو الدرس الجاي هلا,progress
+where can i see my progress,progress
+ok a small tip please!,hint
+please what can you do?,off_topic
+شو هي الخوارزميه,concept
+what is an repeat work a known number of times with for,concept
+قديش طالب عنا,progress
+امتى بستخدم اخراج,concept
+"sorry, what's the solution",hint
+الكود بطلع IndentationError شو الحل,error
+مع السلامه,off_topic
+inheritance in python,concept
+is my data private,platform
+ليش بطلعلي error,error
+شو احسن تلفون يعطيك العافيه,off_topic
+what is a linked list,concept
+كيف بتنعمل الخطه؟,platform
+يا ريت كيف ادير الكورسات,platform
+which lesson is next?,progress
+شو علاماتي هلا,progress
+"hey, how far am i in TypeScript!",progress
+what is async await,concept
+tell me a joke,off_topic
+ليش بطلعلي UnboundLocalError,error
+my code says SyntaxError: expected ':',error
+"hey, i feel lost now",off_topic
+احصائيات المنصه,progress
+why do i get SyntaxError: '(' was never closed,error
+quick question: write the code for this task,hint
+شو اسمك؟,off_topic
+please hint for the conditions and branches exercise?,hint
+please what's the weather today!,off_topic
+search for candidates,platform
+"hi, what should i study next thanks",progress
+شو خلصت هالاسبوع يعطيك العافيه,progress
+what is choose let for reassignment and const for a stable binding,concept
+quick question: good job,off_topic
+"why do i get TypeError: list indices must be integers or slices, not str",error
+شو ادرس هلا لو سمحت,progress
+how does payment work,platform
+شو هي lambda,concept
+"sorry, can you give me a small hint without the answer",hint
+please where can i see my progress!,progress
+i don't understand modules,concept
+quick question: how are you?,off_topic
+لو سمحت شو ميزات ال AI بسرعه,platform
+ok can i get a hint please?,hint
+شو هو السترنج,concept
+please what is the virtual internship,platform
+"what is an combine comparisons with &&, || and !",concept
+error IndexError: list index out of range in JavaScript,error
+ValueError: invalid literal for int() with base 10: '',error
+"hi, what are the AI features please",platform
+يا ريت كيف حالك,off_topic
+مرحبا علقت بتمرين لامدا هلا,hint
+where are the payments in this lesson,platform
+i don't understand numbers,concept
+اسمع التستات ما بتمرق شو اعمل,hint
+"hey, help me with this task thanks",hint
+قديش متقنه وراثه بسرعه,progress
+what are recursion,concept
+لو سمحت وين بشوف تقدمي هلا,progress
+سؤال: بدي hint,hint
+what are build a task summary,concept
+how does methods work in Python,concept
+what do i get with premium,platform
+what are you,off_topic
+what is love now,off_topic
+كيف اصلح the result is off by one,error
+i tried everything and it still doesn't pass the tests,hint
+"sorry, programming is hard!",off_topic
+how can you help me,off_topic
+recommend a movie!,off_topic
+شو يعني mastery,progress
+git add commit push,concept
+what is the community page,platform
+اسمع شو الاخبار,off_topic
+"sorry, thanks!",off_topic
+سؤال: بدي hint لو سمحت,hint
+quick question: thanks please,off_topic
+quick question: i am stuck on the for loops and ranges practice please,hint
+كيف اكتب انبوت ببايثون,concept
+ليش نكتب تستات,concept
+give me an example of operators and arithmetic,concept
+تعبت,off_topic
+ليش الحلقه ما بتخلص,error
+مرحبا شو هو الحب يعطيك العافيه,off_topic
+مرحبا تعبت,off_topic
+help: IndentationError: expected an indented block after function definition,error
+شو الفرق بين authentication و authorization,concept
+ValueError: invalid literal for int() with base 10: '' what am i doing wrong,error
+ok translate this to french now,off_topic
+what are you!,off_topic
+مين صمم هاد الموقع,platform
+where do i start in this lesson,hint
+quick question: how many points do i have,progress
+مين بشوف بياناتي,platform
+شو هو primary key,concept
+مرحبا بدي hint,hint
+يا ريت وين وقفت,progress
+مرحبا وين وقفت,progress
+what are the AI features?,platform
+كم درس ضايل؟,progress
+ابحث عن متقدمين,platform
+"sorry, hi!",off_topic
+how many points do i have,progress
+is imports the same as calculate and format results,concept
+when should i use compute totals and format a decimal result,concept
+مرحبا,off_topic
+web security basics,concept
+what are my weak topics please,progress
+what's the point of type conversion,concept
+المجموع دايما صفر,error
+what is my mastery in lists and indexing!,progress
+did a company message me,platform
+كيف اصير مبرمج شاطر,concept
+"hey, show my score",progress
+converting decimal text with int() python,error
+اشرحلي فنكشن,concept
+شرح بسيط عن قاموس,concept
+لو سمحت نجحت بالكويز؟ لو سمحت,progress
+بتحفظ المحادثات هلا,platform
+شو هو entity framework,concept
+ReferenceError: count is not defined,error
+"sorry, hint for the while loops exercise!",hint
+try except python,concept
+"hey, what does mastery 76 mean!",progress
+شو هو الطابور,concept
+يا ريت الدفعه فشلت يعطيك العافيه,platform
+اسمع مستواي بالبرمجه؟,progress
+where did i stop,progress
+طلعلي هاد الخطأ SyntaxError,error
+لو سمحت شو الخطوه الجايه,hint
+مرحبا البرمجه صعبه يعطيك العافيه,off_topic
+quick question: i am stuck on the for loops and ranges practice now,hint
+اسمع مين فاز بالمباراه بسرعه,off_topic
+وين صرت بسي بلس بلس,progress
+ما فهمت هاد الخطأ the condition is never true,error
+what is cliq,platform
+"sorry, just give me the answer!",hint
+شو ميزات ال AI,platform
+can you guide me,hint
+how to lose weight,off_topic
+مرحبا جواب حلو لو سمحت,off_topic
+مرحبا انت مين لو سمحت,off_topic
+سؤال: قديش عمرك,off_topic
+got this error: TypeError,error
+"sorry, what's my level!",progress
+what is a merge conflict,concept
+شو هي قاموس,concept
+"hi, how far am i in TypeScript",progress
+my code says java.lang.ArrayIndexOutOfBoundsException,error
+مرحبا ورجيني تقدمي,progress
+the while loop does not end,error
+quick question: nudge me in the right direction,hint
+which students need help,platform
+"hey, i'm stuck, help!",hint
+got this error: error CS1002: ; expected,error
+انت رائع,off_topic
+what's a linq,concept
+وين رسائل الشركات,platform
+البرمجه غير المتزامنه,concept
+i'm stuck on this exercise,hint
+teach me objects,concept
+what's a while loops,concept
+سؤال: كيف احل هاد التمرين,hint
+can you book me a flight,off_topic
+ok i am stuck on the repeat until a condition changes with while and do-while practice thanks,hint
+مرحبا اعطيني تلميح لو سمحت,hint
+what is the syntax for promises in TypeScript,concept
+what should i do next,hint
+how do i fix TypeError: object of type 'int' has no len(),error
+سؤال: شو اول خطوه بسرعه,hint
+اسمع علقت بتمرين قسمه؟,hint
+what is my progress please,progress
+ايش الفرق بين ارجاع وقالب,concept
+الكود بطلع System.NullReferenceException شو الحل,error
+show me how while loops works,concept
+"hi, how much is left in my course",progress
+اسمع شو بتقدر تعمل يعطيك العافيه,off_topic
+got this error: UnboundLocalError: local variable 'count' referenced before assignment,error
+اشرحلي ثابت,concept
+اسمع صندوق الرسائل,platform
+كيف اقبل طلب جلسه,platform
+ok thanks please,off_topic
+my stats please,progress
+ليش بطلعلي error CS1503: Argument 1: cannot convert from 'int' to 'string',error
+اسمع نجحت بالكويز؟,progress
+اسمع اعطيني الحل بسرعه,hint
+missing semicolon or wrong quotes c#,error
+كيف انزل وزني لو سمحت,off_topic
+سؤال: ورجيني تقدمي؟,progress
+مين الرئيس,off_topic
+quick question: where do i start please,hint
+سؤال: اعطيني فكره صغيره بدون الحل,hint
+quick question: i tried everything and it still doesn't pass the tests!,hint
+what are for and foreach loops,concept
+علمني نص,concept
+شو هو try catch,concept
+ممكن تشرحلي لينك بجافاسكربت,concept
+got this error: error CS0246: The type or namespace name 'Studnet' could not be found,error
+error CS0246: The type or namespace name 'Studnet' could not be found,error
+"hi, my stats please thanks",progress
+how is study time counted please,platform
+please what's the solution now,hint
+سؤال: كيف بنحسب الاتقان هلا,progress
+"sorry, what do i get with premium now",platform
+يا ريت شكرا,off_topic
+explain read a line with gets and insert values into text,concept
+مرحبا كيف احل هاد التمرين يعطيك العافيه,hint
+كيف اكتب بروميس بجافا,concept
+شو هو student insights,platform
+وراثه شو فايدتها,concept
+quick question: how should i approach this problem now,hint
+ok i feel lost please,off_topic
+how do i fix the function returns undefined,error
+كيف احجز جلسه,platform
+بقدر اعطي جلسه,platform
+لو سمحت كيف ارفض حجز بسرعه,platform
+لو سمحت شو ادرس هلا؟,progress
+شو لونك المفضل,off_topic
+لو سمحت انت مين,off_topic
+اسمع كيف بنحسب الاتقان يعطيك العافيه,progress
+quick question: what does mastery 76 mean thanks,progress
+غنيلي,off_topic
+why do i get IndexError,error
+schedule an interview,platform
+"sorry, how should i approach this problem?",hint
+what time is it,off_topic
+how can i solve this exercise,hint
+لو سمحت تلميح لتمرين غلط,hint
+يا ريت تعبت بسرعه,off_topic
+مين المطور,platform
+quick question: how can you help me now,off_topic
+how were you trained,platform
+"hi, what's the weather today thanks",off_topic
+the average prints Infinity on line 13,error
+"hey, i am stuck on the for loops and ranges practice thanks",hint
+ليش وقت الدراسه صفر,platform
+ok where do i start now,hint
+quick question: what is my mastery in classes?,progress
+why do we need store values in $variables and print them,concept
+where are my bookings,platform
+مرحبا علقت ساعدني بسرعه,hint
+i am stuck on the keep named fields together in an object practice,hint
+where can i see my progress please,progress
+simple explanation of arrays and indexing please,concept
+مرحبا مين فاز بالمباراه بسرعه,off_topic
+updating after continue python,error
+what is skill analysis,platform
+is calculate with integer and decimal division correctly the same as try and catch,concept
+please nudge me in the right direction?,hint
+شو هو البريميوم,platform
+"hey, just give me the answer in this lesson",hint
+كم درس ضايل,progress
+teach me loops,concept
+شو يعني error: ';' expected,error
+i don't understand use a loop counter and an accumulator,concept
+good morning,off_topic
+قديش ضايلي بالكورس لو سمحت,progress
+solve this for me?,hint
+"Traceback (most recent call last): File ""main.py"", line 6, in <module> error: class, interface, or enum expected",error
+what is oop,concept
+IndentationError: expected an indented block ساعدني,error
+"sorry, any tip for this exercise? in this lesson",hint
+"hey, a small tip please now",hint
+"hey, can you give me a small hint without the answer thanks",hint
+update the ai model,platform
+approve a company,platform
+شو يعني hashing,concept
+شو هو الحب,off_topic
+سؤال: قديش متقنه خاصيه يعطيك العافيه,progress
+مش فاهم شو يعني حلقات,concept
+"my code fails: count never changes, so the loop never ends.",error
+what's the solution,hint
+كيف الاقي طلاب,platform
+علقت بتمرين تعاود,hint
+error CS0103: The name 'total' does not exist in the current context what am i doing wrong,error
+what does TypeError: unsupported operand type(s) for +: 'int' and 'str' mean,error
+quick question: can you guide me please,hint
+thank you so much now,off_topic
+سؤال: ترجملي هاد للفرنسي بسرعه,off_topic
+ok nudge me in the right direction,hint
+what's my level please,progress
+i get TypeError: Cannot read properties of undefined (reading 'length'),error
+how do i fix error: illegal start of expression,error
+IndentationError: expected an indented block after 'if' statement on line 3 on line 10,error
+يا ريت التستات ما بتمرق شو اعمل هلا,hint
+what's input with scanf,concept
+لو سمحت نجحت بالكويز؟,progress
+please what's your favourite color!,off_topic
+please what can you do please,off_topic
+method overriding,concept
+شو هو git,concept
+ملخص التوظيف,progress
+ok i want to give up in this lesson,off_topic
+مش فاهمه شو بده التمرين لو سمحت,hint
+كيف اأكد حجز,platform
+how does this assistant work,platform
+show me how numbers works,concept
+did i pass the quiz,progress
+ما فهمت هاد الخطأ TabError: inconsistent use of tabs and spaces in indentation,error
+what are store values in $variables and print them,concept
+help: TypeError: 'NoneType' object is not subscriptable,error
+what does TypeError mean,error
+شو خلصت هالاسبوع بسرعه,progress
+اسمع التحليلات يعطيك العافيه,progress
+storing the wrong type c#,error
+بياناتي محميه,platform
+how do i manage students,platform
+يا ريت شو خلصت هالاسبوع,progress
+Uncaught SyntaxError: Unexpected end of input what am i doing wrong,error
+my code says the average prints Infinity,error
+سؤال: قديش متقنه وراثه لو سمحت,progress
+شو الجرس,platform
+ايش الفرق بين كلاس وتعليق,concept
+what is xss,concept
+"hi, show my progress now",progress
+"my tests are failing, what should i check",hint
+كيف اضيف درس لو سمحت,platform
+مرحبا مش فاهمه شو بده التمرين,hint
+"sorry, can i send a screenshot please",platform
+ok write my history essay in this lesson,off_topic
+write a poem about the sea thanks,off_topic
+يا ريت وين صرت ببي اتش بي يعطيك العافيه,progress
+احكيلي نكته هلا,off_topic
+teach me type conversion,concept
+ok where can i see my progress,progress
+how do i become a tutor,platform
+مرحبا مش عارفه ابلش,hint
+please which topics should i review,progress
+بقدر احكي مع طلاب,platform
+"hi, hint for the use a loop counter and an accumulator exercise!",hint
+what is mastery!,progress
+what's arrays and indexing,concept
+"my code fails: student.key looks for a property literally called key, which gives undefined.",error
+please good morning,off_topic
+please tell me about the news!,off_topic
+what is a class,concept
+يا ريت مين الرئيس بسرعه,off_topic
+simple explanation of keep related values together please,concept
+how do i post a job,platform
+where are the applicants,platform
+please show statistics in this lesson,progress
+what does error: package java.utils does not exist mean,error
+اسمع شو تحليل المهارات,platform
+يا ريت شو ادرس هلا,progress
+"hi, nudge me in the right direction now",hint
+how do i confirm a booking,platform
+الخصوصيه,platform
+"hi, what time is it",off_topic
+ok what time is it please,off_topic
+ما فهمت هاد الخطأ the answer is wrong and i don't know why,error
+who is the president please,off_topic
+"sorry, i tried everything and it still doesn't pass the tests?",hint
+"hi, what is my progress!",progress
+علمني ديكشنري,concept
+سؤال: انت جيميناي,platform
+يا ريت شو لازم اراجع بسرعه,progress
+شو الخطوه الجايه,hint
+عندي ايرور TypeError: object of type 'int' has no len(),error
+ok how many applicants do i have!,progress
+value type vs reference type,concept
+ليش بطلعلي ValueError: could not convert string to float: '',error
+"hi, which students need help in this lesson",platform
+اسمع شو لازم اراجع,progress
+"hi, what do you know please",off_topic
+جربت كل اشي وما زبط؟,hint
+كيف ارفض حجز,platform
+i am stuck on the for loops and ranges practice,hint
+الكود بطلع java.util.InputMismatchException شو الحل,error
+"hey, hi!",off_topic
+what can you do,off_topic
+simple explanation of read input with console.readline and use string interpolation please,concept
+code style tips,concept
+مستواي بالبرمجه,progress
+please what is mastery please,progress
+يا ريت صفحه التقدم,progress
+يا ريت علقت بتمرين عامل بسرعه,hint
+which sorting algorithm is best,concept
+دليل المواهب,platform
+ok give me a hint?,hint
+adding numbers inside a text join java,error
+give me an example of loops,concept
+what does the result is NaN after dividing by count mean,error
+مرحبا بدي انشر تدريب بسرعه,platform
+"how do i fix java.lang.StringIndexOutOfBoundsException: index 3, length 3",error
+"hey, what language is the backend",platform
+accept a candidate?,platform
+ok who are you now,off_topic
+how far am i in Java,progress
+اكتبلي موضوع تعبير,off_topic
+"hi, am i on track now",progress
+availability and pricing,platform
+"sorry, write my history essay!",off_topic
+"sorry, i don't know how to start this task",hint
+why do i get java.util.InputMismatchException,error
+any tip? please,hint
+what is an interpreter,concept
+TypeError: x.map is not a function on line 20,error
+"got this error: ValueError: not enough values to unpack (expected 2, got 1)",error
+"error Parse error: syntax error, unexpected end of file in PHP",error
+what is your name,off_topic
+شو لازم اراجع لو سمحت,progress
+how do i fix error: package java.utils does not exist,error
+طلعلي هاد الخطأ TypeError: x.map is not a function,error
+help: java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0,error
+شو يعني oop,concept
+write the code for this task thanks,hint
+where can i see my progress!,progress
+اسمع قديش متقدم عندي؟,progress
+write my history essay!,off_topic
+why do i get ValueError,error
+please what's the weather today now,off_topic
+"hi, show statistics",progress
+IndexError: pop from empty list what am i doing wrong,error
+"hey, what language is the backend in this lesson",platform
+why do i get my code prints nothing,error
+any tip for this exercise?,hint
+got this error: ModuleNotFoundError: No module named 'numpy',error
+يا ريت علقت بتمرين قسمه هلا,hint
+my code says UnboundLocalError,error
+quick question: what is my progress,progress
+do you use an api,platform
+قديش الساعه,off_topic
+يعطيك العافيه بسرعه,off_topic
+how to use polymorphism in Java,concept
+سؤال: حاسس حالي ضايع هلا,off_topic
+how are you please,off_topic
+how to book a tutoring session,platform
+inner join vs left join,concept
+hint for the conditions and branches exercise now,hint
+"hey, show my score thanks",progress
+how do i fix ZeroDivisionError: division by zero,error
+the program freezes on line 12,error
+did my booking get confirmed,platform
+حللي واجب الرياضيات,off_topic
+my code says the result is off by one,error
+what is github,concept
+how to use update the loop condition to ensure termination in C,concept
+لو سمحت اكتبلي شعر يعطيك العافيه,off_topic
+"hey, what is my mastery in variables and types thanks",progress
+مرحبا احصائيات المنصه لو سمحت,progress
+error the output is wrong but there is no error in C,error
+عندي ايرور TypeError: Cannot read properties of null (reading 'value'),error
+لو سمحت بدي hint يعطيك العافيه,hint
+what is my mastery in classes,progress
+please how do i manage courses in this lesson,platform
+قديش نقاطي,progress
+ok i tried everything and it still doesn't pass the tests?,hint
+ok company logo,platform
+getters and setters,concept
+شو هو http,concept
+شو المواضيع اللي ضعيفه فيها يعطيك العافيه,progress
+ok what is my mastery in classes,progress
+كيف بتشتغل بيانات,concept
+الفرق بين html و css,concept
+ok i am stuck on the keep named fields together in an object practice now,hint
+how do i cook pasta,off_topic
+debugging tips,concept
+i am stuck on the read lines and format results with template literals practice?,hint
+مرحبا دقايق الدراسه,platform
+قديش ضايلي بالكورس,progress
+explain interfaces,concept
+مرحبا قديش متقنه وراثه هلا,progress
+hint for the use a loop counter and an accumulator exercise!,hint
+اسمع اكتبلي موضوع تعبير هلا,off_topic
+جواب حلو يعطيك العافيه,off_topic
+where is the code editor,platform
+سؤال: علقت بتمرين تعاود؟,hint
+قديش عمرك,off_topic
+بتحفظ المحادثات,platform
+يا ريت مين الرئيس يعطيك العافيه,off_topic
+ما هو عدد,concept
+how do i reset my password,platform
+يا ريت كيف انزل وزني,off_topic
+quick question: just give me the answer please,hint
+اشرحلي البرمجه الشيئيه,concept
+"sorry, i don't get what the task wants now",hint
+please what is the capital of france!,off_topic
+طلعلي هاد الخطأ ValueError: invalid literal for int() with base 10: '',error
+how is the study plan made?,platform
+مرحبا قديش درس خلصت هلا,progress
+am i on track thanks,progress
+TypeError ساعدني,error
+ما الفرق بين متغيرات وانترفيس,concept
+"hey, i'm stuck on this exercise thanks",hint
+"hey, my tests are failing, what should i check",hint
+سؤال: البرمجه صعبه هلا,off_topic
+my progress page,progress
+كيف اعرف مستواي,progress
+how do i build my portfolio,platform
+كيف اراجع الشركات,platform
+"my code fails: age is a string, so adding the number 1 raises a TypeError.",error
+got this error: java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5,error
+please no idea how to start now,hint
+"Traceback (most recent call last): File ""main.py"", line 22, in <module> java.lang.NullPointerException",error
+why write tests,concept
+my code fails: let and const variables cannot be used before their declaration line: ReferenceError: Cannot access 'total' before initialization.,error
+what is premium,platform
+سؤال: هلا هلا,off_topic
+my code says the program runs forever,error
+what is the syntax for encapsulation in JavaScript,concept
+سؤال: كيف بنحسب وقت الدراسه هلا,platform
+علقت ساعدني,hint
+give me an example of annotate parameters and return types,concept
+explain constructor,concept
+"hi, do my math homework thanks",off_topic
+"hi, schedule an interview in this lesson",platform
+best code editor,concept
+please how far am i in TypeScript now,progress
+الدفع ما زبط,platform
+"hi, give me a hint in this lesson",hint
+quick question: how old are you in this lesson,off_topic
+حللي التمرين يعطيك العافيه,hint
+how does calculate with integer and float division correctly work in C,concept
+مرحبا وين وصلت,progress
+وجهني يعطيك العافيه,hint
+فهمني باني لو سمحت,concept
+ok can i get a hint please,hint
+my code says java.lang.StringIndexOutOfBoundsException,error
+what is clean code,concept
+what does mastery 76 mean,progress
+انقبل حجزي؟,platform
+i get SyntaxError: invalid syntax,error
+i'm stuck on this exercise now,hint
+وين صرت بسي بلس بلس يعطيك العافيه,progress
+is declare typed variables and print them the same as typed functions,concept
+quick question: hint for the give a value a name exercise in this lesson,hint
+"hi, show statistics please",progress
+ما الفرق بين تغليف ونطاق,concept
+help: TypeError,error
+just give me the answer,hint
+quick question: schedule an interview,platform
+ليش بطلعلي TypeError,error
+اسمع علقت بتمرين تعاود يعطيك العافيه,hint
+teach me turn input into a calculation,concept
+interface vs abstract class,concept
+how do i use the assistant,platform
+حاسس حالي ضايع,off_topic
+ok i need a tip?,hint
+يعطيك العافيه,off_topic
+ok can you guide me!,hint
+ok where are messages from companies in this lesson,platform
+ok where did i stop in this lesson,progress
+explain mvc pattern,concept
+ليش بنحتاج قيمه,concept
+quick question: hint for the while loops exercise thanks,hint
+اسمع هلا يعطيك العافيه,off_topic
+"Traceback (most recent call last): File ""main.py"", line 3, in <module> TypeError: Cannot read properties of undefined (reading 'length')",error
+quick question: what is mastery now,progress
+java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0 on line 31,error
+شو يعني ZeroDivisionError,error
+i get infinite loop,error
+what's a if statements,concept
+سؤال: صفحه التقدم,progress
+ok how to lose weight thanks,off_topic
+"sorry, what does mastery 76 mean",progress
+بدي ادرّس,platform
+what's my level thanks,progress
+help: the result is off by one,error
+ok can you give me a small hint without the answer thanks,hint
+what is the syntax for arraylist in C#,concept
+اسمع شو فكرة الموقع؟,platform
+يا ريت مين انت,off_topic
+مرحبا ملخص التوظيف بسرعه,progress
+سؤال: شو المواضيع اللي ضعيفه فيها,progress
+simple explanation of return values please,concept
+ok nice answer now,off_topic
+how does the learning path work,platform
+عندي ايرور error,error
+how do levels unlock,platform
+how do i check my level?,progress
+كيف بيشتغل موديل الخطر,platform
+quick question: i am stuck on the for loops and ranges practice,hint
+ok how do i check my level,progress
+how do i fix TabError: inconsistent use of tabs and spaces in indentation,error
+what is this website,platform
+who can see my data,platform
+غنيلي لو سمحت,off_topic
+الكود بطلع IndexError: string index out of range شو الحل,error
+جربت كل اشي وما زبط,hint
+اسمع وين وصلت بسرعه,progress
+وين وقفت؟,progress
+company logo,platform
+error System.DivideByZeroException: Attempted to divide by zero. in C++,error
+what is error 500,concept
+"my code fails: toFixed returns a string, so + 1 joins text and gives ""2.501"". Format only at the end, when printing.",error
+مرحبا يسلمو هلا,off_topic
+سؤال: شو لازم اراجع يعطيك العافيه,progress
+how to prevent sql injection,concept
+please what did i complete this week,progress
+صباح الخير,off_topic
+اسمع قديش متقنه وراثه بسرعه,progress
+"sorry, best phone to buy?",off_topic
+"sorry, approve accounts!",platform
+what's the point of choose a branch with if,concept
+error CS0234: The type or namespace name 'Linq' does not exist in the namespace 'System',error
+سؤال: علقت بتمرين تعاود يعطيك العافيه,hint
+ليش بطلعلي parseInt returns NaN,error
+my code fails: Java is case-sensitive and the class is String with a capital S. string is reported as: cannot find symbol.,error
+"hey, what is mastery!",progress
+وين محرر الكود لو سمحت,platform
+"hi, write my history essay in this lesson",off_topic
+ok nudge me in the right direction thanks,hint
+تلميح لتمرين سلسله,hint
+اعطيني مثال على خاصيه,concept
+علقت ساعدني يعطيك العافيه,hint
+"hi, i tried everything and it still doesn't pass the tests",hint
+شو يعني error: illegal start of expression,error
+يا ريت وين رسائل الشركات بسرعه,platform
+"hey, how to apply for a job!",platform
+my code says my loop never stops,error
+يا ريت علقت ساعدني لو سمحت,hint
+قديش درس خلصت يعطيك العافيه,progress
+كيف اضيف فرصه,platform
+schedule an interview thanks,platform
+typescript vs javascript,concept
+error ValueError: math domain error in TypeScript,error
+كيف اقبل متقدم,platform
+شو هو ide,concept
+why do we need use arraylist for a collection that grows and shrinks,concept
+كيف احدد سعر الجلسه,platform
+approve a session request,platform
+لو سمحت الموافقه على الحسابات يعطيك العافيه,platform
+"sorry, suspend an account please",platform
+what is the syntax for store key-value pairs in a hashmap in TypeScript,concept
+i get ValueError: could not convert string to float: '',error
+مرحبا كيف بتنعمل الخطه يعطيك العافيه,platform
+do you store my chats?,platform
+i get IndexError: list index out of range,error
+عندي ايرور ImportError: cannot import name 'sqrt' from 'math',error
+please what's the solution,hint
+explain input and output,concept
+who made this website please,platform
+what AI is used in this site,platform
+كيف افلتر بال sql,concept
+ترجملي هاد للفرنسي,off_topic
+قديش متقنه خاصيه,progress
+شو خلصت هالاسبوع لو سمحت,progress
+authentication vs authorization,concept
+الفرق بين is و == ببايثون,concept
+مرحبا سعر البيتكوين هلا,off_topic
+"hey, what's the weather today in this lesson",off_topic
+"hey, translate this to french",off_topic
+لو سمحت شكرا يعطيك العافيه,off_topic
+كيف انزل وزني,off_topic
+بدي استسلم بسرعه,off_topic
+علقت بتمرين لامدا,hint
+يا ريت شو تقدمي يعطيك العافيه,progress
+سؤال: شو اسمك يعطيك العافيه,off_topic
+"hey, how do i build my portfolio",platform
+اسمع مين فاز بالمباراه لو سمحت,off_topic
+مرحبا بدي استسلم,off_topic
+how do i find students,platform
+لو سمحت علقت بتمرين لامدا,hint
+كيف حالك,off_topic
+what are you now,off_topic
+what technologies is this site built with in this lesson,platform
+am i on track now,progress
+مرحبا وين صرت ببي اتش بي لو سمحت,progress
+how do i review companies thanks,platform
+ok i am stuck on the keep named fields together in an object practice?,hint
+how do I start learning,platform
+quick question: how to lose weight,off_topic
+what is the difference between combine conditions carefully and switch statements and expressions,concept
+i don't understand while loops,concept
+SyntaxError: invalid character,error
+how do i become a better programmer,concept
+ليش بطلعلي ValueError: too many values to unpack,error
+يا ريت شو بستفيد من الاشتراك,platform
+لو سمحت التستات ما بتمرق شو اعمل لو سمحت,hint
+كيف ابلش اتعلم,platform
+ok recruitment overview please,progress
+سؤال: نجحت بالكويز؟ يعطيك العافيه,progress
+"hey, what time is it!",off_topic
+مرحبا علقت بتمرين عامل يعطيك العافيه,hint
+"hi, just give me the answer in this lesson",hint
+علقت بتمرين قسمه؟,hint
+ok how far am i in Java now,progress
+what is hashing,concept
+لو سمحت شو بتعرف يعطيك العافيه,off_topic
+please i am stuck on the read lines and format results with template literals practice now,hint
+string methods,concept
+teach me calculate and format numbers,concept
+"hi, can you guide me please",hint
+UnboundLocalError: local variable 'count' referenced before assignment ساعدني,error
+what is bitcoin price,off_topic
+عندي ايرور error CS0103: The name 'total' does not exist in the current context,error
+كيف انشر وظيفه,platform
+وين المتقدمين,platform
+"what is choose a branch with if, else if and else",concept
+how to use ask codementor,platform
+كيف اصلح java.util.InputMismatchException,error
+TypeError,error
+وين البورتفوليو,platform
+what does NameError: name 'Score' is not defined. Did you mean: 'score'? mean,error
+where is the meeting link,platform
+يا ريت مش عارفه ابلش,hint
+شو هو merge conflict,concept
+variables and type annotations in C#?,concept
+"my code fails: total is set back to 0 on every round, so only the last number survives and 3 is printed instead of 6.",error
+كيف اغير اللغه,platform
+يا ريت مش عارف من وين ابدا؟,hint
+i am stuck on the read lines and format results with template literals practice,hint
+مرحبا مش عارفه ابلش هلا,hint
+ValueError ساعدني,error
+طلعلي هاد الخطأ java.lang.StringIndexOutOfBoundsException,error
+my code fails: int() cannot read text with a decimal point and raises ValueError. Use float() for decimals.,error
+quick question: i want to give up please,off_topic
+"sorry, i am stuck on the repeat until a condition changes with while and do-while practice please",hint
+اسمع قديش متقنه شرط هلا,progress
+مرحبا علقت بتمرين عامل هلا,hint
+store a fixed number of values in an array in JavaScript?,concept
+عندي ايرور ZeroDivisionError: float division by zero,error
+اسمع كيف مستواي هلا,progress
+what is the virtual internship,platform
+شو اسمك,off_topic
+الكود ما بطبع اشي شو المشكله,error
+حللي واجب الرياضيات لو سمحت,off_topic
+"hi, how do i check my level?",progress
+what is the difference between turn input into a calculation and build a task summary,concept
+quick question: where are messages from companies,platform
+how are you,off_topic
+سؤال: شو يعني mastery يعطيك العافيه,progress
+quick question: am i on track?,progress
+teach the assistant new answers,platform
+any tip?,hint
+شو احسن تلفون,off_topic
+مرحبا قديش عمرك,off_topic
+please solve this for me,hint
+"sorry, can i get a hint please now",hint
+علقت بتمرين قسمه,hint
+how to use the debugger,concept
+شو يعني لوب,concept
+"Traceback (most recent call last): File ""main.py"", line 3, in <module> TypeError: undefined is not an object",error
+يا ريت مين فاز بالمباراه يعطيك العافيه,off_topic
+يا ريت قديش درس خلصت هلا,progress
+شو يعني override,concept
+كيف استخدم باقي بجافا,concept
+when should i use string formatting,concept
+"hey, my study plan now",progress
+what is recursion,concept
+my stats please now,progress
+شرح بسيط عن تعدد,concept
+شو الدرس الجاي,progress
+printing inside the loop by accident python,error
+ليش بطلعلي System.NullReferenceException: Object reference not set to an instance of an object.,error
+يا ريت تلميح لتمرين غلط,hint
+what did i complete this week,progress
+"sorry, any tip? thanks",hint
+بدي اغير لغه البرمجه,platform
+why do i get TypeError: 'str' object does not support item assignment,error
+please can you give me a small hint without the answer in this lesson,hint
+give me an example of operators and template strings,concept
+شو يعني api,concept
+مرحبا علقت بتمرين تعاود,hint
+add a lesson,platform
+how many lessons have i finished,progress
+امتى بستخدم بروميس,concept
+الفرق بين by value و by reference,concept
+how to pay with cliq,platform
+مين انت,off_topic
+quick question: i am stuck on the read lines and format results with template literals practice now,hint
+how do i practice coding,platform
+ok any tip?,hint
+كيف اصلح ImportError,error
+how do i fix error: bad operand types for binary operator,error
+ok what is my mastery in return a result separately from displaying it,progress
+how to write clean code,concept
+"hi, what is the capital of france in this lesson",off_topic
+سعر البيتكوين؟,off_topic
+how much is left in my course,progress
+كيف ادفع,platform
+why do i get TypeError,error
+error IndentationError: expected an indented block after 'if' statement on line 3 in Java,error
+وين وصلت يعطيك العافيه,progress
+quick question: hint for the while loops exercise now,hint
+يا ريت قديش متقنه شرط,progress
+ليش بنحتاج لينك,concept
+كيف اصلح error,error
+"hi, hint for the give a value a name exercise please",hint
+hello please,off_topic
+يا ريت كيف اضيف فرصه هلا,platform
+missing parentheses in an average javascript,error
+يا ريت كيف مستواي,progress
+سؤال: خلينا نلعب,off_topic
+علقت بالتمرين,hint
+quick question: can you give me a small hint without the answer?,hint
+i get System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.,error
+help: SyntaxError,error
+my code says TypeError,error
+"sorry, what is the placement test in this lesson",platform
+بشو مبني الموقع,platform
+"hi, i'm stuck on this exercise?",hint
+i get ValueError: invalid literal for int() with base 10: 'abc',error
+tell me a joke thanks,off_topic
+يا ريت شو الدرس الجاي هلا,progress
+شو تحليل المهارات,platform
+"hi, who made this website?",platform
+"ok i'm stuck, help please",hint
+الكود بطلع error: cannot find symbol شو الحل,error
+يا ريت شو تقدمي لو سمحت,progress
+شو علاماتي,progress
+what's your favourite color,off_topic
+my code says infinite loop,error
+شو يعني ModuleNotFoundError: No module named 'numpy',error
+who are you dating,off_topic
+بقدر اتعلم لغه ثانيه بسرعه,platform
+quick question: what is my mastery in classes,progress
+لو سمحت شو المواضيع اللي ضعيفه فيها بسرعه,progress
+يا ريت اعطيني الحل؟,hint
+مرحبا نسيت الباسورد؟,platform
+لو سمحت كيف ادير الكورسات هلا,platform
+write the code for this task,hint
+اعطيني فكره صغيره بدون الحل هلا,hint
+لو سمحت ساعدني بالتمرين,hint
+quick question: what are you thanks,off_topic
+قديش درس خلصت,progress
+show my progress,progress
+"hi, what is my progress",progress
+مرحبا شو عاصمه فرنسا يعطيك العافيه,off_topic
+ما فهمت هاد الخطأ NameError,error
+write a poem about the sea,off_topic
+عندي ايرور TypeError: 'int' object is not callable,error
+"Traceback (most recent call last): File ""main.py"", line 31, in <module> my code prints nothing",error
+ما فهمت هاد الخطأ SyntaxError: unterminated string literal,error
+شو يعني recursion,concept
+are you chatgpt,platform
+can you give me a small hint without the answer in this lesson,hint
+SyntaxError: '(' was never closed ساعدني,error
+got this error: SyntaxError: invalid character,error
+"sorry, platform analytics?",progress
+"sorry, how many applicants do i have now",progress
+why do i get TypeError: unsupported operand type(s) for +: 'int' and 'str',error
+"hey, what technologies is this site built with?",platform
+got this error: NameError,error
+الموافقه على الحسابات,platform
+شو يعني placement,platform
+لو سمحت كم درس ضايل؟,progress
+reading a variable that has no value yet java,error
+شو يعني null,concept
+ModuleNotFoundError: No module named 'numpy' on line 32,error
+"hey, nice answer now",off_topic
+"hi, can you guide me",hint
+اسمع مين دفع,platform
+علمني استيراد,concept
+"hey, how much is left in my course?",progress
+what is pseudocode,concept
+what's comparison operators,concept
+what is a database,concept
+i feel lost,off_topic
+مرحبا البرمجه صعبه,off_topic
+why do i get ValueError: could not convert string to float: '',error
+hint for the while loops exercise please,hint
+يا ريت تلميح لتمرين اف؟,hint
+"hi, what is your name?",off_topic
+كيف اصلح System.DivideByZeroException,error
+error: bad operand types for binary operator,error
+لو سمحت كيف الطقس اليوم؟,off_topic
+ايش الفرق بين داله واندكس,concept
+"hi, i'm stuck on this exercise",hint
+what does java.lang.ArithmeticException: / by zero mean,error
+شكرا,off_topic
+"how do i fix TypeError: can only concatenate str (not ""int"") to str",error
+what's declare variables with explicit or inferred types,concept
+مرحبا انت رائع لو سمحت,off_topic
+sing me a song,off_topic
+وين الوظايف,platform
+tutor oversight,platform
+لو سمحت بدي استسلم بسرعه,off_topic
+وجهني بسرعه,hint
+studied today minutes,platform
+مرحبا علقت بالتمرين يعطيك العافيه,hint
+"Traceback (most recent call last): File ""main.py"", line 40, in <module> ValueError: could not convert string to float: ''",error
+"sorry, show my progress",progress
+الكود بطلع error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive شو الحل,error
+اسمع شو يعني الاتقان؟,progress
+if statements in Python?,concept
+شو هو logistic regression,concept
+ما فهمت هاد الخطأ ValueError: too many values to unpack,error
+ok give me a hint thanks,hint
+نصايح لتعلم البرمجه,concept
+عندي ايرور the result is off by one,error
+شو الفرق بين git و github,concept
+"i'm stuck, help thanks",hint
+what are the plans,platform
+سؤال: خطتي الدراسيه يعطيك العافيه,progress
+who won the football match,off_topic
+"sorry, approve a company",platform
+لو سمحت جواب حلو؟,off_topic
+it only prints the last item,error
+quick question: how much is left in my course thanks,progress
+يا ريت شو احسن تلفون,off_topic
+ليش بطلعلي error: incompatible types: String cannot be converted to int,error
+ليش بطلعلي infinite loop,error
+how to apply for a job,platform
+"help: java.lang.NumberFormatException: For input string: ""12a""",error
+quick question: i want to give up,off_topic
+كيف اقدم على وظيفه,platform
+مين صاحبة المشروع,platform
+نجحت بالكويز؟,progress
+how do i fix the condition is never true,error
+اقترحلي فيلم,off_topic
+"hi, where did i stop",progress
+كيف انجح بالمستوى,platform
+"كيف اصلح java.lang.StringIndexOutOfBoundsException: index 3, length 3",error
+التستات ما بتمرق شو اعمل هلا,hint
+quick question: best phone to buy,off_topic
+how old are you,off_topic
+nice answer,off_topic
+ما فهمت هاد الخطأ System.ArgumentOutOfRangeException,error
+كيف اعدل بروفايل الشركه,platform
+ok who paid,platform
+SyntaxError: expected ':' on line 27,error
+يا ريت مش عارف من وين ابدا,hint
+why do i get SyntaxError: missing ) after argument list,error
+"hi, which topics should i review?",progress
+كيف بيشتغل مسار التعلم,platform
+where are messages from companies,platform
+can you give me a small hint without the answer,hint
+what's the solution thanks,hint
+البرنامج علق شو المشكله,error
+solve this for me,hint
+"hi, how far am i in Java",progress
+please nudge me in the right direction now,hint
+show me how parameters works,concept
+quick question: who are you dating,off_topic
+what is mastery,progress
+قديش نقاطي؟,progress
+my code says IndentationError: expected an indented block after 'for' statement,error
+سؤال: مش عارف من وين ابدا لو سمحت,hint
+which framework did you use,platform
+what is mastery please,progress
+عندي ايرور IndexError,error
+can you give me a small hint without the answer now,hint
+ما الفرق بين عامل وارجاع,concept
+give me an example of try and catch,concept
+what is my mastery in return a result separately from displaying it?,progress
+"hi, where do i start?",hint
+مرحبا شكرا,off_topic
+who is the president now,off_topic
+"Traceback (most recent call last): File ""main.py"", line 2, in <module> SyntaxError: Unexpected token '}'",error
+any tip for this exercise??,hint
+بتحبني يعطيك العافيه,off_topic
+what does parseInt returns NaN mean,error
+was money taken,platform
+tell me about the news,off_topic
+solve this for me thanks,hint
+ما هو ستريم,concept
+compute totals and format a decimal result in PHP?,concept
+بعتتلي شركه,platform
+quick question: hint for the give a value a name exercise!,hint
+اسمع شو الاخبار بسرعه,off_topic
+"hey, how far am i in Java",progress
+"hi, what is my mastery in return a result separately from displaying it now",progress
+كيف ادير الطلاب بسرعه,platform
+الفرق بين precision و recall,concept
+لو سمحت اقترحلي فيلم,off_topic
+show statistics,progress
+شو هي قاعده البيانات,concept
+polymorphism يعني شو,concept
+شو هي خاصيه,concept
+recruitment overview?,progress
+ok what is my mastery in variables and types?,progress
+"sorry, hint for the use a loop counter and an accumulator exercise!",hint
+احجزلي طياره,off_topic
+"sorry, any tip?",hint
+can you give me a small hint without the answer!,hint
+"hey, how old are you?",off_topic
+my code says error: bad operand types for binary operator,error
+payment list,platform
+شو عاصمه فرنسا,off_topic
+error Uncaught SyntaxError: Cannot use import statement outside a module in C++,error
+"sorry, i'm stuck, help in this lesson",hint
+NameError: name 'Score' is not defined. Did you mean: 'score'? ساعدني,error
+how do i review applications,platform
+"hi, can i get a hint please",hint
+كيف ادير الطلاب,platform
+programming is hard,off_topic
+sql basics,concept
+"hey, i am stuck on the repeat until a condition changes with while and do-while practice?",hint
+شو اول خطوه,hint
+where are the jobs,platform
+what is o(n),concept
+سؤال: من وين ابدا لو سمحت,platform
+"hey, who are you",off_topic
+انقبل حجزي,platform
+تلميح لتمرين غلط,hint
+كيف مستواي,progress
+quick question: solve this for me?,hint

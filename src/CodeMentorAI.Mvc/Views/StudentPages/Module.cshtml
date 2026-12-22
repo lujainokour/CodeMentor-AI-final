@@ -1,0 +1,314 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script>
+    <noscript><meta http-equiv="refresh" content="0;url=../auth/login.html"><style>body{display:none!important}</style></noscript>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Python Foundations | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css"><link rel="stylesheet" href="../../css/interaction-kit.css">
+    <script src="../../js/language-catalog.js" defer></script><script src="../../js/learning-language.js" defer></script><script src="../../js/placement-banks.js" defer></script><script src="../../js/placement-engine.js" defer></script><script src="../../js/placement-store.js" defer></script>
+    <script src="../../js/workspace-shell.js" defer></script><script src="../../js/subscription-store.js" defer></script>
+    <script src="../../js/learning-context.js" defer></script>
+    <script src="../../js/student-workspace.js" defer></script>
+    <script src="../../js/python-lessons.js" defer></script><script src="../../js/python-extension.js" defer></script><script src="../../js/curriculum-registry.js" defer></script><script src="../../js/curricula/python.js" defer></script><script src="../../js/curricula/javascript.js" defer></script><script src="../../js/curricula/lessons-only.js" defer></script><script src="../../js/domain/learning.js" defer></script><script src="../../js/data/learning-repository.js" defer></script><script src="../../js/python-curriculum.js" defer></script><script src="../../js/ui/evidence-feedback.js" defer></script><script src="../../js/module.js" defer></script>
+    <script src="../../js/level-challenges.js" defer></script>
+    <script src="../../js/module-challenge.js" defer></script>
+    <script src="../../js/interaction-kit.js" defer></script>
+    <link rel="stylesheet" href="../../css/student-redesign.css">
+    <script src="../../js/student-journey.js?v=20261204b" defer></script>
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="workspace-page student-ui glass-ui">
+    <a href="#module-main" class="skip-link">Skip to content</a>
+
+    <aside class="workspace-sidebar" id="workspace-sidebar">
+        <a href="../../index.html" class="logo">CodeMentor AI</a>
+        <p class="sidebar-label">STUDENT WORKSPACE</p>
+
+        <nav class="workspace-navigation" aria-label="Student navigation">
+            <a href="../../pages/student/dashboard.html">Dashboard</a>
+            <a href="../../pages/student/learning-path.html" aria-current="page">Learning path</a>
+            <a href="../../pages/student/practice.html">Practice tasks</a>
+            <a href="../../pages/student/mentor.html">AI Mentor</a>
+            <a href="../../pages/student/progress.html">My progress</a>
+            <a href="../../pages/student/project.html">Projects</a>
+            <a href="../../pages/student/certificates.html">Completion badge</a>
+            <a href="../../pages/student/workspace.html">Coding workspace</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../pages/student/profile.html">Profile settings</a>
+            <button type="button" id="logout-button">Log out</button>
+        </div>
+    </aside>
+
+    <div class="workspace-body">
+        <header class="workspace-topbar">
+    <script src="../../js/theme.js"></script>
+            <div class="workspace-topbar-left">
+                <button
+                    type="button"
+                    class="workspace-menu-toggle"
+                    id="workspace-menu-toggle"
+                    aria-label="Open navigation"
+                    aria-controls="workspace-sidebar"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <span>Learning path / Python Foundations</span>
+            </div>
+
+            <a href="../../pages/student/profile.html" class="account-pill">
+                <span class="account-initials" id="account-initials">S</span>
+                <span id="account-name">Student</span>
+            </a>
+        </header>
+
+        <main class="workspace-main" id="module-main">
+            <a href="../../pages/student/learning-path.html" class="module-back">
+                ← Back to learning path
+            </a>
+
+            <p class="eyebrow">LEVEL 01 · PYTHON</p>
+            <h1>Python Foundations</h1>
+
+            <p class="workspace-intro">
+                Understand how values become programs through
+                short lessons and hands-on tasks.
+            </p>
+
+            <p
+                id="workspace-message"
+                class="form-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <div class="module-summary">
+                <span>4 required lessons</span>
+                <span>2 optional practice tasks</span>
+                <span>1 level assessment</span>
+            </div>
+
+            <div class="module-layout">
+                <div>
+                    <section class="dashboard-card"
+                             aria-labelledby="lessons-title">
+                        <h2 id="lessons-title">Your lessons</h2>
+
+                        <ol class="module-activities">
+                            <li>
+                                <div>
+                                    <h3>01 · Variables and values</h3>
+                                    <p>Names, assignment and changing values</p>
+                                    <span>Required · About 10 minutes</span>
+                                </div>
+
+                                <a href="../../pages/student/lesson.html?lesson=variables"
+                                   class="button button-outline"
+                                   data-lesson-link="variables">
+                                    Start
+                                </a>
+                            </li>
+
+                            <li>
+                                <div>
+                                    <h3>02 · Data types</h3>
+                                    <p>Strings, integers, floats and booleans</p>
+                                    <span>Required · About 10 minutes</span>
+                                </div>
+
+                                <a href="../../pages/student/lesson.html?lesson=data-types"
+                                   class="button button-outline"
+                                   data-lesson-link="data-types">
+                                    Start
+                                </a>
+                            </li>
+
+                            <li>
+                                <div>
+                                    <h3>03 · Input and output</h3>
+                                    <p>Read input and display useful output</p>
+                                    <span>Required · About 10 minutes</span>
+                                </div>
+
+                                <a href="../../pages/student/lesson.html?lesson=input-output"
+                                   class="button button-outline"
+                                   data-lesson-link="input-output">
+                                    Start
+                                </a>
+                            </li>
+
+                            <li>
+                                <div>
+                                    <h3>04 · Working with numbers</h3>
+                                    <p>Arithmetic and converting numeric input</p>
+                                    <span>Required · About 15 minutes</span>
+                                </div>
+
+                                <a href="../../pages/student/lesson.html?lesson=numbers"
+                                   class="button button-outline"
+                                   data-lesson-link="numbers">
+                                    Start
+                                </a>
+                            </li>
+                        </ol>
+                    </section>
+
+                    <section class="dashboard-card module-section"
+                             aria-labelledby="tasks-title">
+                        <h2 id="tasks-title">Put it into practice.</h2>
+
+                        <ol class="module-activities">
+                            <li>
+                                <div>
+                                    <h3>Task 01 · Create a student profile</h3>
+                                    <p>Variables and formatted output</p>
+                                    <span>Optional · Save and practise your solution</span>
+                                </div>
+
+                                <a href="../../pages/student/workspace.html?task=student-profile"
+                                   class="button button-outline"
+                                   data-task-link="student-profile">
+                                    Start task
+                                </a>
+                            </li>
+
+                            <li>
+                                <div>
+                                    <h3>Task 02 · Build a simple receipt</h3>
+                                    <p>Numeric input and arithmetic</p>
+                                    <span>Optional · Save and practise your solution</span>
+                                </div>
+
+                                <a href="../../pages/student/workspace.html?task=receipt"
+                                   class="button button-outline"
+                                   data-task-link="receipt">
+                                    Start task
+                                </a>
+                            </li>
+                        </ol>
+                    </section>
+                </div>
+
+                <aside class="module-aside">
+                    <section class="dashboard-card dashboard-sage">
+                        <h2>What you’ll learn.</h2>
+
+                        <ul class="roadmap-requirements">
+                            <li>Assign values to clear variable names</li>
+                            <li>Recognize common Python data types</li>
+                            <li>Use input() and print()</li>
+                            <li>Convert input and perform calculations</li>
+                        </ul>
+                        <h3>Level goal</h3>
+                        <p id="level-progression">Complete all four lessons and pass the level quiz with at least 70%.</p>
+                    </section>
+
+                    <section class="dashboard-card">
+                        <h2>Your level progress</h2>
+
+                        <p id="lesson-progress">Lessons: 0 / 4</p>
+                        <p id="task-progress">Practice tasks: 0 / 2</p>
+                        <p id="assessment-progress">Assessment: Not attempted</p>
+
+                        <p class="dashboard-footnote">
+                            Finish all required lessons and pass the quiz (70%) to unlock the next level. Coding tasks are optional.
+                        </p>
+                    </section>
+
+                    <section class="dashboard-card">
+                        <h2>Level assessment</h2>
+
+                        <p>
+                            Check your understanding after completing
+                            the four required lessons.
+                        </p>
+
+                        <p class="dashboard-meta">
+                            Pass mark: 70% · No time limit
+                        </p>
+
+                        <a href="../../pages/student/level-assessment.html?level=1"
+                           class="button button-primary"
+                           id="assessment-link"
+                           hidden>
+                            Start assessment
+                        </a>
+
+                        <button type="button"
+                                class="button button-outline"
+                                id="assessment-locked">
+                            View remaining requirements
+                        </button>
+
+                        <p class="dashboard-footnote" id="assessment-note">
+                            Complete the four lessons to unlock the quiz.
+                        </p>
+                    </section>
+
+                    <section class="dashboard-card module-challenge" id="level-challenge" aria-labelledby="level-challenge-title" hidden>
+                        <p class="eyebrow">OPTIONAL REVIEW</p>
+                        <h2 id="level-challenge-title"></h2>
+                        <p id="level-challenge-description"></p>
+                        <div id="level-challenge-actions"></div>
+                        <p class="dashboard-footnote">This activity is optional and separate from your level assessment. Kahoot! results are not synced here, and opening the link does not record completion or unlock a level.</p>
+                    </section>
+
+                    <section class="dashboard-card">
+                        <h2>Need a little guidance?</h2>
+                        <p>Discuss a concept with your mentor.</p>
+
+                        <a href="../../pages/student/mentor.html?level=1"
+                           class="button button-outline">
+                            Open AI Mentor
+                        </a>
+                    </section>
+                </aside>
+            </div>
+
+            <footer class="workspace-footer">
+                CodeMentor AI · Python Foundations
+            </footer>
+        </main>
+    </div>
+
+    <dialog
+        class="confirmation-dialog"
+        id="requirements-dialog"
+        aria-labelledby="requirements-title"
+    >
+        <h2 id="requirements-title">Complete these activities first.</h2>
+
+        <p>
+            Your level assessment opens after all four lessons
+            are complete. Coding tasks are optional practice.
+        </p>
+
+        <ul id="remaining-requirements"
+            class="roadmap-requirements"></ul>
+
+        <div class="dialog-actions">
+            <button type="button"
+                    class="button button-primary"
+                    id="close-requirements"
+                    autofocus>
+                Got it
+            </button>
+        </div>
+    </dialog>
+</body>
+</html>
+
+

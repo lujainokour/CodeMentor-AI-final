@@ -1,0 +1,87 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script><script src="../../js/access-guard.js"></script>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css"><link rel="stylesheet" href="../../css/admin-overview.css"><link rel="stylesheet" href="../../css/interaction-kit.css">
+    <script src="../../js/language-catalog.js" defer></script>
+    <script src="../../js/workspace-shell.js?v=20261207t" defer></script>
+    <script src="../../js/admin-server.js" defer></script><script src="../../js/admin-workspace.js" defer></script><script src="../../js/admin-course-data.js" defer></script><script src="../../js/course-content-store.js" defer></script><script src="../../js/peer-mentoring-store.js" defer></script><script src="../../js/company-store.js" defer></script><script src="../../js/admin-sessions-store.js" defer></script><script src="../../js/interaction-kit.js" defer></script><script src="../../js/admin-dashboard.js?v=20261207a" defer></script>
+    <link rel="stylesheet" href="../../css/admin-redesign.css?v=20261207t">
+    <link rel="stylesheet" href="../../css/admin-dashboard.css?v=20261207a">
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+
+<body class="workspace-page admin-page glass-ui">
+    <a href="#admin-main" class="skip-link">Skip to content</a>
+
+    <aside class="workspace-sidebar" id="workspace-sidebar">
+        <a href="../../index.html" class="logo">CodeMentor AI</a>
+        <p class="sidebar-label">ADMIN WORKSPACE</p>
+
+        <nav class="workspace-navigation" aria-label="Admin navigation">
+            <a href="../../pages/admin/admin-dashboard.html" aria-current="page">
+                Dashboard
+            </a>
+            <a href="../../pages/admin/admin-students.html">Students</a>
+            <a href="../../pages/admin/admin-courses.html">Learning paths</a>
+            <a href="../../pages/admin/admin-analytics.html">Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../index.html">View website</a>
+            <button type="button" id="admin-exit-button">
+                Exit admin preview
+            </button>
+        </div>
+    </aside>
+
+    <div class="workspace-body">
+        <header class="workspace-topbar">
+    <script src="../../js/theme.js"></script>
+            <div class="workspace-topbar-left">
+                <button
+                    type="button"
+                    class="workspace-menu-toggle"
+                    id="workspace-menu-toggle"
+                    aria-label="Open navigation"
+                    aria-controls="workspace-sidebar"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <span>Admin workspace / Dashboard</span>
+            </div>
+
+            <span class="admin-preview-label">Admin preview</span>
+        </header>
+
+        <main class="workspace-main admin-dash" id="admin-main">
+            <header class="adash-head">
+                <div class="adash-head-copy">
+                    <h1>Admin overview</h1>
+                    <p class="adash-sub">Your platform at a glance. Focus on what needs you.</p>
+                </div>
+                <div class="adash-head-actions">
+                    <p class="adash-date"><svg class="adash-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4"/></svg><time id="admin-dashboard-date"></time></p>
+                    <a class="adash-btn" href="admin-course-create.html">Create learning path</a>
+                </div>
+            </header>
+            <div id="admin-dashboard-content" class="adash-content"></div>
+            <p class="adash-source">Live data from the platform database. Automated test accounts (@@example.test) are not counted.</p>
+        </main>
+    </div>
+</body>
+</html>
+
+

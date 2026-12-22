@@ -1,0 +1,82 @@
+{
+  "syntax": {
+    "label": "Syntax error",
+    "en": "The code breaks a grammar rule of the language, so it cannot even start. Typical causes: a missing colon, bracket, quote or semicolon, or a keyword typed wrong.",
+    "ar": "الكود مخالف لقواعد كتابة اللغة، فما بيقدر يشتغل أصلاً. الأسباب المعتادة: نقطتين ناقصة، قوس أو علامة تنصيص مش مسكّرة، فاصلة منقوطة ناقصة، أو كلمة محجوزة مكتوبة غلط.",
+    "ask_en": "Look at the line the message points to and the line just above it. Is every bracket and quote closed, and does the statement end the way the language expects?",
+    "ask_ar": "شوف السطر اللي بتأشر عليه الرسالة والسطر اللي فوقه. كل الأقواس وعلامات التنصيص مسكّرة؟ والجملة بتنتهي بالطريقة اللي بتطلبها اللغة؟",
+    "lesson": "syntax"
+  },
+  "indentation": {
+    "label": "Indentation error",
+    "en": "Python uses indentation to group code. The block after if, for, while, def or class must be indented the same amount, and you should not mix tabs and spaces.",
+    "ar": "بايثون بتعتمد على المسافات ببداية السطر عشان تعرف شو جوا البلوك. السطور اللي بعد if أو for أو while أو def لازم يكون إلها نفس المسافة، وما تخلطي Tab مع Spaces.",
+    "ask_en": "Which lines belong inside the block? Do they all start at exactly the same column?",
+    "ask_ar": "أي سطور لازم تكون جوا البلوك؟ كلهم بيبلشوا من نفس المسافة بالزبط؟",
+    "lesson": "conditions"
+  },
+  "name": {
+    "label": "Name not defined",
+    "en": "The program uses a name (variable, function or class) that does not exist at that point. It may be misspelled, have different capital letters, be defined later, or be defined inside another block.",
+    "ar": "البرنامج بيستخدم اسم (متغير أو دالة أو كلاس) مش موجود بهاي اللحظة. ممكن يكون مكتوب غلط، أو الحروف الكبيرة والصغيرة مختلفة، أو معرّف بعدين، أو معرّف جوا بلوك ثاني.",
+    "ask_en": "Where is this name first given a value? Is that line above the line that fails, and is it spelled exactly the same?",
+    "ask_ar": "وين أول مرة أعطيتي هاد الاسم قيمة؟ هل هالسطر فوق السطر اللي فيه الخطأ؟ ومكتوب بنفس الحروف بالزبط؟",
+    "lesson": "variables"
+  },
+  "type": {
+    "label": "Type error",
+    "en": "An operation got a value of the wrong type, for example adding text to a number or calling something that is not a function.",
+    "ar": "في عملية أخذت قيمة من نوع غلط، مثلاً جمع نص مع رقم، أو استدعاء إشي مش دالة كأنه دالة.",
+    "ask_en": "What is the type of each value on that line? Print them or check them one by one. Which one is not what the operation expects?",
+    "ask_ar": "شو نوع كل قيمة بهاد السطر؟ اطبعيهم أو افحصيهم وحدة وحدة. مين فيهم مش النوع اللي العملية بتستناه؟",
+    "lesson": "data-types"
+  },
+  "index": {
+    "label": "Index or key out of range",
+    "en": "The code asked for a position or key that does not exist. Lists and arrays start at index 0, so the last index is length - 1. A missing dictionary key gives a similar error.",
+    "ar": "الكود طلب مكان أو مفتاح مش موجود. القوائم والمصفوفات بتبلش من 0، فآخر index هو الطول ناقص 1. ومفتاح مش موجود بالـ dictionary بيعطي خطأ مشابه.",
+    "ask_en": "How many items does the collection have at that moment, and which index or key is being used? Trace the last loop iteration.",
+    "ask_ar": "قديش عنصر بالمجموعة بهاي اللحظة؟ وأي index أو مفتاح عم ينطلب؟ تتبّعي آخر دورة بالحلقة.",
+    "lesson": "lists"
+  },
+  "zero_division": {
+    "label": "Division by zero",
+    "en": "A number was divided by zero. This usually happens when a count or total is still 0, for example when an average is computed for an empty list.",
+    "ar": "في رقم انقسم على صفر. غالباً بصير لما يكون العدّاد أو المجموع لسا صفر، مثلاً لما نحسب معدل لقائمة فاضية.",
+    "ask_en": "Which value is the divisor, and in which case can it be 0? What should the program do in that case?",
+    "ask_ar": "مين القيمة اللي عم نقسم عليها؟ وبأي حالة ممكن تكون صفر؟ شو لازم يعمل البرنامج بهاي الحالة؟",
+    "lesson": "numbers"
+  },
+  "null_reference": {
+    "label": "Null / None / undefined value",
+    "en": "The code used a value that is empty (None, null or undefined) as if it were a real object, for example reading a property or calling a method on it.",
+    "ar": "الكود استخدم قيمة فاضية (None أو null أو undefined) كأنها object حقيقي، مثلاً قرأ منها property أو استدعى عليها method.",
+    "ask_en": "Which variable is empty on that line? Where should it have received its value, and can that step be skipped?",
+    "ask_ar": "أي متغير فاضي بهاد السطر؟ وين كان لازم ياخذ قيمته؟ وهل ممكن هاي الخطوة ما تصير؟",
+    "lesson": "functions"
+  },
+  "value_format": {
+    "label": "Bad value or number format",
+    "en": "The type is right but the value is not usable, for example converting the text \"abc\" or \"12a\" to a number, or reading empty input.",
+    "ar": "النوع صح بس القيمة نفسها مش صالحة، مثلاً تحويل النص \"abc\" أو \"12a\" لرقم، أو قراءة إدخال فاضي.",
+    "ask_en": "What exact text is being converted? Print it with quotes around it. Does it contain spaces, letters or nothing at all?",
+    "ask_ar": "شو النص اللي عم يتحول بالزبط؟ اطبعيه بين علامتين تنصيص. فيه مسافات أو حروف أو هو فاضي؟",
+    "lesson": "input-output"
+  },
+  "import_module": {
+    "label": "Module or package not found",
+    "en": "The program imports a module, package or namespace that cannot be found. It may be misspelled, not installed, or not available in this environment.",
+    "ar": "البرنامج عم يستورد module أو package أو namespace مش موجود. ممكن يكون مكتوب غلط، أو مش منزّل، أو مش متوفر بهاي البيئة.",
+    "ask_en": "Is the name spelled exactly as in the documentation? Is it part of the standard library, or does it need to be installed first?",
+    "ask_ar": "الاسم مكتوب بالزبط متل الـ documentation؟ هو جزء من المكتبة الأساسية ولا لازم ينزل أول؟",
+    "lesson": "functions"
+  },
+  "logic": {
+    "label": "Wrong output or loop never stops",
+    "en": "There is no error message, but the result is wrong or the program never finishes. This is a logic error: the code does exactly what it says, not what you meant.",
+    "ar": "ما في رسالة خطأ، بس النتيجة غلط أو البرنامج ما بيخلص. هاد خطأ منطقي: الكود بيعمل بالزبط اللي مكتوب، مش اللي إنتِ قاصدته.",
+    "ask_en": "Pick a very small input and trace the code on paper, line by line. For a loop: what changes on each iteration, and when does the condition become false?",
+    "ask_ar": "اختاري مدخل صغير كتير وتتبّعي الكود عالورق سطر سطر. إذا في حلقة: شو بيتغير بكل دورة؟ وإمتى الشرط بيصير false؟",
+    "lesson": "loops"
+  }
+}

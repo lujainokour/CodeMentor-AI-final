@@ -1,0 +1,47 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script><script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payments | CodeMentor AI</title>
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css">
+    <script src="../../js/language-catalog.js" defer></script>
+    <script src="../../js/workspace-shell.js?v=20261205pay" defer></script>
+    <script src="../../js/admin-payments.js?v=20261205a" defer></script>
+    <link rel="stylesheet" href="../../css/admin-redesign.css?v=20261204bars">
+    <link rel="stylesheet" href="../../css/payments.css?v=20261205a">
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="workspace-page admin-page glass-ui">
+    <a href="#payments-main" class="skip-link">Skip to content</a>
+    <aside class="workspace-sidebar" id="workspace-sidebar"></aside>
+    <div class="workspace-body">
+        <header class="workspace-topbar"></header>
+        <main class="workspace-main" id="payments-main">
+            <p class="services-notice">CliQ payments through the JoPACC Open Banking sandbox: test payments only, no real money. Amounts come from the server (Premium price and booking prices). Access is given only when the bank accepts a payment.</p>
+            <p class="eyebrow">ADMIN / PAYMENTS</p>
+            <h1>Payments</h1>
+            <p class="workspace-intro">Every CliQ payment: Premium plans and paid session bookings.</p>
+
+            <div class="apay-stats" id="apay-stats" aria-live="polite"></div>
+            <div class="apay-filters">
+                <label>Status<select id="apay-status"><option value="">All</option><option>Pending</option><option>Accepted</option><option>Confirmed</option><option>Rejected</option><option>Failed</option></select></label>
+                <label>For<select id="apay-purpose"><option value="">Everything</option><option value="Plan">Premium plan</option><option value="SessionBooking">Session bookings</option></select></label>
+                <p class="dashboard-footnote" id="apay-count" role="status"></p>
+            </div>
+            <div class="apay-table-wrap">
+                <table class="apay-table">
+                    <thead><tr><th>Date</th><th>Student</th><th>For</th><th>Amount</th><th>Status</th><th>Bank reference</th></tr></thead>
+                    <tbody id="apay-rows"><tr><td colspan="6" class="apay-empty">Loading…</td></tr></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

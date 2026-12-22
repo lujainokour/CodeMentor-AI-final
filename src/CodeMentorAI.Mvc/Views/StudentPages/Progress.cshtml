@@ -1,0 +1,268 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script>
+    <noscript><meta http-equiv="refresh" content="0;url=../auth/login.html"><style>body{display:none!important}</style></noscript>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Progress | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/progress-page.css"><link rel="stylesheet" href="../../css/student-premium.css"><link rel="stylesheet" href="../../css/interaction-kit.css">
+    <script src="../../js/language-catalog.js" defer></script><script src="../../js/learning-language.js" defer></script><script src="../../js/placement-banks.js" defer></script><script src="../../js/placement-engine.js" defer></script><script src="../../js/placement-store.js" defer></script>
+    <script src="../../js/workspace-shell.js" defer></script>
+    <script src="../../js/student-workspace.js" defer></script>
+    <script src="../../js/python-lessons.js" defer></script><script src="../../js/subscription-store.js" defer></script><script src="../../js/python-extension.js" defer></script><script src="../../js/curriculum-registry.js" defer></script><script src="../../js/curricula/python.js" defer></script><script src="../../js/curricula/javascript.js" defer></script><script src="../../js/curricula/lessons-only.js" defer></script><script src="../../js/domain/learning.js" defer></script><script src="../../js/data/learning-repository.js" defer></script><script src="../../js/python-curriculum.js" defer></script><script src="../../js/ui/evidence-feedback.js" defer></script><script src="../../js/progress.js" defer></script><script src="../../js/placement-data.js" defer></script><script src="../../js/student-services-store.js" defer></script><script src="../../js/learning-support.js" defer></script><script src="../../js/progress-insights.js" defer></script><script src="../../js/student-overview.js" defer></script><script src="../../js/interaction-kit.js" defer></script><script src="../../js/student-premium.js" defer></script><script src="../../js/achievement-moments.js" defer></script><script src="../../js/progress-overview.js" defer></script>
+    <link rel="stylesheet" href="../../css/student-redesign.css">
+    <link rel="stylesheet" href="../../css/insights.css?v=20261208f"><script src="../../js/student-insights.js?v=20261204b" defer></script>
+    <script src="../../js/student-journey.js?v=20261204b" defer></script>
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="workspace-page student-premium sp-progress-page glass-ui">
+    <a href="#progress-main" class="skip-link">Skip to content</a>
+
+    <aside class="workspace-sidebar" id="workspace-sidebar">
+        <a href="../../index.html" class="logo">CodeMentor AI</a>
+        <p class="sidebar-label">STUDENT WORKSPACE</p>
+
+        <nav class="workspace-navigation" aria-label="Student navigation">
+            <a href="../../pages/student/dashboard.html">Dashboard</a>
+            <a href="../../pages/student/learning-path.html">Learning path</a>
+            <a href="../../pages/student/practice.html">Practice tasks</a>
+            <a href="../../pages/student/mentor.html">AI Mentor</a>
+            <a href="../../pages/student/progress.html" aria-current="page">My progress</a>
+            <a href="../../pages/student/project.html">Projects</a>
+            <a href="../../pages/student/certificates.html">Completion badge</a>
+            <a href="../../pages/student/workspace.html">Coding workspace</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../pages/student/profile.html">Profile settings</a>
+            <button type="button" id="logout-button">Log out</button>
+        </div>
+    </aside>
+
+    <div class="workspace-body">
+        <header class="workspace-topbar">
+    <script src="../../js/theme.js"></script>
+            <div class="workspace-topbar-left">
+                <button
+                    type="button"
+                    class="workspace-menu-toggle"
+                    id="workspace-menu-toggle"
+                    aria-label="Open navigation"
+                    aria-controls="workspace-sidebar"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <span>Student workspace / My progress</span>
+            </div>
+
+            <a href="../../pages/student/profile.html" class="account-pill">
+                <span class="account-initials" id="account-initials">S</span>
+                <span id="account-name">Student</span>
+            </a>
+        </header>
+
+        <main class="workspace-main pg-main" id="progress-main">
+            <header class="pg-head">
+                <div class="pg-title-row">
+                    <h1>My Progress</h1>
+                    <span class="pg-track" id="pg-track" aria-label="Active programming track">Active track</span>
+                </div>
+                <p class="workspace-intro">Track your learning journey, achievements, and next goals.</p>
+            </header>
+
+            <p id="workspace-message" class="form-message"
+               role="status" aria-live="polite"></p>
+
+            <section class="pg-summary" aria-label="Learning summary">
+                <article class="pg-stat"><p class="pg-stat-label">Levels completed</p><p class="pg-stat-value" id="pg-levels">—</p><p class="pg-stat-sub" id="pg-levels-sub"></p></article>
+                <article class="pg-stat"><p class="pg-stat-label">Achievements earned</p><p class="pg-stat-value" id="pg-achievements">—</p><p class="pg-stat-sub" id="pg-achievements-sub"></p></article>
+                <article class="pg-stat"><p class="pg-stat-label">Latest quiz score</p><p class="pg-stat-value" id="pg-quiz">—</p><p class="pg-stat-sub" id="pg-quiz-sub"></p></article>
+                <article class="pg-stat"><p class="pg-stat-label">Learning status</p><p class="pg-stat-value pg-stat-text" id="pg-status">—</p><p class="pg-stat-sub" id="pg-status-sub"></p></article>
+            </section>
+
+            <section class="sp-card my-level-card is-loading" id="my-level-card" aria-labelledby="my-level-title" aria-busy="true">
+                <div class="sp-card-head">
+                    <h2 class="sp-card-title" id="my-level-title">My level <span class="ins-ai-chip">AI</span></h2>
+                    <a class="sp-text-link" href="../../pages/student/study-plan.html">Open my study plan</a>
+                </div>
+                <div class="my-level-top">
+                    <div><span class="ins-muted ins-small">Level</span><span id="my-level-badge"></span></div>
+                    <div class="my-level-mastery"><span class="ins-muted ins-small">Overall mastery</span><div id="my-level-mastery"></div></div>
+                </div>
+                <p class="my-level-message" id="my-level-message" role="status"></p>
+                <div class="my-level-cols">
+                    <div><h3 class="sp-subtitle">Strongest topics</h3><div class="ins-topics" id="my-level-strong"></div></div>
+                    <div><h3 class="sp-subtitle">Focus next</h3><div class="ins-topics" id="my-level-focus"></div></div>
+                </div>
+                <p class="sp-small">Mastery is estimated on the server from your quiz and lesson-check answers (Bayesian Knowledge Tracing). It updates as you practise.</p>
+            </section>
+
+            <div class="pg-grid">
+                <section class="sp-card pg-roadmap" aria-labelledby="roadmap-title">
+                    <div class="sp-card-head"><h2 class="sp-card-title" id="roadmap-title">Learning roadmap</h2><a class="sp-text-link" href="../../pages/student/learning-path.html">Open learning path</a></div>
+                    <ol class="sp-roadmap" id="level-roadmap" aria-describedby="roadmap-legend"></ol>
+                    <p class="sp-small" id="roadmap-legend">Completed · Current · Available · Locked · Placed out (reviewable, not completed, earns no badge)</p>
+                </section>
+
+                <div class="pg-side">
+                    <section class="sp-card" aria-labelledby="insights-title" id="insights">
+                        <h2 class="sp-card-title" id="insights-title">Learning insights</h2>
+                        <dl class="sp-insights" id="insight-list"></dl>
+                        <h3 class="sp-subtitle" id="review-title">Topics to revisit</h3>
+                        <div id="dashboard-review"></div>
+                    </section>
+
+                    <section class="sp-card pg-badges" aria-labelledby="badges-title" id="achievements" data-view="preview">
+                        <div class="sp-card-head"><h2 class="sp-card-title" id="badges-title">Achievements</h2><button type="button" class="button button-outline pg-toggle" id="badges-toggle" aria-expanded="false" aria-controls="badge-gallery" hidden>View all achievements</button></div>
+                        <p class="sp-small" id="badges-summary"></p>
+                        <ul class="badge-grid" id="badge-gallery" aria-busy="true" data-ik-stagger><li class="badge-card is-loading"><span class="sp-skeleton sp-skeleton-badge"></span></li></ul>
+                        <p class="sp-small pg-note">Badges come only from your own completed work in the active language. Levels you placed out of never count as completed.</p>
+                    </section>
+                </div>
+            </div>
+
+            <section class="pg-next" aria-labelledby="pg-next-title" id="pg-next">
+                <div class="pg-next-copy">
+                    <p class="pg-next-eyebrow" id="pg-complete" hidden>You've completed the track</p>
+                    <h2 id="pg-next-title">Your next step</h2>
+                    <p id="pg-next-desc">Loading your recommended activity…</p>
+                </div>
+                <div class="pg-next-actions">
+                    <a class="button pg-next-primary" id="pg-next-link" href="../../pages/student/learning-path.html">Open learning path</a>
+                    <a class="button button-outline" href="learning-report.html">Learning report</a>
+                    <a class="button button-outline" href="certificates.html">Completion badge</a>
+                    <a class="button button-outline" href="local-portfolio.html">My portfolio</a>
+                </div>
+            </section>
+
+            <section class="pg-more" aria-labelledby="pg-more-title">
+                <h2 class="sp-section-title" id="pg-more-title">More details</h2>
+
+                <details class="pg-acc">
+                    <summary>Current level details</summary>
+                    <div class="pg-acc-body">
+                        <div class="dashboard-stats">
+                            <article class="dashboard-stat">
+                                <p>LESSONS COMPLETED · LEVEL 01</p>
+                                <h2 id="completed-lessons">—</h2>
+                            </article>
+
+                            <article class="dashboard-stat">
+                                <p>TASKS PASSED · LEVEL 01</p>
+                                <h2 id="completed-tasks">—</h2>
+                            </article>
+
+                            <article class="dashboard-stat">
+                                <p>LEVEL 01 STATUS</p>
+                                <h2 id="level-status">—</h2>
+                            </article>
+                        </div>
+
+                        <section class="dashboard-card progress-next-step">
+                            <h2>Your next step in this level</h2>
+                            <p id="next-step-description">Loading progress…</p>
+
+                            <a href="../../pages/student/module.html?level=1"
+                               class="button button-primary"
+                               id="next-step-link">
+                                Open current level
+                            </a>
+                        </section>
+
+                        <div class="dashboard-grid progress-content-grid">
+                            <div>
+                                <section class="dashboard-card">
+                                    <h2>Python Foundations</h2>
+
+                                    <p>
+                                        Finish all required lessons and pass the quiz (70%) to unlock the next level. Coding tasks are optional.
+                                    </p>
+
+                                    <div class="progress-requirement">
+                                        <div>
+                                            <strong>Required lessons</strong>
+                                            <span id="lesson-count">—</span>
+                                        </div>
+
+                                        <progress id="lesson-bar" value="0" max="4"
+                                                  aria-label="Required lessons completed"></progress>
+                                    </div>
+
+                                    <div class="progress-requirement">
+                                        <div>
+                                            <strong>Optional practice tasks</strong>
+                                            <span id="task-count">—</span>
+                                        </div>
+
+                                        <progress id="task-bar" value="0" max="2"
+                                                  aria-label="Optional practice tasks passed"></progress>
+                                    </div>
+
+                                    <div class="progress-assessment">
+                                        <strong>Level assessment</strong>
+                                        <p id="assessment-status">—</p>
+                                    </div>
+
+                                    <a href="../../pages/student/module.html?level=1"
+                                       class="button button-outline">
+                                        Open current level
+                                    </a>
+                                </section>
+                            </div>
+
+                            <section class="dashboard-card module-section">
+                                <h2>Completed in this level</h2>
+                                <ul id="completed-activities" class="completed-activities"></ul>
+                            </section>
+                        </div>
+                    </div>
+                </details>
+
+                <details class="pg-acc" open>
+                    <summary>Placement</summary>
+                    <div class="pg-acc-body" id="placement-panel" aria-labelledby="snapshot-title">
+                        <div class="sp-card-head"><h3 class="sp-subtitle" id="snapshot-title">Placement result</h3><span class="sp-chip sp-chip-soft" id="placement-score">—</span></div>
+                        <div id="skill-snapshot"></div>
+                        <a id="placement-link" class="button button-outline" href="../../pages/student/onboarding.html">Choose learning preferences</a>
+                        <p class="sp-small">Placement suggests where to start and which topics to practise. It never marks levels as completed.</p>
+                    </div>
+                </details>
+
+                <details class="pg-acc" id="requests-panel">
+                    <summary>Bookings &amp; service requests</summary>
+                    <div class="pg-acc-body">
+                        <p class="sp-muted">Only records owned by the signed-in account are counted. No request has been sent to another person or confirmed.</p>
+                        <dl class="sp-counts"><div><dt>Booking requests</dt><dd id="booking-count">—</dd></div><div><dt>Service requests</dt><dd id="request-count">—</dd></div><div><dt>Private service drafts</dt><dd id="draft-count">—</dd></div></dl>
+                        <div class="sp-inline-links"><a class="button button-outline" href="../../pages/student/requests.html">View my local requests</a><a class="sp-text-link" href="../../pages/services/service-draft.html">View my private drafts</a></div>
+                    </div>
+                </details>
+
+                <details class="pg-acc">
+                    <summary>Learning report &amp; skill analysis</summary>
+                    <div class="pg-acc-body progress-tools">
+                        <div class="progress-report-link"><div><h3 id="progress-tools-title" class="sp-subtitle">Learning report</h3><p>Progress saves automatically to your account. View your completed lessons, quiz results and practice activity in the report.</p></div><a class="button button-outline" href="learning-report.html">View learning report</a></div>
+                        <a class="progress-insights-link" href="skill-analysis.html">Explore topics that need more practice &rarr;</a>
+                    </div>
+                </details>
+            </section>
+
+            <footer class="workspace-footer">
+                CodeMentor AI · Saved learning progress
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
+
+

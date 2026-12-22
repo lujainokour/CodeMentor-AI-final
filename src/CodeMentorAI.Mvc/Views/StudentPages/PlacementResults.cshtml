@@ -1,0 +1,125 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script>
+    <noscript><meta http-equiv="refresh" content="0;url=../auth/login.html"><style>body{display:none!important}</style></noscript>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Placement Results | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css"><link rel="stylesheet" href="../../css/interaction-kit.css">
+    <script src="../../js/language-catalog.js" defer></script><script src="../../js/learning-language.js" defer></script><script src="../../js/placement-banks.js" defer></script><script src="../../js/placement-engine.js" defer></script><script src="../../js/placement-store.js" defer></script>
+    <script src="../../js/workspace-shell.js" defer></script>
+    <script src="../../js/learning-context.js" defer></script>
+    <script src="../../js/placement-data.js" defer></script>
+    <script src="../../js/domain/onboarding.js" defer></script><script src="../../js/placement-results.js" defer></script>
+    <script src="../../js/interaction-kit.js" defer></script>
+    <link rel="stylesheet" href="../../css/student-redesign.css">
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="student-ui glass-ui">
+    <header class="container onboarding-header">
+    <script src="../../js/theme.js"></script>
+        <a href="../../index.html" class="logo">CodeMentor AI</a>
+
+        <a href="../../pages/student/dashboard.html" class="button button-primary">
+            Go to dashboard →
+        </a>
+    </header>
+
+    <main class="container results-page">
+        <p class="eyebrow">STEP 3 OF 3 · YOUR STARTING POINT</p>
+
+        <h1>Your learning path starts here.</h1>
+
+        <p class="results-intro">
+            Your Python assessment gives us an initial look at your
+            strengths and what to practise next.
+        </p>
+
+        <p
+            class="form-message"
+            id="results-message"
+            role="status"
+            aria-live="polite"
+        ></p>
+
+        <div id="results-content" hidden>
+            <div class="results-grid">
+                <section class="score-card" aria-labelledby="score-title">
+                    <p class="eyebrow">YOUR ASSESSMENT RESULT</p>
+                    <h2 id="score-title">Your initial snapshot</h2>
+
+                    <div class="score-circle">
+                        <strong id="score-percentage">0%</strong>
+                    </div>
+
+                    <p id="score-count"></p>
+                    <p id="response-summary" class="score-detail"></p>
+
+                    <div class="score-note">
+                        No course pass or fail grade is awarded. Each topic needs
+                        at least 75% to place out its level, with at most two levels skipped.
+                    </div>
+                </section>
+
+                <section class="skills-card" aria-labelledby="skills-title">
+                    <h2 id="skills-title">A closer look at your skills.</h2>
+
+                    <p class="preference-help">
+                        Correct responses by topic. “I’m not sure”
+                        responses contribute no points.
+                    </p>
+
+                    <div id="topic-results"></div>
+                </section>
+            </div>
+
+            <section class="starting-level" aria-labelledby="level-title">
+                <div>
+                    <p class="eyebrow">YOUR NEXT STEP · LEVEL 01</p>
+
+                    <h2 id="level-title">Python Foundations</h2>
+
+                    <p>
+                        Begin with variables, data types, input and output.
+                        Complete the required activities to unlock Level 02.
+                    </p>
+                </div>
+
+                <a href="../../pages/student/dashboard.html" class="button button-primary">
+                    Go to dashboard →
+                </a>
+            </section>
+
+            <section class="results-explanation">
+                <h2>What should you practise next?</h2>
+
+                <p id="practice-suggestion"></p>
+
+                <p class="results-footnote">
+                    These suggestions use your assessment results.
+                    They are not an AI-generated evaluation.
+                </p>
+            </section>
+
+            <details class="results-review">
+                <summary>Review submitted answers</summary>
+                <div id="submitted-answers"></div>
+            </details>
+        </div>
+    </main>
+
+    <footer class="container onboarding-footer">
+        CodeMentor AI · Python placement results
+    </footer>
+</body>
+</html>
+

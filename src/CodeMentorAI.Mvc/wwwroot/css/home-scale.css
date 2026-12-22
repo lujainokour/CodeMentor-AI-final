@@ -1,0 +1,30 @@
+/* Home page: one type scale for every section, so sizes don't jump between huge and tiny.
+   Section titles 32-46px, intro text 17px, card titles 21px. Loaded last on purpose. */
+html body.home-page :is(#hc-features-title, #hc-journey-title, #hc-languages-title, #hc-mentor-title, #student-services-title, #hc-faq-title, #hc-closing-title) {
+    font-size: clamp(32px, 2.6vw, 46px) !important;
+    line-height: 1.08 !important;
+    letter-spacing: -.025em !important;
+}
+html body.home-page .home-content :is(.hc-intro, .climb-lead, .ml-lead, .svc-lead, .fq-lead, .fl-lead) {
+    font-size: 17px !important;
+    line-height: 1.6 !important;
+}
+html body.home-page #features h3,
+html body.home-page #how-it-works .climb-card h3 {
+    font-size: 21px !important;
+    line-height: 1.25 !important;
+}
+html body.home-page #how-it-works .climb-meter-now { font-size: 34px !important; }
+html body.home-page .home-content .hc-caption { font-size: 12.5px !important; }
+
+/* Sections fit the screen: one shared rhythm of top and bottom space */
+@media (min-width: 901px) {
+    html body.home-page .home-content > :is(#features, #modules, .mentor-lab, #student-services, #faq) {
+        padding-top: 72px !important;
+        padding-bottom: 72px !important;
+        min-height: 0 !important;
+    }
+}
+
+/* Hero headline: From zero to "I built that." */
+html body.home-page #hero-title .hero-wow { color: #3F0810 !important; white-space: nowrap; }

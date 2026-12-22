@@ -1,0 +1,182 @@
+[
+  {
+    "question": "What's the difference between a while loop and a for loop, and when should I pick each one?",
+    "followUp": false,
+    "intent": "concept",
+    "generated": true,
+    "grounding": 0.87,
+    "seconds": 14.6,
+    "answer": "A while loop repeats while its condition remains true. It can execute zero times. Update the condition inside the loop so it eventually becomes false. Missing that update often creates an infinite loop.\n\nKey points:\n• Set the variable, check the condition, update inside the loop.\n• A while loop can run zero times.\n• break leaves the loop; continue skips to the next round.\n• Prefer for when the number of rounds is known.\n\nExample from the lesson:\n```python\ncount = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"Go\")\n```\nOutput: 3 | 2 | 1 | Go\n\nWatch out for a common mistake: Updating after the update. This changes no round and prints 1, 2, 3.\n\nTry it: change one value in the example and predict the output before you run it.."
+  },
+  {
+    "question": "شو الفرق بين == و = ؟",
+    "followUp": false,
+    "intent": "knowledge",
+    "generated": true,
+    "grounding": 1,
+    "seconds": 4.2,
+    "answer": "بـ JavaScript، الـ === بيقارن القيمة والنوع بدون تحويل (5 === \"5\" بتطلع false). والـ == بيحول الأنواع أول (5 == \"5\" بتطلع true). استخدمي === دايماً.."
+  },
+  {
+    "question": "why does my function return None?\ndef add(a, b):\n    print(a + b)\nx = add(2, 3)\nprint(x)",
+    "followUp": false,
+    "intent": "error",
+    "generated": true,
+    "grounding": 0.43,
+    "seconds": 4.4,
+    "answer": "The mistake: Printing instead of returning.\nPython does not print the result of a function; return sends it. Store the result or use an average with round brackets.\n\nAsk yourself: what has to change on that line so it works??"
+  },
+  {
+    "question": "what is a dictionary in python?",
+    "followUp": false,
+    "intent": "concept",
+    "generated": true,
+    "grounding": 0.91,
+    "seconds": 8.6,
+    "answer": "A Dictionary stores values by key: var stock = new Dictionary<string, int>();. Each key appears only once. stock[key] = value adds or replaces a value. Reading stock[key] for a missing key throws KeyNotFoundException, so check with ContainsKey or use TryGetValue.\n\nExample from the lesson:\n```csharp\nvar stock = new Dictionary<string, int>();\nstock[\"pens\"] = 12;\nstock[\"books\"] = 3;\nstock[\"pens\"] = 10;\nConsole.WriteLine(stock[\"pens\"]);\nConsole.WriteLine(stock.GetValueOrDefault(\"bags\"));\n```\nOutput: 10 | 0\n\nTry it: change one value in the example and predict the output before you run it.."
+  },
+  {
+    "question": "طيب اعطيني مثال ثاني",
+    "followUp": true,
+    "intent": "concept",
+    "generated": false,
+    "grounding": 0.09,
+    "seconds": 6.1,
+    "answer": "ما لقيت هاد الموضوع بدروس CodeMentor لسا. جرّبي تكتبيه بكلمات ثانية، أو اذكري اللغة (مثلاً Python)."
+  },
+  {
+    "question": "and in Java?",
+    "followUp": true,
+    "intent": "concept",
+    "generated": false,
+    "grounding": 0.07,
+    "seconds": 5.3,
+    "answer": "I couldn't find this topic in the CodeMentor lessons yet. Try other words, or mention the language (for example Python)."
+  },
+  {
+    "question": "explain recursion like I'm 10 years old",
+    "followUp": false,
+    "intent": "knowledge",
+    "generated": true,
+    "grounding": 0.82,
+    "seconds": 5,
+    "answer": "Recursion is when a function calls itself on a smaller problem. It needs a base case that stops, and each call must move toward it. Example idea: factorial(n) = n × factorial(n−1), with factorial(0) = 1.\n\nAsk yourself: what changes on that example when you change one input? And when can it never be used??"
+  },
+  {
+    "question": "is it better to use a list or a set to check if a name already exists? why?",
+    "followUp": false,
+    "intent": "concept",
+    "generated": false,
+    "grounding": 0.23,
+    "seconds": 4.9,
+    "answer": "List<T> · C#\r\nList<string> names = new List<string>(); creates a list that can grow. With the usual implicit usings in .NET 6 and later, no extra using is needed.\r\n\r\nExample from the lesson:\r\n```csharp\r\nList<string> tasks = new List<string>();\ntasks.Add(\"Read\");\ntasks.Add(\"Code\");\ntasks.Add(\"Test\");\ntasks.Remove(\"Code\");\nConsole.WriteLine(tasks.Count);\nConsole.WriteLine(tasks[1]);\r\n```\r\nOutput: 2 | Test\r\n\r\nTry it: change one value in the example and predict the output before you run it."
+  },
+  {
+    "question": "ليش لازم اكتب return بالدالة؟ مش كفاية print؟",
+    "followUp": false,
+    "intent": "concept",
+    "generated": false,
+    "grounding": 0.08,
+    "seconds": 3.8,
+    "answer": "Functions and return values · Python\r\nDefine a function with def, give its inputs meaningful parameter names and indent its body. return sends a result to the caller.\r\n\r\nمثال من الدرس:\r\n```python\r\ndef double(number):\n    return number * 2\n\nresult = double(4)\nprint(result)\r\n```\r\nالناتج: 8\r\n\r\nجرّبي: غيّري قيمة وحدة بالمثال وتوقّعي الناتج قبل ما تشغّليه."
+  },
+  {
+    "question": "This code prints 0 1 2 3 4 but I wanted 1 to 5:\nfor i in range(5):\n    print(i)\nwhat should I change?",
+    "followUp": false,
+    "intent": "error",
+    "generated": true,
+    "grounding": 0.36,
+    "seconds": 6.1,
+    "answer": "The mistake: Printing the wrong variable.\ni is printed instead of total, so only 0 to 4.\n\nAsk yourself: what has to change on that line so it works??"
+  },
+  {
+    "question": "what does self mean in a python class?",
+    "followUp": false,
+    "intent": "error",
+    "generated": true,
+    "grounding": 0.64,
+    "seconds": 5,
+    "answer": "Error type: Wrong output or loop never stops\nThere is no error message, but the result is wrong or the program never finishes. This is a logic error: the code does exactly what it says, not what you meant.\n\nAsk yourself: Pick a very small input and trace the code on paper, line by line. For a loop: what changes on each iteration, and the moment when the condition can be false??"
+  },
+  {
+    "question": "explain try and except in python",
+    "followUp": false,
+    "intent": "knowledge",
+    "generated": true,
+    "grounding": 1,
+    "seconds": 3.8,
+    "answer": "Exception handling catches errors so the program can react: try { ... } catch (e) { ... } in Java, C#, JavaScript; try: ... except ValueError: ... in Python. Catch only errors you expect and can handle, and keep the message useful.."
+  },
+  {
+    "question": "طيب ليش ما بستخدم if بدالها؟",
+    "followUp": true,
+    "intent": "concept",
+    "generated": false,
+    "grounding": 0.56,
+    "seconds": 19.3,
+    "answer": "Conditions and decisions · Python\r\nAn if statement runs its indented block only when its condition is true. Use elif for another condition and else for the remaining cases.\r\n\r\nأهم النقاط:\r\n• Only the first True branch of an if/elif/else chain runs.\r\n• Order conditions from the most specific to the most general.\r\n• Each if, elif and else line ends with a colon.\r\n\r\nمثال من الدرس:\r\n```python\r\nscore = 72\nif score >= 70:\n    print(\"Passed\")\nelse:\n    print(\"Try again\")\r\n```\r\nالناتج: Passed\r\n\r\nجرّبي: غيّري قيمة وحدة بالمثال وتوقّعي الناتج قبل ما تشغّليه."
+  },
+  {
+    "question": "TypeError: can only concatenate str (not \"int\") to str — what does it mean?",
+    "followUp": false,
+    "intent": "error",
+    "generated": true,
+    "grounding": 0.77,
+    "seconds": 6.9,
+    "answer": "Error type: Type error\nAn operation got a value of the wrong type, for example adding text to a number or calling something that is not a function.\n\nAsk yourself: What is the type of each value on that line? Print them or check them one by one. Which one is not what the operation expects??"
+  },
+  {
+    "question": "كيف بحسب مجموع الأرقام الزوجية بقائمة؟ بدون ما تعطيني الحل كامل",
+    "followUp": false,
+    "intent": "hint",
+    "generated": false,
+    "grounding": null,
+    "seconds": 7.7,
+    "answer": "ما بعطي الحل الكامل، لأنك بتتعلمي أكثر لما توصليله بنفسك. بس هاي خطوات بتوصلك:\r\n1. اكتبي بجملة وحدة شو المطلوب: شو المدخل وشو الناتج المتوقع؟\r\n2. جرّبي مثال صغير عالورق قبل الكود.\r\n3. اكتبي أول خطوة بس وشغّليها، واطبعي القيم عشان تشوفي شو بصير.\r\n4. قارني الناتج مع المطلوب سطر سطر.\r\n\r\nبدك تلميح رسمي للتمرين؟ افتحي Tools ← Practice hint."
+  },
+  {
+    "question": "what is the difference between an array and a linked list?",
+    "followUp": false,
+    "intent": "concept",
+    "generated": true,
+    "grounding": 1,
+    "seconds": 4.8,
+    "answer": "An array keeps items next to each other, so reading by index is fast but inserting in the middle is slow. A linked list stores nodes that point to the next node, so inserting is fast but reaching item i means walking the list.."
+  },
+  {
+    "question": "In JavaScript, what's the difference between let and const?",
+    "followUp": false,
+    "intent": "knowledge",
+    "generated": false,
+    "grounding": 0.13,
+    "seconds": 9.5,
+    "answer": "In JavaScript, === compares value and type with no conversion (5 === \"5\" is false). == converts types first (5 == \"5\" is true). Use === by default."
+  },
+  {
+    "question": "explain what an API is with a real example",
+    "followUp": false,
+    "intent": "concept",
+    "generated": false,
+    "grounding": 0.14,
+    "seconds": 10.2,
+    "answer": "I couldn't find this topic in the CodeMentor lessons yet. Try other words, or mention the language (for example Python)."
+  },
+  {
+    "question": "شو يعني variable scope؟",
+    "followUp": false,
+    "intent": "knowledge",
+    "generated": true,
+    "grounding": 1,
+    "seconds": 4.2,
+    "answer": "الـ scope هو المكان اللي بنقدر نستخدم فيه الاسم. المتغير اللي ينعمل جوا دالة محلي إلها، والـ global بيبين بكل مكان. الأفضل تمرري القيم كباراميترات بدل المتغيرات العامة.."
+  },
+  {
+    "question": "how do I book a session, and can I cancel it later?",
+    "followUp": false,
+    "intent": "knowledge",
+    "generated": true,
+    "grounding": 1,
+    "seconds": 3.3,
+    "answer": "Open Tutoring sessions, choose a session, pick a date and time and send the request. The admin confirms it and adds the meeting link. You get a notification and see it in My bookings.."
+  }
+]

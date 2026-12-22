@@ -1,0 +1,68 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script>
+    <noscript><meta http-equiv="refresh" content="0;url=../auth/admin-login.html"><style>body{display:none!important}</style></noscript>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Bookings & Requests | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css">
+    <script src="../../js/language-catalog.js" defer></script>
+    <script src="../../js/workspace-shell.js?v=20261207t" defer></script>
+    <script src="../../js/admin-sessions-store.js" defer></script>
+    <script src="../../js/admin-sessions-workspace.js?v=20261121s" defer></script>
+    <link rel="stylesheet" href="../../css/admin-redesign.css?v=20261207t">
+<link rel="stylesheet" href="/css/compact-list.css?v=20261207c"><script src="/js/compact-list.js?v=20261208g" defer></script>
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+
+<body class="workspace-page admin-page glass-ui">
+    <a href="#teacher-main" class="skip-link">Skip to content</a>
+
+    <aside class="workspace-sidebar" id="workspace-sidebar">
+        <!-- Built and managed dynamically by workspace-shell.js -->
+    </aside>
+
+    <div class="workspace-body">
+        <header class="workspace-topbar">
+            <!-- Built and managed dynamically by workspace-shell.js -->
+        </header>
+
+        <main class="workspace-main" id="teacher-main">
+<p class="services-notice">Platform sessions are managed by administrators. Student bookings and your decisions are saved to the platform and shown to the student. Paid sessions are paid with CliQ (JoPACC sandbox). Sample records are labeled separately.</p>
+            <p class="eyebrow">ADMIN / STUDENT BOOKINGS &amp; REQUESTS</p>
+            <h1>Manage Student Bookings</h1>
+
+            <p class="workspace-intro">
+                Review appointments requested by learners, accept or decline sessions, and track completed mentoring meetings.
+            </p>
+
+            <div id="booking-stats" class="session-stats"></div>
+
+            <div class="teacher-filter-bar">
+                <button type="button" class="teacher-filter-btn active" data-booking-filter="all">All Bookings</button>
+                <button type="button" class="teacher-filter-btn" data-booking-filter="pending">Pending Review</button>
+                <button type="button" class="teacher-filter-btn" data-booking-filter="confirmed">Confirmed</button>
+                <button type="button" class="teacher-filter-btn" data-booking-filter="completed">Completed</button>
+            </div>
+
+            <div class="booking-toolbar" id="booking-toolbar"><label class="booking-search"><span>Search bookings</span><input type="search" id="booking-search" placeholder="Search by student name, email or session title..." autocomplete="off"></label><label><span>Session</span><select id="booking-session"><option value="all">All sessions</option></select></label><label><span>Sort by</span><select id="booking-sort"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label></div>
+
+            <section aria-labelledby="bookings-list-title" style="margin-top: 24px;">
+                <h2 id="bookings-list-title" class="admin-visually-hidden">Student Bookings List</h2>
+                <div id="teacher-bookings-list" class="teacher-bookings-grid">
+                    <!-- Populated dynamically by admin-sessions-workspace.js -->
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,1666 @@
+[
+ {
+  "language": "Python",
+  "langId": "python",
+  "lessonId": "variables",
+  "title": "Variables and values",
+  "goal": "Give a value a name.",
+  "text": "A variable is a name that refers to a value in your program. Use the equals sign (=) to assign a value. Choose names that describe the data. Assigning another value to the same name changes what that name refers to. Think of a variable as a label attached to a value, not as a box that holds it. When Python runs score = 10, it creates the value 10 and attaches the name score to it. Later lines use the name to reach the value. Python reads a program from top to bottom, so a variable must be assigned before it is used. Using a name that has not been assigned yet stops the program with a NameError. The right side of = is evaluated first, then the result is stored under the name on the left. That is why count = count + 1 is valid: Python reads the current value of count, adds 1, and attaches the name to the new value. Good names make code readable. Use lowercase words joined with underscores (snake_case), such as total_price or student_name. Names may contain letters, digits and underscores, cannot start with a digit, and are case-sensitive: Score and score are two different variables. Python can assign several names in one line, for example x, y = 3, 5. It can also swap two values without a temporary variable: x, y = y, x.",
+  "keyPoints": [
+   "= assigns a value; the right side is evaluated first.",
+   "A variable must be assigned before it is used.",
+   "Names are case-sensitive and use snake_case by convention.",
+   "Reassigning a name replaces the value it refers to."
+  ],
+  "mistakes": [
+   {
+    "title": "Using a variable before assigning it",
+    "wrong": "print(total)\ntotal = 50",
+    "why": "Python runs line 1 before line 2, so total does not exist yet. The program stops with NameError: name 'total' is not defined.",
+    "fix": "total = 50 print(total)"
+   },
+   {
+    "title": "Different capitalisation",
+    "wrong": "Name = \"Omar\"\nprint(name)",
+    "why": "Name and name are different variables. Pick one spelling and use it everywhere; lowercase is the convention.",
+    "fix": "name = \"Omar\" print(name)"
+   },
+   {
+    "title": "Invalid variable names",
+    "wrong": "2nd_score = 80\nmy score = 90",
+    "why": "A name cannot start with a digit and cannot contain spaces. Both lines raise a SyntaxError.",
+    "fix": "second_score = 80 my_score = 90"
+   }
+  ],
+  "example": {
+   "code": "name = \"Lujain\"\nprint(name)\n\nname = \"Loji\"\nprint(name)",
+   "output": "Lujain\nLoji"
+  },
+  "id": "python:variables",
+  "url": "pages/student/lesson.html?lesson=variables"
+ },
+ {
+  "language": "Python",
+  "langId": "python",
+  "lessonId": "data-types",
+  "title": "Data types",
+  "goal": "Different values, different types.",
+  "text": "Python values have types. Text uses str, whole numbers use int, and decimal numbers commonly use float. The bool type has two values: True and False. Use type() to inspect the type of a value. A type tells Python what kind of value something is and which operations make sense for it. You can add two numbers, and you can join two strings, but you cannot add a number to a string directly. Strings (str) are written inside single or double quotes. \"21\" is text made of the characters 2 and 1, while 21 is a number. They look similar when printed but behave differently. int stores whole numbers of any size, such as -3, 0 or 2026. float stores numbers with a decimal point, such as 3.14 or 2.0. Dividing with / always produces a float, even when the result is whole: 10 / 2 is 5.0. bool has exactly two values, True and False, written with a capital first letter. Comparisons such as 5 > 3 produce a bool, which is how programs make decisions in the next level. You can convert between types with int(), float(), str() and bool(). Converting changes the value you work with; it does not change the original variable unless you assign the result back.",
+  "keyPoints": [
+   "str is text, int is a whole number, float has a decimal point, bool is True or False.",
+   "type(value) shows a value's type.",
+   "/ always returns a float.",
+   "Use int(), float() and str() to convert between types."
+  ],
+  "mistakes": [
+   {
+    "title": "Joining text and a number with +",
+    "wrong": "age = 20\nprint(\"Age: \" + age)",
+    "why": "Python refuses to join a str and an int and raises TypeError: can only concatenate str (not \"int\") to str.",
+    "fix": "age = 20 print(\"Age: \" + str(age)) print(f\"Age: {age}\")"
+   },
+   {
+    "title": "Writing true instead of True",
+    "wrong": "is_ready = true",
+    "why": "Python's boolean values are True and False with a capital letter. Lowercase true is treated as an unknown variable name (NameError).",
+    "fix": "is_ready = True"
+   },
+   {
+    "title": "Expecting int() to round",
+    "wrong": "print(int(3.9))",
+    "why": "int() cuts off the decimal part instead of rounding, so this prints 3. Use round(3.9) when you want 4.",
+    "fix": "print(round(3.9))"
+   }
+  ],
+  "example": {
+   "code": "name = \"Lujain\"\nage = 21\nheight = 1.64\nis_learning = True\n\nprint(type(age))\nprint(type(is_learning))",
+   "output": "<class 'int'>\n<class 'bool'>"
+  },
+  "id": "python:data-types",
+  "url": "pages/student/lesson.html?lesson=data-types"
+ },
+ {
+  "language": "Python",
+  "langId": "python",
+  "lessonId": "input-output",
+  "title": "Input and output",
+  "goal": "Let your program communicate.",
+  "text": "input() reads a line of text and returns it as a string. print() displays values. An f-string lets you insert a value inside text using braces. The example below assumes the user enters Lujain. Most programs follow the same pattern: get input, process it, and show output. In Python, input() handles the first step and print() the last. input() can show a prompt to the user: name = input(\"Your name: \"). The prompt is printed on the same line, and the program waits until the user presses Enter. Whatever was typed is returned as a string, without the Enter key. print() accepts several values separated by commas and puts one space between them: print(\"Total:\", 5) shows Total: 5. The sep argument changes the separator and end changes what is printed at the end instead of a new line. An f-string starts with f before the quotes. Anything inside { } is evaluated as Python code and inserted into the text, so f\"{a + b}\" shows the sum. This is the clearest way to mix text and values. Because input() always returns text, convert it before doing arithmetic: age = int(input()). You will practise converting numbers in the next lesson.",
+  "keyPoints": [
+   "input() always returns a str.",
+   "print(a, b) separates values with a space; sep and end change that.",
+   "f-strings insert values with {expression}.",
+   "Convert input with int() or float() before calculating."
+  ],
+  "mistakes": [
+   {
+    "title": "Forgetting the f in an f-string",
+    "wrong": "name = \"Ali\"\nprint(\"Hello, {name}\")",
+    "why": "Without the f prefix the braces are printed literally: Hello, {name}.",
+    "fix": "name = \"Ali\" print(f\"Hello, {name}\")"
+   },
+   {
+    "title": "Doing maths with input text",
+    "wrong": "age = input()\nprint(age + 1)",
+    "why": "age is a string, so adding the number 1 raises a TypeError.",
+    "fix": "age = int(input()) print(age + 1)"
+   }
+  ],
+  "example": {
+   "code": "name = input()\nprint(f\"Hello, {name}!\")",
+   "output": "Hello, Lujain!"
+  },
+  "id": "python:input-output",
+  "url": "pages/student/lesson.html?lesson=input-output"
+ },
+ {
+  "language": "Python",
+  "langId": "python",
+  "lessonId": "numbers",
+  "title": "Working with numbers",
+  "goal": "Turn input into a calculation.",
+  "text": "Convert numeric text using int() for whole numbers or float() for decimal numbers. Use +, -, * and / for arithmetic. Converting text that is not a valid number raises an error. This example uses a price of 2.5 and a quantity of 3. The .2f format displays two decimal places. Python has seven arithmetic operators: + (add), - (subtract), * (multiply), / (divide), // (whole-number division), % (remainder) and ** (power). // divides and rounds down to a whole number, and % gives what is left over. Together they split a quantity: 17 // 5 is 3 and 17 % 5 is 2, because 17 = 3 x 5 + 2. % is also the usual way to test if a number is even: n % 2 == 0. Python follows the usual order of operations: ** first, then *, /, // and %, then + and -. Use parentheses when you want a different order or simply to make the intent clear: (2 + 3) * 4 is 20, while 2 + 3 * 4 is 14. Decimal numbers are stored in binary, so some results are not exact: 0.1 + 0.2 shows 0.30000000000000004. For display, format the value, for example f\"{value:.2f}\", or use round(value, 2). Shortcut operators update a variable in place: total += 5 means total = total + 5. The same works with -=, *= and /=.",
+  "keyPoints": [
+   "// gives the whole-number part of a division; % gives the remainder.",
+   "** is power: 2 ** 3 is 8.",
+   "Parentheses control the order of operations.",
+   "Format money and measurements with :.2f."
+  ],
+  "mistakes": [
+   {
+    "title": "Missing parentheses in an average",
+    "wrong": "average = a + b + c / 3",
+    "why": "Only c is divided by 3 because / runs before +. Group the sum first.",
+    "fix": "average = (a + b + c) / 3"
+   },
+   {
+    "title": "Converting decimal text with int()",
+    "wrong": "price = int(\"2.5\")",
+    "why": "int() cannot read text with a decimal point and raises ValueError. Use float() for decimals.",
+    "fix": "price = float(\"2.5\")"
+   },
+   {
+    "title": "Expecting exact decimal results",
+    "wrong": "print(0.1 + 0.2 == 0.3)",
+    "why": "This prints False because of tiny binary rounding errors. Round before comparing, or compare with a small tolerance.",
+    "fix": "print(round(0.1 + 0.2, 2) == 0.3)"
+   }
+  ],
+  "example": {
+   "code": "price = float(input())\nquantity = int(input())\ntotal = price * quantity\n\nprint(f\"Total: {total:.2f}\")",
+   "output": "Total: 7.50"
+  },
+  "id": "python:numbers",
+  "url": "pages/student/lesson.html?lesson=numbers"
+ },
+ {
+  "language": "Python",
+  "langId": "python",
+  "lessonId": "conditions",
+  "title": "Conditions and decisions",
+  "goal": "Choose a branch with if.",
+  "text": "An if statement runs its indented block only when its condition is true. Use elif for another condition and else for the remaining cases. Python uses indentation to group statements. Compare values with ==, !=, <, <=, > and >=. The equals sign = assigns a value; == compares two values. A condition is an expression that is either True or False. if checks the condition once; when it is True, Python runs the indented block below it, and when it is False, Python skips that block. if, elif and else form one chain. Python checks the conditions from top to bottom and runs only the first block whose condition is True. The rest of the chain is skipped, even if a later condition would also be True. Because of that, the order of conditions matters. When checking ranges such as grades, start with the strictest condition (score >= 90) and move down. If you start with score >= 50, every high score would stop there. Indentation is part of the syntax. Every line in a block must be indented by the same amount (four spaces is the standard), and the line with if, elif or else must end with a colon. You can also nest an if inside another if for decisions that depend on each other, but a single if/elif/else chain is often easier to read.",
+  "keyPoints": [
+   "Only the first True branch of an if/elif/else chain runs.",
+   "Order conditions from the most specific to the most general.",
+   "Each if, elif and else line ends with a colon.",
+   "else has no condition; it catches every remaining case."
+  ],
+  "mistakes": [
+   {
+    "title": "Using = instead of ==",
+    "wrong": "if score = 100:\n    print(\"Perfect\")",
+    "why": "= assigns a value and is not allowed in a condition, so Python raises a SyntaxError. Use == to compare.",
+    "fix": "if score == 100: print(\"Perfect\")"
+   },
+   {
+    "title": "Conditions in the wrong order",
+    "wrong": "if score >= 50:\n    print(\"Pass\")\nelif score >= 90:\n    print(\"Excellent\")",
+    "why": "A score of 95 matches the first condition, so Excellent can never be printed. Put the stricter test first.",
+    "fix": "if score >= 90: print(\"Excellent\") elif score >= 50: print(\"Pass\")"
+   },
+   {
+    "title": "Missing colon or indentation",
+    "wrong": "if score >= 50\nprint(\"Pass\")",
+    "why": "The if line needs a colon and its block must be indented. Python reports a SyntaxError or IndentationError.",
+    "fix": "if score >= 50: print(\"Pass\")"
+   }
+  ],
+  "example": {
+   "code": "score = 72\nif score >= 70:\n    print(\"Passed\")\nelse:\n    print(\"Try again\")",
+   "output": "Passed"
+  },
+  "id": "python:conditions",
+  "url": "pages/student/lesson.html?lesson=conditions"
+ },
+ {
+  "language": "Python",
+  "langId": "python",
+  "lessonId": "boolean-logic",
+  "title": "Boolean logic",
+  "goal": "Combine conditions carefully.",
+  "text": "Use and when both conditions must be true, or when at least one must be true, and not to reverse a boolean. Parentheses make combined conditions easier to read. Comparisons are evaluated before and/or. Test values at the boundaries. A minimum age of 18 includes 18 when you use >=. and is True only when both sides are True. or is True when at least one side is True. not flips a value: not True is False. Python evaluates not first, then and, then or. So a or b and c means a or (b and c). Add parentheses whenever you mix and with or; it prevents mistakes and makes the rule obvious to readers. Python can chain comparisons: 0 <= x <= 100 means 0 <= x and x <= 100. This is a clean way to test whether a value is inside a range. and and or stop as soon as the answer is known (short-circuit evaluation). In False and anything, the right side is never evaluated. This lets you write safe checks such as count > 0 and total / count > 5, where the division only happens when count is not zero. Each side of and / or must be a complete comparison. x == 1 or 2 does not mean \"x is 1 or 2\"; write x == 1 or x == 2, or x in (1, 2).",
+  "keyPoints": [
+   "and: both must be True. or: at least one. not: reverses.",
+   "Order: not, then and, then or. Use parentheses.",
+   "0 <= x <= 100 tests a range.",
+   "Write full comparisons on both sides of and / or."
+  ],
+  "mistakes": [
+   {
+    "title": "Incomplete comparison with or",
+    "wrong": "if day == \"Fri\" or \"Sat\":\n    print(\"Weekend\")",
+    "why": "\"Sat\" on its own is a non-empty string, which counts as True, so this prints Weekend for every day.",
+    "fix": "if day == \"Fri\" or day == \"Sat\": print(\"Weekend\")"
+   },
+   {
+    "title": "Mixing and / or without parentheses",
+    "wrong": "if is_admin or is_member and is_active:",
+    "why": "and runs first, so this means is_admin or (is_member and is_active). If you meant (is_admin or is_member) and is_active, write the parentheses.",
+    "fix": "if (is_admin or is_member) and is_active:"
+   }
+  ],
+  "example": {
+   "code": "age = 18\nhas_ticket = True\nprint(age >= 18 and has_ticket)\nprint(not has_ticket)",
+   "output": "True\nFalse"
+  },
+  "id": "python:boolean-logic",
+  "url": "pages/student/lesson.html?lesson=boolean-logic"
+ },
+ {
+  "language": "Python",
+  "langId": "python",
+  "lessonId": "for-loops",
+  "title": "For loops and ranges",
+  "goal": "Repeat work for each value.",
+  "text": "A for loop visits each item in a sequence. range(1, 4) produces 1, 2 and 3: the stop value is excluded. Place repeated statements inside the indented loop body. An accumulator starts before the loop and is updated on each iteration. += adds to the existing value. A for loop repeats a block once for every item in a sequence. The loop variable takes the next item on each round, so you never manage a counter yourself. range() creates a sequence of numbers. range(5) gives 0 to 4, range(2, 6) gives 2 to 5, and range(10, 0, -2) counts down by two: 10, 8, 6, 4, 2. The stop value is never included. A for loop can also walk over the characters of a string: for letter in \"code\" visits c, o, d and e. Later you will loop over lists in exactly the same way. Two common patterns are the accumulator and the counter. An accumulator collects a result (total += value). A counter counts matches (count += 1 inside an if). Both are created with a starting value before the loop. Statements inside the loop body are indented. The first line that is not indented runs once, after the loop has finished.",
+  "keyPoints": [
+   "range(start, stop, step) never includes stop.",
+   "The loop variable takes each value in turn.",
+   "Create accumulators and counters before the loop.",
+   "Code after the loop (not indented) runs once."
+  ],
+  "mistakes": [
+   {
+    "title": "Off-by-one with range",
+    "wrong": "for i in range(1, 10):\n    print(i)",
+    "why": "This prints 1 to 9 because the stop value is excluded. To include 10, the stop must be 11.",
+    "fix": "for i in range(1, 11): print(i)"
+   },
+   {
+    "title": "Resetting the accumulator inside the loop",
+    "wrong": "for n in range(1, 4):\n    total = 0\n    total += n\nprint(total)",
+    "why": "total is set back to 0 on every round, so only the last number survives and 3 is printed instead of 6.",
+    "fix": "total = 0 for n in range(1, 4): total += n print(total)"
+   },
+   {
+    "title": "Printing inside the loop by accident",
+    "wrong": "total = 0\nfor n in range(1, 4):\n    total += n\n    print(total)",
+    "why": "Because print is indented, it runs on every round and shows 1, 3, 6. Un-indent it to print only the final total.",
+    "fix": "total = 0 for n in range(1, 4): total += n print(total)"
+   }
+  ],
+  "example": {
+   "code": "total = 0\nfor number in range(1, 4):\n    total += number\nprint(total)",
+   "output": "6"
+  },
+  "id": "python:for-loops",
+  "url": "pages/student/lesson.html?lesson=for-loops"
+ },
+ {
+  "language": "Python",
+  "langId": "python",
+  "lessonId": "while-loops",
+  "title": "While loops",
+  "goal": "Repeat until a condition changes.",
+  "text": "A while loop repeats while its condition remains true. It can execute zero times. Update the condition inside the loop so it eventually becomes false. Missing that update often creates an infinite loop. Use break to exit a loop early. The coding workspace lets you stop a program and enforces a time limit. Use a while loop when you do not know in advance how many rounds are needed: keep asking until the input is valid, keep halving until a value is small enough, keep playing until the player quits. Every while loop has three parts: a variable set before the loop, a condition that checks it, and an update inside the loop that moves it towards making the condition False. If any part is missing, the loop either never runs or never stops. break exits the loop immediately. A common pattern is while True: with a break when a stop condition is met. continue skips the rest of the current round and jumps to the next check of the condition. A for loop is usually simpler when you are visiting items or counting a known number of times. Choose while when the stopping point depends on what happens inside the loop. If a program seems to hang, look for a missing update. In the coding workspace a time limit stops runaway loops so you can fix them.",
+  "keyPoints": [
+   "Set the variable, check the condition, update inside the loop.",
+   "A while loop can run zero times.",
+   "break leaves the loop; continue skips to the next round.",
+   "Prefer for when the number of rounds is known."
+  ],
+  "mistakes": [
+   {
+    "title": "Forgetting the update",
+    "wrong": "count = 3\nwhile count > 0:\n    print(count)",
+    "why": "count never changes, so the condition is always True and the loop never ends.",
+    "fix": "count = 3 while count > 0: print(count) count -= 1"
+   },
+   {
+    "title": "Updating after continue",
+    "wrong": "n = 0\nwhile n < 5:\n    if n == 2:\n        continue\n    n += 1",
+    "why": "When n is 2, continue skips the update, so n stays 2 forever. Update before continue.",
+    "fix": "n = 0 while n < 5: n += 1 if n == 2: continue"
+   }
+  ],
+  "example": {
+   "code": "count = 3\nwhile count > 0:\n    print(count)\n    count -= 1\nprint(\"Go\")",
+   "output": "3\n2\n1\nGo"
+  },
+  "id": "python:while-loops",
+  "url": "pages/student/lesson.html?lesson=while-loops"
+ },
+ {
+  "language": "Python",
+  "langId": "python",
+  "lessonId": "functions",
+  "title": "Functions and return values",
+  "goal": "Give reusable work a name.",
+  "text": "Define a function with def, give its inputs meaningful parameter names and indent its body. return sends a result to the caller. print displays text and does not replace a return value. Call a function with arguments. A function without an explicit return returns None.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "def double(number):\n    return number * 2\n\nresult = double(4)\nprint(result)",
+   "output": "8"
+  },
+  "id": "python:functions",
+  "url": "pages/student/lesson.html?lesson=functions"
+ },
+ {
+  "language": "Python",
+  "langId": "python",
+  "lessonId": "lists",
+  "title": "Lists and indexing",
+  "goal": "Keep related values together.",
+  "text": "A list stores an ordered collection. Indexes start at zero: items[0] is the first item. append adds an item at the end. len returns the number of items. A negative index such as -1 selects from the end. Loop over a list to process each value. Check that a list is not empty before accessing its first item.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "scores = [70, 85]\nscores.append(90)\nprint(scores[0])\nprint(len(scores))",
+   "output": "70\n3"
+  },
+  "id": "python:lists",
+  "url": "pages/student/lesson.html?lesson=lists"
+ },
+ {
+  "language": "Python",
+  "langId": "python",
+  "lessonId": "dictionaries",
+  "title": "Dictionaries",
+  "goal": "Look up a value by its key.",
+  "text": "A dictionary maps unique keys to values. Use square brackets to read an existing key. Assign to a key to add or update a value. Use .get(key, default) when the key might be missing. Dictionary values can include lists, numbers, strings and other dictionaries.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "student = {\"name\": \"Lujain\", \"score\": 85}\nstudent[\"score\"] = 90\nprint(student[\"name\"])\nprint(student.get(\"level\", 1))",
+   "output": "Lujain\n1"
+  },
+  "id": "python:dictionaries",
+  "url": "pages/student/lesson.html?lesson=dictionaries"
+ },
+ {
+  "language": "Python",
+  "langId": "python",
+  "lessonId": "problem-solving",
+  "title": "Build a small program",
+  "goal": "Break a task into smaller steps.",
+  "text": "Start with the required inputs and outputs, then split the program into functions you can test separately. Use a list of dictionaries to represent several records with named fields. Test normal cases, empty collections and boundary values. A passing sample alone does not prove that a program handles every case.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "def count_done(tasks):\n    return sum(1 for task in tasks if task[\"done\"])\n\ntasks = [{\"title\": \"Read\", \"done\": True},\n         {\"title\": \"Code\", \"done\": False}]\nprint(count_done(tasks))",
+   "output": "1"
+  },
+  "id": "python:problem-solving",
+  "url": "pages/student/lesson.html?lesson=problem-solving"
+ },
+ {
+  "language": "JavaScript",
+  "langId": "javascript",
+  "lessonId": "variables",
+  "title": "Variables and values",
+  "goal": "Choose let for reassignment and const for a stable binding.",
+  "text": "Declare a binding before using it. const prevents reassignment; let allows a later value. Use meaningful names. A const object can still have its properties changed: const protects the binding, not the object's contents. console.log displays a value. The learning runner provides input() and readLine() for one input line at a time. A variable (JavaScript also calls it a binding) connects a name to a value. Modern code declares variables with const or let. You will still see var in older code, but its scoping rules cause surprises, so avoid it in new code. Prefer const by default. It means the name will always point to the same value, which makes code easier to follow. Switch to let only when the variable really needs a new value later, such as a counter or a running total. A variable declared with let or const exists only inside the block { } where it was declared. Using it before its declaration line throws a ReferenceError. Names may contain letters, digits, _ and $, cannot start with a digit and are case-sensitive. The JavaScript convention is camelCase: totalPrice, isLoggedIn. const protects the binding, not the contents. A const array can still get new items with push, and a const object can still have its properties changed; you just cannot point the name at a different array or object.",
+  "keyPoints": [
+   "Use const by default and let when the value must change.",
+   "let and const are block-scoped.",
+   "Names are case-sensitive and use camelCase.",
+   "const stops reassignment, not changes inside objects and arrays."
+  ],
+  "mistakes": [
+   {
+    "title": "Reassigning a const",
+    "wrong": "const year = 2026;\nyear = 2027;",
+    "why": "This throws TypeError: Assignment to constant variable. Use let when the value must change.",
+    "fix": "let year = 2026; year = 2027;"
+   },
+   {
+    "title": "Using a variable before declaring it",
+    "wrong": "console.log(total);\nlet total = 50;",
+    "why": "let and const variables cannot be used before their declaration line: ReferenceError: Cannot access 'total' before initialization.",
+    "fix": "let total = 50; console.log(total);"
+   },
+   {
+    "title": "Different capitalisation",
+    "wrong": "const userName = \"Omar\";\nconsole.log(username);",
+    "why": "userName and username are different names, so this throws ReferenceError: username is not defined.",
+    "fix": "const userName = \"Omar\"; console.log(userName);"
+   }
+  ],
+  "example": {
+   "code": "const name = \"Maya\";\nlet age = 19;\nage += 1;\nconsole.log(name);\nconsole.log(age);",
+   "output": "Maya\n20"
+  },
+  "id": "javascript:variables",
+  "url": "pages/student/lesson.html?lesson=variables"
+ },
+ {
+  "language": "JavaScript",
+  "langId": "javascript",
+  "lessonId": "data-types",
+  "title": "Types and conversion",
+  "goal": "Convert input strings deliberately.",
+  "text": "Strings contain text; numbers represent numeric values; booleans are true or false. undefined represents an unassigned or missing value. input() returns text. Number(text) converts valid numeric text. Number.isNaN checks a failed numeric conversion. The + operator adds numbers but joins strings. Prefer explicit conversion before arithmetic. JavaScript's basic types are string (text), number (both whole and decimal numbers), boolean (true or false), undefined (no value assigned yet) and null (an intentional \"no value\"). typeof value returns the type name as a string. There is only one number type, so 3 and 3.5 are both numbers. Calculations that make no sense produce the special number NaN (Not a Number), and dividing by zero gives Infinity rather than an error. JavaScript converts types automatically in some operations, which can surprise beginners. + with a string joins text (\"5\" + 1 is \"51\"), but -, * and / convert to numbers (\"5\" - 1 is 4). Convert explicitly so the code says what you mean. Number(text) converts text to a number and returns NaN when the text is not numeric. parseInt(text) and parseFloat(text) read a number from the start of the text and ignore the rest. Check a failed conversion with Number.isNaN(value). String(value) or a template literal converts any value to text. Boolean(value) shows whether a value is truthy: 0, \"\" (empty string), null, undefined and NaN are falsy; almost everything else is truthy.",
+  "keyPoints": [
+   "typeof shows a value's type.",
+   "+ joins text if either side is a string.",
+   "Number() converts text and gives NaN on failure.",
+   "Use Number.isNaN() to detect NaN."
+  ],
+  "mistakes": [
+   {
+    "title": "Adding numeric text",
+    "wrong": "const a = \"10\";\nconst b = \"5\";\nconsole.log(a + b);",
+    "why": "Both values are strings, so + joins them and prints 105.",
+    "fix": "const a = \"10\"; const b = \"5\"; console.log(Number(a) + Number(b));"
+   },
+   {
+    "title": "Comparing with NaN",
+    "wrong": "if (value === NaN) { }",
+    "why": "NaN is never equal to anything, including itself, so this is always false.",
+    "fix": "if (Number.isNaN(value)) { }"
+   }
+  ],
+  "example": {
+   "code": "const text = \"21\";\nconsole.log(typeof text);\nconsole.log(Number(text) + 1);",
+   "output": "string\n22"
+  },
+  "id": "javascript:data-types",
+  "url": "pages/student/lesson.html?lesson=data-types"
+ },
+ {
+  "language": "JavaScript",
+  "langId": "javascript",
+  "lessonId": "input-output",
+  "title": "Input and output",
+  "goal": "Read lines and format results with template literals.",
+  "text": "The browser learning runner supplies input() and its alias readLine(). Each call reads one line; an empty line is an empty string. Use console.log for output. Its arguments are separated by spaces and each call ends with a newline. Template literals use backticks and ${expression} to insert values into a string. This runner API is a learning convention, not a standard browser input function. Programs follow a simple shape: read input, process it, print output. In this learning runner, input() (or readLine()) reads the next line, and console.log prints. In a real web page, input usually comes from form fields instead, and in Node.js from the readline module. input() always returns a string. Convert it with Number() before calculating, otherwise + will join text. console.log accepts several values and separates them with a space: console.log(\"Total:\", 5) prints Total: 5. Each call ends with a new line. Template literals use backticks (`) instead of quotes. Anything inside ${ } is evaluated and inserted, so `${a} + ${b} = ${a + b}` shows the calculation. They can also span several lines. When you need text without a new line between parts, build the whole line first, then print it once, for example with join or a template literal.",
+  "keyPoints": [
+   "input() returns a string; convert it for maths.",
+   "console.log(a, b) separates values with a space.",
+   "Template literals use backticks and ${expression}.",
+   "Build a line first, then print it once."
+  ],
+  "mistakes": [
+   {
+    "title": "Using quotes instead of backticks",
+    "wrong": "console.log(\"Hello, ${name}!\");",
+    "why": "${ } only works inside backticks. With quotes it is printed literally.",
+    "fix": "console.log(`Hello, ${name}!`);"
+   },
+   {
+    "title": "Adding input without converting",
+    "wrong": "const age = input();\nconsole.log(age + 1);",
+    "why": "age is text, so \"19\" + 1 prints 191.",
+    "fix": "const age = Number(input()); console.log(age + 1);"
+   }
+  ],
+  "example": {
+   "code": "const name = input();\nconsole.log(`Hello, ${name}!`);",
+   "output": "Hello, Maya!"
+  },
+  "id": "javascript:input-output",
+  "url": "pages/student/lesson.html?lesson=input-output"
+ },
+ {
+  "language": "JavaScript",
+  "langId": "javascript",
+  "lessonId": "numbers",
+  "title": "Numbers and formatting",
+  "goal": "Compute totals and format a decimal result.",
+  "text": "Use +, -, *, / and % for arithmetic. Multiplication and division are evaluated before addition and subtraction. toFixed(2) formats a number with two decimal places and returns a string. JavaScript numbers use floating point, so decimal arithmetic can have rounding limits. Check boundaries such as a zero price or zero quantity rather than relying only on one normal example. The arithmetic operators are +, -, *, /, % (remainder) and ** (power). Unlike some languages, / never drops decimals: 7 / 2 is 3.5. % gives the remainder: 17 % 5 is 2. Use it to test even numbers (n % 2 === 0) and to split values. Math.floor(17 / 5) gives the whole-number part, 3. The Math object provides helpers: Math.round, Math.floor (down), Math.ceil (up), Math.max, Math.min, Math.abs and Math.sqrt. Math.round(2.5) is 3. Numbers are stored in binary floating point, so 0.1 + 0.2 is 0.30000000000000004. For display, use toFixed(2), which returns a string with exactly two decimals. For money in real systems, calculate in whole cents. Multiplication, division and remainder happen before addition and subtraction. Use parentheses for averages: (a + b + c) / 3.",
+  "keyPoints": [
+   "/ keeps decimals; use Math.floor for whole-number division.",
+   "% gives the remainder; ** is power.",
+   "toFixed(2) returns a string with two decimals.",
+   "Use parentheses to control the order."
+  ],
+  "mistakes": [
+   {
+    "title": "Missing parentheses in an average",
+    "wrong": "const average = a + b + c / 3;",
+    "why": "Only c is divided by 3 because / runs before +.",
+    "fix": "const average = (a + b + c) / 3;"
+   },
+   {
+    "title": "Doing more maths on toFixed",
+    "wrong": "const total = (2.5).toFixed(2) + 1;",
+    "why": "toFixed returns a string, so + 1 joins text and gives \"2.501\". Format only at the end, when printing.",
+    "fix": "const total = 2.5 + 1; console.log(total.toFixed(2));"
+   }
+  ],
+  "example": {
+   "code": "const price = 2.5;\nconst quantity = 3;\nconsole.log(`Total: ${(price * quantity).toFixed(2)}`);",
+   "output": "Total: 7.50"
+  },
+  "id": "javascript:numbers",
+  "url": "pages/student/lesson.html?lesson=numbers"
+ },
+ {
+  "language": "JavaScript",
+  "langId": "javascript",
+  "lessonId": "conditions",
+  "title": "Conditions and branches",
+  "goal": "Choose one outcome with if and else.",
+  "text": "An if statement runs a block when its condition is truthy. else handles the remaining case. Use === for strict equality and >= when the boundary itself should pass. Curly braces group statements. Test values just below, exactly at and just above a threshold. if runs its block when the condition is truthy, and else if / else handle other cases. Only the first matching branch runs, so check the strictest condition first. Use === (strict equality) and !== (strict inequality). They compare both value and type, so 5 === \"5\" is false. The loose == converts types first (5 == \"5\" is true), which hides bugs, so avoid it. Conditions do not have to be booleans. JavaScript treats 0, \"\", null, undefined and NaN as false (falsy) and everything else as true (truthy). if (name) is a common way to check that a string is not empty. The ternary operator chooses between two values in one expression: const label = score >= 50 ? \"Pass\" : \"Fail\";. Use it for short value choices, not for long logic. Always use braces { } around blocks. For many fixed values of one variable, switch is another option you will meet in real projects.",
+  "keyPoints": [
+   "Use === and !==, not == and !=.",
+   "Only the first true branch runs.",
+   "0, \"\", null, undefined and NaN are falsy.",
+   "condition ? a : b picks one of two values."
+  ],
+  "mistakes": [
+   {
+    "title": "Using = in a condition",
+    "wrong": "if (score = 100) {\n  console.log(\"Perfect\");\n}",
+    "why": "= assigns 100 to score, and 100 is truthy, so this always prints Perfect and changes score.",
+    "fix": "if (score === 100) { console.log(\"Perfect\"); }"
+   },
+   {
+    "title": "Comparing input text to a number",
+    "wrong": "const answer = input();\nif (answer === 5) { }",
+    "why": "input() returns the string \"5\", and \"5\" === 5 is false. Convert first.",
+    "fix": "const answer = Number(input()); if (answer === 5) { }"
+   }
+  ],
+  "example": {
+   "code": "const score = 70;\nif (score >= 70) {\n  console.log(\"Passed\");\n} else {\n  console.log(\"Try again\");\n}",
+   "output": "Passed"
+  },
+  "id": "javascript:conditions",
+  "url": "pages/student/lesson.html?lesson=conditions"
+ },
+ {
+  "language": "JavaScript",
+  "langId": "javascript",
+  "lessonId": "boolean-logic",
+  "title": "Boolean logic",
+  "goal": "Combine comparisons with &&, || and !.",
+  "text": "&& requires both conditions to be truthy. || accepts at least one truthy condition. ! negates truthiness. With boolean operands these operators represent logical and, or and not. More generally && and || return an operand, not always a boolean. Parentheses make combined conditions easier to read. Use strict equality when testing a specific value. && is true when both sides are true, || when at least one side is true, and ! reverses a value. ! runs first, then &&, then ||, so use parentheses when you mix them. && and || short-circuit: they stop as soon as the answer is known. In count > 0 && total / count > 5, the division only runs when count is positive. With non-boolean values, && and || return one of the operands rather than true or false. name || \"Guest\" gives name when it is truthy and \"Guest\" otherwise. This is a common way to supply a default. ?? (nullish coalescing) is similar but only falls back for null or undefined, so a real value of 0 or \"\" is kept: 0 ?? 10 is 0, while 0 || 10 is 10. Write full comparisons on each side: x === 1 || x === 2. Writing x === 1 || 2 is always truthy, because 2 on its own is truthy.",
+  "keyPoints": [
+   "&& both, || at least one, ! reverses.",
+   "Use parentheses when mixing && and ||.",
+   "value || fallback gives a default for any falsy value.",
+   "value ?? fallback only replaces null or undefined."
+  ],
+  "mistakes": [
+   {
+    "title": "Incomplete comparison",
+    "wrong": "if (day === \"Fri\" || \"Sat\") { }",
+    "why": "\"Sat\" alone is truthy, so the condition is true for every day.",
+    "fix": "if (day === \"Fri\" || day === \"Sat\") { }"
+   },
+   {
+    "title": "Using || when 0 is a valid value",
+    "wrong": "const volume = savedVolume || 50;",
+    "why": "If the saved volume is 0, || treats it as missing and uses 50. ?? keeps the 0.",
+    "fix": "const volume = savedVolume ?? 50;"
+   }
+  ],
+  "example": {
+   "code": "const adult = true;\nconst hasTicket = false;\nconsole.log(adult && hasTicket);\nconsole.log(!hasTicket);",
+   "output": "false\ntrue"
+  },
+  "id": "javascript:boolean-logic",
+  "url": "pages/student/lesson.html?lesson=boolean-logic"
+ },
+ {
+  "language": "JavaScript",
+  "langId": "javascript",
+  "lessonId": "for-loops",
+  "title": "For loops",
+  "goal": "Use a loop counter and an accumulator.",
+  "text": "A for statement has initialization, condition and update clauses. The condition is checked before each iteration. Start an accumulator before the loop. Update the same accumulator on every iteration. Use <= n to include n. For n = 0, a loop starting at one should perform no iterations. A classic for loop has three parts in its parentheses: for (let i = 0; i < 5; i++). The first runs once at the start, the second is checked before every round, and the third runs after every round. Use < n to run n times starting from 0, and <= n to include n when starting from 1. Getting this boundary wrong (an off-by-one error) is the most common loop bug. for...of visits each value of an array or each character of a string without an index: for (const letter of \"code\"). Use it whenever you do not need the position. Accumulators (let total = 0) and counters (let count = 0) are declared before the loop and updated inside it. Declare them inside the loop and they are reset every round. break stops the loop early, and continue skips to the next round. Use them sparingly; a clear condition is usually easier to read.",
+  "keyPoints": [
+   "for (start; condition; update) runs while the condition is true.",
+   "Check the boundary: < n or <= n.",
+   "for...of visits values directly.",
+   "Declare accumulators before the loop."
+  ],
+  "mistakes": [
+   {
+    "title": "Off-by-one boundary",
+    "wrong": "for (let i = 1; i < 10; i++) { console.log(i); }",
+    "why": "This prints 1 to 9. To include 10, use <= 10.",
+    "fix": "for (let i = 1; i <= 10; i++) { console.log(i); }"
+   },
+   {
+    "title": "Resetting the total inside the loop",
+    "wrong": "for (let n = 1; n <= 3; n++) {\n  let total = 0;\n  total += n;\n}",
+    "why": "total is recreated every round, and it is not even visible after the loop.",
+    "fix": "let total = 0; for (let n = 1; n <= 3; n++) { total += n; } console.log(total);"
+   }
+  ],
+  "example": {
+   "code": "let total = 0;\nfor (let n = 1; n <= 3; n += 1) {\n  total += n;\n}\nconsole.log(total);",
+   "output": "6"
+  },
+  "id": "javascript:for-loops",
+  "url": "pages/student/lesson.html?lesson=for-loops"
+ },
+ {
+  "language": "JavaScript",
+  "langId": "javascript",
+  "lessonId": "while-loops",
+  "title": "While loops",
+  "goal": "Update the loop condition to ensure termination.",
+  "text": "while repeats while its condition is truthy. The body can run zero times. A counter must change toward the stopping condition. Forgetting the update can create an infinite loop. The runner stops execution after five seconds and supports an explicit Stop action. Use while when the number of rounds depends on what happens inside the loop: keep reading until the user types stop, keep doubling until a target is reached. Every while loop needs a starting value, a condition and an update that moves towards ending the loop. Without the update, the loop never ends. while (true) with a break inside is a common pattern when the stop decision is made in the middle of the loop. do { } while (condition) runs its body at least once, because the condition is checked after the body. It suits menus and input that must be asked at least once. If the runner stops your program after five seconds, look for a missing or wrong update.",
+  "keyPoints": [
+   "Start value, condition and update are all required.",
+   "while can run zero times; do...while runs at least once.",
+   "break exits; continue skips to the next check.",
+   "Use for when the number of rounds is known."
+  ],
+  "mistakes": [
+   {
+    "title": "Missing update",
+    "wrong": "let count = 3;\nwhile (count > 0) {\n  console.log(count);\n}",
+    "why": "count never changes, so the loop never ends.",
+    "fix": "let count = 3; while (count > 0) { console.log(count); count--; }"
+   },
+   {
+    "title": "continue before the update",
+    "wrong": "let n = 0;\nwhile (n < 5) {\n  if (n === 2) continue;\n  n++;\n}",
+    "why": "When n is 2, continue skips n++, so n stays 2 forever.",
+    "fix": "let n = 0; while (n < 5) { n++; if (n === 2) continue; }"
+   }
+  ],
+  "example": {
+   "code": "let count = 3;\nwhile (count > 0) {\n  console.log(count);\n  count -= 1;\n}\nconsole.log(\"Go\");",
+   "output": "3\n2\n1\nGo"
+  },
+  "id": "javascript:while-loops",
+  "url": "pages/student/lesson.html?lesson=while-loops"
+ },
+ {
+  "language": "JavaScript",
+  "langId": "javascript",
+  "lessonId": "functions",
+  "title": "Functions and returns",
+  "goal": "Return a result separately from displaying it.",
+  "text": "A function groups reusable work and accepts parameters. Calling it supplies arguments. return sends a result back to the caller. console.log displays output and does not substitute for a return value. A function that reaches its end without returning a value returns undefined. A function packages steps under a name so you can reuse them. Parameters are the names in the definition; arguments are the values you pass when calling it. return sends a value back to the caller and ends the function immediately. A function without return gives back undefined. Printing with console.log inside a function is not the same as returning a value: a printed value cannot be used in later calculations. Arrow functions are a shorter syntax: const square = n => n * n;. With one expression after =>, the value is returned automatically. With braces, you must write return yourself. Parameters can have default values: function greet(name = \"Guest\"). If the caller leaves the argument out, the default is used. Good functions do one job, have a clear name (a verb such as calculateTotal) and return their result instead of printing it. Such functions are easy to test and reuse.",
+  "keyPoints": [
+   "return ends the function and gives back a value.",
+   "No return means undefined.",
+   "n => n * n returns automatically; with braces you need return.",
+   "Default parameters cover missing arguments."
+  ],
+  "mistakes": [
+   {
+    "title": "Printing instead of returning",
+    "wrong": "function double(n) {\n  console.log(n * 2);\n}\nconst result = double(4) + 1;",
+    "why": "double returns undefined, so result is NaN.",
+    "fix": "function double(n) { return n * 2; } const result = double(4) + 1;"
+   },
+   {
+    "title": "Braces in an arrow function without return",
+    "wrong": "const square = n => { n * n; };",
+    "why": "With braces the body is a block, so nothing is returned and square(3) is undefined.",
+    "fix": "const square = n => n * n;"
+   }
+  ],
+  "example": {
+   "code": "function double(value) {\n  return value * 2;\n}\nconsole.log(double(4));",
+   "output": "8"
+  },
+  "id": "javascript:functions",
+  "url": "pages/student/lesson.html?lesson=functions"
+ },
+ {
+  "language": "JavaScript",
+  "langId": "javascript",
+  "lessonId": "lists",
+  "title": "Arrays and indexing",
+  "goal": "Store ordered values and handle an empty array.",
+  "text": "An array stores an ordered sequence. Indexes start at zero and length gives the number of elements. push appends an element. for...of visits values without manually managing an index. Check for an empty array before using its first element. Split numeric input only after trimming and checking whether the line is empty. An array keeps values in order. Indexes start at 0, so the last item is at array.length - 1. Reading an index that does not exist gives undefined, not an error. push adds to the end and pop removes from the end. includes checks whether a value exists, and indexOf returns its position or -1. Array methods let you transform data without writing a loop: map creates a new array by changing each item, filter keeps the items that pass a test, and reduce combines all items into one value, such as a total. map and filter return new arrays and leave the original unchanged. sort, by contrast, changes the array in place, and without a compare function it sorts as text: [10, 9, 1].sort() gives [1, 10, 9]. For numbers use sort((a, b) => a - b). Use for...of when you need to visit every item and do something for each one, and map or filter when you are building a new array.",
+  "keyPoints": [
+   "Indexes start at 0; the last is length - 1.",
+   "push / pop work at the end.",
+   "map transforms, filter selects, reduce combines.",
+   "Sort numbers with (a, b) => a - b."
+  ],
+  "mistakes": [
+   {
+    "title": "Reading past the end",
+    "wrong": "const items = [\"a\", \"b\", \"c\"];\nconsole.log(items[items.length]);",
+    "why": "The last index is length - 1, so this prints undefined.",
+    "fix": "console.log(items[items.length - 1]);"
+   },
+   {
+    "title": "Sorting numbers without a compare function",
+    "wrong": "[5, 40, 100].sort();",
+    "why": "The default sort compares text, giving [100, 40, 5].",
+    "fix": "[5, 40, 100].sort((a, b) => a - b);"
+   }
+  ],
+  "example": {
+   "code": "const scores = [70, 85];\nscores.push(90);\nconsole.log(scores[0]);\nconsole.log(scores.length);",
+   "output": "70\n3"
+  },
+  "id": "javascript:lists",
+  "url": "pages/student/lesson.html?lesson=lists"
+ },
+ {
+  "language": "JavaScript",
+  "langId": "javascript",
+  "lessonId": "dictionaries",
+  "title": "Objects and properties",
+  "goal": "Keep named fields together in an object.",
+  "text": "An object groups named properties. Dot notation reads a known property; bracket notation can use a computed key. Assigning to a property updates it. A const object binding still allows property updates. Use boolean values for state rather than relying on whether a status string is nonempty. An object groups related values under named keys: { name: \"Maya\", score: 85 }. Each key and value pair is called a property. Read a property with dot notation (student.name) when you know the key while writing the code. Use bracket notation (student[key]) when the key is in a variable or contains spaces. Assigning to a property updates it or creates it: student.level = 2. Reading a missing property gives undefined. Use the in operator or optional chaining (student.address?.city) to read safely. Object.keys, Object.values and Object.entries turn an object into arrays, so you can loop over it with for...of: for (const [key, value] of Object.entries(student)). Arrays of objects are how most real data looks: a list of tasks, products or students. You will combine them with map, filter and reduce constantly.",
+  "keyPoints": [
+   "object.key for known keys; object[variable] for dynamic keys.",
+   "Missing properties are undefined.",
+   "Object.entries lets you loop over keys and values.",
+   "Real data is often an array of objects."
+  ],
+  "mistakes": [
+   {
+    "title": "Dot notation with a variable key",
+    "wrong": "const key = \"score\";\nconsole.log(student.key);",
+    "why": "student.key looks for a property literally called key, which gives undefined.",
+    "fix": "console.log(student[key]);"
+   },
+   {
+    "title": "Reading a property of undefined",
+    "wrong": "console.log(user.address.city);",
+    "why": "If user has no address, this throws TypeError: Cannot read properties of undefined.",
+    "fix": "console.log(user.address?.city);"
+   }
+  ],
+  "example": {
+   "code": "const task = { title: \"Read\", done: false };\ntask.done = true;\nconsole.log(task.title);\nconsole.log(task.done);",
+   "output": "Read\ntrue"
+  },
+  "id": "javascript:dictionaries",
+  "url": "pages/student/lesson.html?lesson=dictionaries"
+ },
+ {
+  "language": "JavaScript",
+  "langId": "javascript",
+  "lessonId": "problem-solving",
+  "title": "Build a task summary",
+  "goal": "Separate parsing, data and counting.",
+  "text": "Start with required input and output. Split the work into small operations you can explain and test. Represent tasks as objects in an array. A pure counting function should receive that array and return the number completed. Test no tasks, all unfinished, all finished and a mixed list. Passing one example does not establish correctness. Before writing code, describe the input and the output in plain words, and work out one example by hand. If you cannot solve it on paper, the code will not help yet. Split the problem into small functions that each do one thing: parse the input, calculate, format the output. Each function can be tested on its own. Choose the data shape first. A list of tasks is naturally an array of objects; a lookup by name is naturally an object (or a Map). Test the edge cases: no items, one item, all items matching, none matching, and unusual values such as negative numbers or empty text. Most bugs hide at these boundaries. Finally, read your code as if someone else wrote it. Clear names and small functions are worth more than clever one-liners.",
+  "keyPoints": [
+   "Define input, output and one example first.",
+   "One function per job.",
+   "Pick the data shape before the algorithm.",
+   "Test empty, single and boundary cases."
+  ],
+  "mistakes": [
+   {
+    "title": "Dividing by zero for an empty list",
+    "wrong": "const percent = done / tasks.length * 100;",
+    "why": "With no tasks this is 0 / 0, which is NaN, and the page shows NaN%.",
+    "fix": "const percent = tasks.length === 0 ? 0 : done / tasks.length * 100;"
+   },
+   {
+    "title": "One giant function",
+    "wrong": "function run() { /* read, calculate, format and print, 60 lines */ }",
+    "why": "A long function is hard to test and to change. Split it into parse, calculate and format steps.",
+    "fix": "const result = format(calculate(parse(input())));"
+   }
+  ],
+  "example": {
+   "code": "function countDone(tasks) {\n  return tasks.filter(task => task.done).length;\n}\nconsole.log(countDone([{ done: true }, { done: false }]));",
+   "output": "1"
+  },
+  "id": "javascript:problem-solving",
+  "url": "pages/student/lesson.html?lesson=problem-solving"
+ },
+ {
+  "language": "Java",
+  "langId": "java",
+  "lessonId": "variables",
+  "title": "Variables and types",
+  "goal": "Declare typed variables and print them.",
+  "text": "Every Java program starts from a class with a main method: public static void main(String[] args). Statements end with a semicolon. Java is statically typed: each variable has a type that is fixed when it is declared, such as int for whole numbers, double for decimals, boolean for true/false and String for text. System.out.println prints a value and moves to a new line. final makes a variable a constant that cannot be reassigned. Java code lives inside a class, and a program starts in the method public static void main(String[] args). Every example below is a complete program: save it as Main.java and run it with java Main.java. A variable declaration names a type, then the variable: int lessons = 4;. The common primitive types are int (whole numbers), double (decimals), boolean (true or false) and char (one character in single quotes). String, with a capital S, holds text in double quotes. Java is statically typed: once age is declared as int, it can only hold int values. The compiler checks this before the program runs, so a wrong type is a compile error rather than a surprise later. A local variable must be assigned before it is read. var (Java 10 and later) lets the compiler infer the type from the value, as in var city = \"Amman\";, but the type is still fixed. Mark a value that must not change with final: final int MAX_LEVEL = 6;. By convention, variables use camelCase (totalPrice), constants use UPPER_CASE and class names start with a capital letter.",
+  "keyPoints": [
+   "Programs start in public static void main(String[] args).",
+   "Primitive types: int, double, boolean, char. Text uses String.",
+   "A variable's type never changes.",
+   "final makes a value constant."
+  ],
+  "mistakes": [
+   {
+    "title": "Storing text in a number variable",
+    "wrong": "int age = \"19\";",
+    "why": "\"19\" is a String. The compiler reports: incompatible types: String cannot be converted to int.",
+    "fix": "int age = 19;"
+   },
+   {
+    "title": "Writing string instead of String",
+    "wrong": "string name = \"Maya\";",
+    "why": "Java is case-sensitive and the class is String with a capital S. string is reported as: cannot find symbol.",
+    "fix": "String name = \"Maya\";"
+   },
+   {
+    "title": "Reading a variable that has no value yet",
+    "wrong": "int total;\nSystem.out.println(total);",
+    "why": "Local variables have no default value, so the compiler reports: variable total might not have been initialized.",
+    "fix": "int total = 0; System.out.println(total);"
+   }
+  ],
+  "example": {
+   "code": "public class Main {\n    public static void main(String[] args) {\n        String name = \"Maya\";\n        int age = 19;\n        age = age + 1;\n        System.out.println(name);\n        System.out.println(age);\n    }\n}",
+   "output": "Maya\n20"
+  },
+  "id": "java:variables",
+  "url": "pages/student/lesson.html?lesson=variables"
+ },
+ {
+  "language": "Java",
+  "langId": "java",
+  "lessonId": "input-output",
+  "title": "Input and output",
+  "goal": "Read input with Scanner and format output.",
+  "text": "Scanner reads text typed by the user. Import it with import java.util.Scanner; and create it with new Scanner(System.in). nextLine() reads a whole line as a String, nextInt() reads an int and nextDouble() reads a double. Join text and values with +, or use System.out.printf with placeholders such as %d, %.2f and %s for formatted output. System.out.println prints a value and ends the line. System.out.print prints without ending the line, which suits a prompt that the user answers on the same line. Scanner reads what the user types. Import it at the top of the file with import java.util.Scanner; and create one with Scanner in = new Scanner(System.in);. Create a single Scanner and reuse it for every input. nextLine() returns the whole line as a String. nextInt() and nextDouble() read one number. If the user types something that is not a number, nextInt() throws an InputMismatchException. A classic trap: nextInt() reads the number but leaves the Enter key in the input. A nextLine() called straight after it returns an empty string. A safe approach is to read every line with nextLine() and convert it with Integer.parseInt or Double.parseDouble. To build output, join text and values with +, or use System.out.printf with placeholders: %s for text, %d for whole numbers, %.2f for a decimal with two places and %n for a new line.",
+  "keyPoints": [
+   "Scanner in = new Scanner(System.in); needs import java.util.Scanner;.",
+   "nextLine() reads a String; nextInt() and nextDouble() read numbers.",
+   "After nextInt(), a following nextLine() may return an empty line.",
+   "printf: %s text, %d whole number, %.2f two decimals, %n new line."
+  ],
+  "mistakes": [
+   {
+    "title": "Forgetting the import",
+    "wrong": "Scanner in = new Scanner(System.in);",
+    "why": "Without import java.util.Scanner; at the top of the file, the compiler reports: cannot find symbol Scanner.",
+    "fix": "import java.util.Scanner; // ... inside main: Scanner in = new Scanner(System.in);"
+   },
+   {
+    "title": "nextInt() followed by nextLine()",
+    "wrong": "int age = in.nextInt();\nString name = in.nextLine();",
+    "why": "nextInt() leaves the Enter key in the input, so nextLine() immediately returns an empty String and the name is lost.",
+    "fix": "int age = Integer.parseInt(in.nextLine()); String name = in.nextLine();"
+   },
+   {
+    "title": "Adding numbers inside a text join",
+    "wrong": "System.out.println(\"Total: \" + 2 + 3);",
+    "why": "Java works left to right: \"Total: \" + 2 is text, then + 3 adds more text, printing Total: 23.",
+    "fix": "System.out.println(\"Total: \" + (2 + 3));"
+   }
+  ],
+  "example": {
+   "code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner in = new Scanner(System.in);\n        String name = in.nextLine();\n        System.out.println(\"Hello, \" + name + \"!\");\n    }\n}",
+   "output": "Hello, Maya!"
+  },
+  "id": "java:input-output",
+  "url": "pages/student/lesson.html?lesson=input-output"
+ },
+ {
+  "language": "Java",
+  "langId": "java",
+  "lessonId": "numbers",
+  "title": "Operators and arithmetic",
+  "goal": "Calculate with integer and decimal division correctly.",
+  "text": "Java supports +, -, *, / and % (remainder). The type of the operands decides the type of the result. Dividing two int values performs integer division: 7 / 2 is 3, and the fractional part is dropped. Use a double operand, as in 7 / 2.0, to get 3.5. Compound operators such as += and ++ update a variable in place: count += 2 adds two, count++ adds one. Java's arithmetic operators are +, -, *, / and % (remainder). 17 % 5 is 2 because 17 = 3 x 5 + 2. n % 2 == 0 is the usual test for an even number. The operand types decide the result type. Two int values produce an int, so 7 / 2 is 3 and the fraction is lost. If either side is a double, the result is a double: 7 / 2.0 and (double) 7 / 2 are both 3.5. A cast converts between number types. (int) 3.9 is 3 because the decimal part is cut off, not rounded. Math.round(3.9) returns 4 (as a long), and Math.max, Math.min, Math.abs and Math.sqrt cover other common needs. Multiplication, division and remainder run before addition and subtraction. Write averages as (a + b + c) / 3.0 so the sum happens first and the division keeps its decimals. Compound operators update a variable in place: total += 5, count -= 1, count++ and count--. An int has a limited range (about plus or minus 2.1 billion); for larger whole numbers use long.",
+  "keyPoints": [
+   "int / int drops the fraction: 7 / 2 is 3.",
+   "Use a double operand to keep decimals: 7 / 2.0 is 3.5.",
+   "(int) cuts off decimals; Math.round rounds.",
+   "% returns the remainder."
+  ],
+  "mistakes": [
+   {
+    "title": "Integer division in an average",
+    "wrong": "int sum = 7;\ndouble average = sum / 2;",
+    "why": "sum / 2 is calculated with ints (3) before it is stored, so average is 3.0, not 3.5.",
+    "fix": "int sum = 7; double average = sum / 2.0;"
+   },
+   {
+    "title": "Storing a decimal in an int",
+    "wrong": "int price = 2.5;",
+    "why": "The compiler refuses: incompatible types: possible lossy conversion from double to int. Use a double, or cast on purpose if you really want the whole part.",
+    "fix": "double price = 2.5;"
+   }
+  ],
+  "example": {
+   "code": "int a = 7, b = 2;\nSystem.out.println(a / b);\nSystem.out.println(a % b);\nSystem.out.println(a / 2.0);",
+   "output": "3\n1\n3.5"
+  },
+  "id": "java:numbers",
+  "url": "pages/student/lesson.html?lesson=numbers"
+ },
+ {
+  "language": "Java",
+  "langId": "java",
+  "lessonId": "conditions",
+  "title": "Conditions and decisions",
+  "goal": "Choose a branch with if, else if and else.",
+  "text": "An if statement runs its block only when the condition in parentheses is true. Blocks are grouped with curly braces { }. Add else if for more cases and else for everything else. Comparison operators are ==, !=, <, <=, > and >=; combine conditions with && (and), || (or) and ! (not). Compare String contents with equals(), not ==: name.equals(\"Maya\"). if takes a boolean condition in parentheses and runs its block in braces only when the condition is true. The condition must really be a boolean; if (count) does not compile when count is an int. else if adds more cases and else catches everything left. Java checks from the top and runs only the first matching block, so put the strictest condition first. && (and), || (or) and ! (not) combine conditions. && and || stop as soon as the answer is known, so in (count > 0 && total / count > 5) the division never runs when count is 0. For Strings, == checks whether two variables refer to the same object in memory, not whether the text is the same. Always compare text with equals, as in name.equals(\"Maya\"), or equalsIgnoreCase when capital letters should not matter. Always write braces around a block, even for one statement. It prevents bugs when a second line is added later. Java also has switch for many fixed values, which comes in the next level.",
+  "keyPoints": [
+   "The condition must be a boolean in parentheses.",
+   "Only the first true branch runs.",
+   "&& is and, || is or, ! is not.",
+   "Compare Strings with equals, never ==."
+  ],
+  "mistakes": [
+   {
+    "title": "Comparing Strings with ==",
+    "wrong": "if (name == \"Maya\") { ... }",
+    "why": "== compares object references, so it can be false even when the text is identical (for example text read with Scanner).",
+    "fix": "if (name.equals(\"Maya\")) { ... }"
+   },
+   {
+    "title": "A semicolon after the condition",
+    "wrong": "if (score >= 50);\n{\n    System.out.println(\"Pass\");\n}",
+    "why": "The semicolon ends the if with an empty statement, so the block below runs every time.",
+    "fix": "if (score >= 50) { System.out.println(\"Pass\"); }"
+   },
+   {
+    "title": "Using = instead of ==",
+    "wrong": "if (score = 100) { ... }",
+    "why": "= assigns, and the result is an int, so the compiler reports: incompatible types: int cannot be converted to boolean.",
+    "fix": "if (score == 100) { ... }"
+   }
+  ],
+  "example": {
+   "code": "int score = 72;\nif (score >= 90) {\n    System.out.println(\"Excellent\");\n} else if (score >= 70) {\n    System.out.println(\"Passed\");\n} else {\n    System.out.println(\"Try again\");\n}",
+   "output": "Passed"
+  },
+  "id": "java:conditions",
+  "url": "pages/student/lesson.html?lesson=conditions"
+ },
+ {
+  "language": "Java",
+  "langId": "java",
+  "lessonId": "boolean-logic",
+  "title": "Boolean logic",
+  "goal": "Combine conditions with &&, || and !.",
+  "text": "&& (and) is true only when both conditions are true, || (or) is true when at least one is true, and ! (not) reverses a boolean. && and || short-circuit: Java stops as soon as the answer is known, so in (count > 0 && total / count > 5) the division never runs when count is 0. The ternary operator picks one of two values in a single expression: String label = score >= 50 ? \"Pass\" : \"Fail\";",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int age = 16;\nboolean hasTicket = true;\nSystem.out.println(age >= 12 && hasTicket);\nSystem.out.println(age < 12 || !hasTicket);\nString label = age >= 18 ? \"Adult\" : \"Minor\";\nSystem.out.println(label);",
+   "output": "true\nfalse\nMinor"
+  },
+  "id": "java:boolean-logic",
+  "url": "pages/student/lesson.html?lesson=boolean-logic"
+ },
+ {
+  "language": "Java",
+  "langId": "java",
+  "lessonId": "switch",
+  "title": "Switch statements",
+  "goal": "Choose between many fixed values with switch.",
+  "text": "switch compares one value against several case labels. It suits fixed choices such as menu options, days or grade letters. The arrow form (Java 14 and later) runs only the matching case: case 1 -> System.out.println(\"Start\");. Several labels can share one case: case 6, 7 -> .... default handles every value that no case matches. A switch expression can also produce a value: String name = switch (day) { case 1 -> \"Sun\"; default -> \"Other\"; };",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int option = 2;\nswitch (option) {\n    case 1 -> System.out.println(\"Start\");\n    case 2 -> System.out.println(\"Settings\");\n    case 3 -> System.out.println(\"Exit\");\n    default -> System.out.println(\"Unknown option\");\n}",
+   "output": "Settings"
+  },
+  "id": "java:switch",
+  "url": "pages/student/lesson.html?lesson=switch"
+ },
+ {
+  "language": "Java",
+  "langId": "java",
+  "lessonId": "for-loops",
+  "title": "For loops",
+  "goal": "Repeat work a known number of times with for.",
+  "text": "A for loop has three parts: for (int i = 0; i < 5; i++). The start runs once, the condition is checked before every round and the update runs after every round. Use < n to run n times from 0 and <= n to include n when starting from 1. Getting this boundary wrong is the most common loop bug. Declare accumulators such as int total = 0; before the loop and update them inside it.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int total = 0;\nfor (int i = 1; i <= 4; i++) {\n    total += i;\n}\nSystem.out.println(total);",
+   "output": "10"
+  },
+  "id": "java:for-loops",
+  "url": "pages/student/lesson.html?lesson=for-loops"
+ },
+ {
+  "language": "Java",
+  "langId": "java",
+  "lessonId": "while-loops",
+  "title": "While loops",
+  "goal": "Repeat until a condition changes with while and do-while.",
+  "text": "while repeats its body as long as the condition is true. It can run zero times when the condition is false from the start. Something inside the loop must move the condition towards false; otherwise the loop never ends. break exits a loop early and continue skips to the next round. do { ... } while (condition); checks the condition after the body, so the body always runs at least once.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int count = 3;\nwhile (count > 0) {\n    System.out.println(count);\n    count--;\n}\nSystem.out.println(\"Go\");",
+   "output": "3\n2\n1\nGo"
+  },
+  "id": "java:while-loops",
+  "url": "pages/student/lesson.html?lesson=while-loops"
+ },
+ {
+  "language": "Java",
+  "langId": "java",
+  "lessonId": "methods",
+  "title": "Methods",
+  "goal": "Write methods with parameters and return values.",
+  "text": "A method groups reusable steps under a name. static int square(int n) { return n * n; } declares the return type (int), the name and the parameters. return sends a value back to the caller and ends the method. A method declared void returns nothing and is used only for its effect, such as printing. Methods with the same name but different parameter lists can exist side by side (overloading), for example add(int, int) and add(double, double).",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "public class Main {\n    static int square(int n) {\n        return n * n;\n    }\n\n    public static void main(String[] args) {\n        int result = square(4) + square(2);\n        System.out.println(result);\n    }\n}",
+   "output": "20"
+  },
+  "id": "java:methods",
+  "url": "pages/student/lesson.html?lesson=methods"
+ },
+ {
+  "language": "Java",
+  "langId": "java",
+  "lessonId": "arrays",
+  "title": "Arrays",
+  "goal": "Store a fixed number of values in an array.",
+  "text": "An array holds a fixed number of values of one type: int[] scores = {70, 85, 90};. Its size cannot change after it is created. Indexes start at 0, so the last item is scores[scores.length - 1]. Reading an index outside the array throws ArrayIndexOutOfBoundsException. The enhanced for loop visits every value: for (int score : scores). Arrays.toString(scores) prints the whole array, and Arrays.sort(scores) sorts it.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int[] scores = {70, 85, 90};\nint total = 0;\nfor (int score : scores) {\n    total += score;\n}\nSystem.out.println(scores.length);\nSystem.out.println(total);",
+   "output": "3\n245"
+  },
+  "id": "java:arrays",
+  "url": "pages/student/lesson.html?lesson=arrays"
+ },
+ {
+  "language": "Java",
+  "langId": "java",
+  "lessonId": "lists",
+  "title": "ArrayList",
+  "goal": "Use ArrayList for a collection that grows and shrinks.",
+  "text": "ArrayList<String> names = new ArrayList<>(); creates a list that can grow. Import it with import java.util.ArrayList;. add appends an item, get(i) reads one, set(i, value) replaces one, remove deletes one and size() returns the number of items. Lists hold objects, so whole numbers are stored as Integer: ArrayList<Integer>. Java converts between int and Integer automatically.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "ArrayList<String> tasks = new ArrayList<>();\ntasks.add(\"Read\");\ntasks.add(\"Code\");\ntasks.add(\"Test\");\ntasks.remove(\"Code\");\nSystem.out.println(tasks.size());\nSystem.out.println(tasks.get(1));",
+   "output": "2\nTest"
+  },
+  "id": "java:lists",
+  "url": "pages/student/lesson.html?lesson=lists"
+ },
+ {
+  "language": "Java",
+  "langId": "java",
+  "lessonId": "maps",
+  "title": "HashMap",
+  "goal": "Store key-value pairs in a HashMap.",
+  "text": "A HashMap stores values by key: HashMap<String, Integer> stock = new HashMap<>();. Import it with import java.util.HashMap;. put(key, value) adds or replaces a value, get(key) reads it and returns null when the key is missing, and containsKey(key) checks whether it exists. getOrDefault(key, 0) is handy for counting: counts.put(word, counts.getOrDefault(word, 0) + 1);. A HashMap does not keep any particular order.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "HashMap<String, Integer> stock = new HashMap<>();\nstock.put(\"pens\", 12);\nstock.put(\"books\", 3);\nstock.put(\"pens\", 10);\nSystem.out.println(stock.get(\"pens\"));\nSystem.out.println(stock.getOrDefault(\"bags\", 0));",
+   "output": "10\n0"
+  },
+  "id": "java:maps",
+  "url": "pages/student/lesson.html?lesson=maps"
+ },
+ {
+  "language": "C#",
+  "langId": "csharp",
+  "lessonId": "variables",
+  "title": "Variables and types",
+  "goal": "Declare typed variables and print them.",
+  "text": "Modern C# programs can start with top-level statements: the statements in Program.cs run from top to bottom. Each statement ends with a semicolon. C# is statically typed. Common types are int, double, bool and string. var lets the compiler infer the type from the value, but the type is still fixed. Console.WriteLine prints a value followed by a new line. const declares a value that never changes. A variable in C# has a type, a name and a value: int age = 19; declares a variable called age that can only ever hold int values. The compiler checks every use, so many mistakes are caught before the program runs. The most common types are int (whole numbers), double (decimal numbers), bool (true or false), char (one character in single quotes, such as 'A') and string (text in double quotes). For money, C# also has decimal, written with an m suffix: 19.99m. A local variable must be given a value before it is read. Declaring int total; and then printing it is a compile error, not a crash at runtime. var lets the compiler work out the type from the value on the right: var city = \"Amman\"; makes city a string. The type is still fixed; you cannot later store a number in city. Use const for values that never change, such as const int MaxLevel = 6;. C# naming conventions use camelCase for local variables (totalPrice) and PascalCase for constants, methods and classes (MaxLevel).",
+  "keyPoints": [
+   "Every variable has a fixed type: int, double, bool, char, string, decimal.",
+   "A local variable must be assigned before it is used.",
+   "var infers the type, but the type is still fixed.",
+   "const values cannot be changed after they are declared."
+  ],
+  "mistakes": [
+   {
+    "title": "Storing the wrong type",
+    "wrong": "int age = \"19\";",
+    "why": "\"19\" is a string, not an int. The compiler reports error CS0029: Cannot implicitly convert type 'string' to 'int'.",
+    "fix": "int age = 19;"
+   },
+   {
+    "title": "Using a variable before giving it a value",
+    "wrong": "int total;\nConsole.WriteLine(total);",
+    "why": "C# refuses to read an unassigned local variable (error CS0165).",
+    "fix": "int total = 0; Console.WriteLine(total);"
+   },
+   {
+    "title": "Missing semicolon or wrong quotes",
+    "wrong": "string name = 'Maya'\nchar initial = \"M\";",
+    "why": "Every statement ends with ;. Strings use double quotes and a char uses single quotes around exactly one character.",
+    "fix": "string name = \"Maya\"; char initial = 'M';"
+   }
+  ],
+  "example": {
+   "code": "string name = \"Maya\";\nint age = 19;\nage = age + 1;\nConsole.WriteLine(name);\nConsole.WriteLine(age);",
+   "output": "Maya\n20"
+  },
+  "id": "csharp:variables",
+  "url": "pages/student/lesson.html?lesson=variables"
+ },
+ {
+  "language": "C#",
+  "langId": "csharp",
+  "lessonId": "input-output",
+  "title": "Input and output",
+  "goal": "Read input with Console.ReadLine and use string interpolation.",
+  "text": "Console.ReadLine() reads one line typed by the user and returns it as a string. Convert text to a number with int.Parse(text) or double.Parse(text). int.TryParse is safer because it does not throw on invalid input. String interpolation puts values inside text: $\"Hello, {name}!\". Format numbers with {price:F2} for two decimals. Console.WriteLine prints a value and moves to a new line. Console.Write prints without the new line, which is useful for a prompt that the user answers on the same line. Console.ReadLine waits until the user presses Enter and returns the typed line as a string. Even if the user types 25, you receive the text \"25\". To calculate with input, convert it: int.Parse(text) and double.Parse(text). Parse throws a FormatException when the text is not a valid number, which stops the program. int.TryParse(text, out int value) is the safe alternative. It returns true and fills value when the text is a number, and returns false instead of crashing when it is not. Real programs use it whenever the user types data. String interpolation puts values inside text: $\"Total: {total}\". You can format inside the braces: {price:F2} shows two decimal places and {count,3} pads to a width of 3.",
+  "keyPoints": [
+   "Console.Write stays on the same line; Console.WriteLine ends the line.",
+   "Console.ReadLine always returns text (a string).",
+   "int.Parse converts text but throws on bad input; int.TryParse returns false instead.",
+   "$\"...{value}...\" inserts values; {value:F2} formats decimals."
+  ],
+  "mistakes": [
+   {
+    "title": "Doing maths with the text from ReadLine",
+    "wrong": "string text = Console.ReadLine();\nint next = text + 1;",
+    "why": "text + 1 joins strings (\"19\" + 1 is \"191\") and cannot be stored in an int, so this does not compile.",
+    "fix": "int age = int.Parse(Console.ReadLine()); int next = age + 1;"
+   },
+   {
+    "title": "Forgetting the $ before an interpolated string",
+    "wrong": "Console.WriteLine(\"Hello, {name}!\");",
+    "why": "Without $ the braces are printed as they are: Hello, {name}!",
+    "fix": "Console.WriteLine($\"Hello, {name}!\");"
+   },
+   {
+    "title": "Trusting user input with Parse",
+    "wrong": "int age = int.Parse(\"twenty\");",
+    "why": "Parse throws a FormatException for text that is not a number. Use TryParse when the input comes from a user.",
+    "fix": "if (!int.TryParse(\"twenty\", out int age)) { Console.WriteLine(\"Please type a number.\"); }"
+   }
+  ],
+  "example": {
+   "code": "string name = Console.ReadLine();\nConsole.WriteLine($\"Hello, {name}!\");",
+   "output": "Hello, Maya!"
+  },
+  "id": "csharp:input-output",
+  "url": "pages/student/lesson.html?lesson=input-output"
+ },
+ {
+  "language": "C#",
+  "langId": "csharp",
+  "lessonId": "numbers",
+  "title": "Operators and arithmetic",
+  "goal": "Calculate with integer and decimal division correctly.",
+  "text": "C# supports +, -, *, / and % (remainder). The operand types decide the result type. Dividing two int values gives an int: 7 / 2 is 3. Use a double, as in 7 / 2.0, to get 3.5. Compound operators such as += and ++ update a variable in place. Math.Round and Math.Max help with common calculations. The operators +, -, *, / and % work on numbers. % returns the remainder of a division: 17 % 5 is 2. It is used to test even numbers (n % 2 == 0) and to split values such as minutes into hours. The result type follows the operand types. int with int gives int, so 7 / 2 is 3 because the fraction is dropped. If either operand is a double, the result is a double: 7 / 2.0 is 3.5, and so is (double)7 / 2. A cast converts between number types. (double)count turns an int into a double. (int)3.9 gives 3 because casting cuts off the decimal part. To round, use Math.Round(3.9), which gives 4. Multiplication, division and remainder run before addition and subtraction. Use parentheses for averages: (a + b + c) / 3.0. Shortcut operators update a variable in place: total += 5, count -= 1, count++ and count--. The Math class adds common helpers: Math.Max, Math.Min, Math.Abs, Math.Pow and Math.Sqrt.",
+  "keyPoints": [
+   "int / int drops the fraction: 7 / 2 is 3.",
+   "Make one operand a double to keep decimals.",
+   "(int) cuts off decimals; Math.Round rounds.",
+   "% gives the remainder."
+  ],
+  "mistakes": [
+   {
+    "title": "Integer division in an average",
+    "wrong": "int sum = 7;\ndouble average = sum / 2;",
+    "why": "sum / 2 is calculated with ints first (3), and only then stored in the double, so average is 3, not 3.5.",
+    "fix": "int sum = 7; double average = sum / 2.0;"
+   },
+   {
+    "title": "Expecting a cast to round",
+    "wrong": "int rounded = (int)4.7;",
+    "why": "Casting drops the decimal part, so rounded is 4. Use Math.Round when you want 5.",
+    "fix": "int rounded = (int)Math.Round(4.7);"
+   }
+  ],
+  "example": {
+   "code": "int a = 7, b = 2;\nConsole.WriteLine(a / b);\nConsole.WriteLine(a % b);\nConsole.WriteLine(a / 2.0);",
+   "output": "3\n1\n3.5"
+  },
+  "id": "csharp:numbers",
+  "url": "pages/student/lesson.html?lesson=numbers"
+ },
+ {
+  "language": "C#",
+  "langId": "csharp",
+  "lessonId": "conditions",
+  "title": "Conditions and decisions",
+  "goal": "Choose a branch with if, else if and else.",
+  "text": "if runs its block when the condition is true. Blocks use curly braces { }. Use else if for more cases and else for the rest. Combine conditions with && (and), || (or) and ! (not). In C#, == compares string contents directly: name == \"Maya\" is true when the text matches. if evaluates a bool condition in parentheses. When it is true the block in braces runs; when it is false the block is skipped. Unlike some languages, C# requires a real bool: if (count) does not compile when count is an int. else if and else extend the decision. C# checks the conditions from the top and runs only the first block whose condition is true, so put the strictest condition first. Combine conditions with && (and), || (or) and ! (not). && and || stop early: in (count > 0 && total / count > 5), the division only runs when count is greater than zero. == compares numbers, bools and string contents. For text that may differ in capital letters, use string.Equals(a, b, StringComparison.OrdinalIgnoreCase) or compare a.ToLower() with b.ToLower(). Braces are optional for a single statement, but always writing them avoids bugs when you later add a second line. For many fixed values, C# also offers switch, which you will meet in the next level.",
+  "keyPoints": [
+   "The condition must be a bool in parentheses.",
+   "Only the first true branch runs.",
+   "&& is and, || is or, ! is not.",
+   "Always use braces { } around blocks."
+  ],
+  "mistakes": [
+   {
+    "title": "Using = instead of ==",
+    "wrong": "if (score = 100) { }",
+    "why": "= assigns. The result is an int, not a bool, so the compiler reports error CS0029.",
+    "fix": "if (score == 100) { }"
+   },
+   {
+    "title": "A semicolon right after the condition",
+    "wrong": "if (score >= 50);\n{\n    Console.WriteLine(\"Pass\");\n}",
+    "why": "The ; ends the if with an empty statement, so the block below always runs. The compiler warns about a possible mistaken empty statement (CS0642).",
+    "fix": "if (score >= 50) { Console.WriteLine(\"Pass\"); }"
+   },
+   {
+    "title": "Checking a wide condition first",
+    "wrong": "if (score >= 50) { Console.WriteLine(\"Pass\"); }\nelse if (score >= 90) { Console.WriteLine(\"Excellent\"); }",
+    "why": "95 already matches the first condition, so Excellent can never be printed.",
+    "fix": "if (score >= 90) { Console.WriteLine(\"Excellent\"); } else if (score >= 50) { Console.WriteLine(\"Pass\"); }"
+   }
+  ],
+  "example": {
+   "code": "int score = 72;\nif (score >= 90)\n{\n    Console.WriteLine(\"Excellent\");\n}\nelse if (score >= 70)\n{\n    Console.WriteLine(\"Passed\");\n}\nelse\n{\n    Console.WriteLine(\"Try again\");\n}",
+   "output": "Passed"
+  },
+  "id": "csharp:conditions",
+  "url": "pages/student/lesson.html?lesson=conditions"
+ },
+ {
+  "language": "C#",
+  "langId": "csharp",
+  "lessonId": "boolean-logic",
+  "title": "Boolean logic",
+  "goal": "Combine conditions with &&, || and !.",
+  "text": "&& (and) is true only when both conditions are true, || (or) is true when at least one is true, and ! (not) reverses a bool. && and || short-circuit: C# stops as soon as the answer is known, so in (count > 0 && total / count > 5) the division never runs when count is 0. The conditional operator picks one of two values in a single expression: string label = score >= 50 ? \"Pass\" : \"Fail\";",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int age = 16;\nbool hasTicket = true;\nConsole.WriteLine(age >= 12 && hasTicket);\nConsole.WriteLine(age < 12 || !hasTicket);\nstring label = age >= 18 ? \"Adult\" : \"Minor\";\nConsole.WriteLine(label);",
+   "output": "True\nFalse\nMinor"
+  },
+  "id": "csharp:boolean-logic",
+  "url": "pages/student/lesson.html?lesson=boolean-logic"
+ },
+ {
+  "language": "C#",
+  "langId": "csharp",
+  "lessonId": "switch",
+  "title": "Switch statements and expressions",
+  "goal": "Choose between many fixed values with switch.",
+  "text": "A switch statement compares one value against several case labels. In C# every case section must end with break (or return), so execution never falls through by accident. A switch expression produces a value in one compact form: string name = day switch { 6 or 7 => \"Weekend\", _ => \"Weekday\" };. The underscore _ is the default case. Patterns make switch expressions powerful: score switch { >= 90 => \"A\", >= 80 => \"B\", _ => \"C\" } chooses by range.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int option = 2;\nswitch (option)\n{\n    case 1:\n        Console.WriteLine(\"Start\");\n        break;\n    case 2:\n        Console.WriteLine(\"Settings\");\n        break;\n    default:\n        Console.WriteLine(\"Unknown option\");\n        break;\n}",
+   "output": "Settings"
+  },
+  "id": "csharp:switch",
+  "url": "pages/student/lesson.html?lesson=switch"
+ },
+ {
+  "language": "C#",
+  "langId": "csharp",
+  "lessonId": "for-loops",
+  "title": "For and foreach loops",
+  "goal": "Repeat work a known number of times with for and foreach.",
+  "text": "A for loop has three parts: for (int i = 0; i < 5; i++). The start runs once, the condition is checked before every round and the update runs after every round. Use < n to run n times from 0 and <= n to include n when starting from 1. Getting this boundary wrong is the most common loop bug. foreach visits every item of a collection without an index: foreach (var letter in \"code\"). Declare accumulators before the loop.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int total = 0;\nfor (int i = 1; i <= 4; i++)\n{\n    total += i;\n}\nConsole.WriteLine(total);",
+   "output": "10"
+  },
+  "id": "csharp:for-loops",
+  "url": "pages/student/lesson.html?lesson=for-loops"
+ },
+ {
+  "language": "C#",
+  "langId": "csharp",
+  "lessonId": "while-loops",
+  "title": "While loops",
+  "goal": "Repeat until a condition changes with while and do-while.",
+  "text": "while repeats its body as long as the condition is true. It can run zero times when the condition is false from the start. Something inside the loop must move the condition towards false; otherwise the loop never ends. break exits a loop early and continue skips to the next round. do { ... } while (condition); checks the condition after the body, so the body always runs at least once.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int count = 3;\nwhile (count > 0)\n{\n    Console.WriteLine(count);\n    count--;\n}\nConsole.WriteLine(\"Go\");",
+   "output": "3\n2\n1\nGo"
+  },
+  "id": "csharp:while-loops",
+  "url": "pages/student/lesson.html?lesson=while-loops"
+ },
+ {
+  "language": "C#",
+  "langId": "csharp",
+  "lessonId": "methods",
+  "title": "Methods",
+  "goal": "Write methods with parameters and return values.",
+  "text": "A method groups reusable steps under a name. int Square(int n) { return n * n; } declares the return type (int), the name and the parameters. In top-level programs such local functions can be written below the code that calls them. return sends a value back to the caller and ends the method. A method declared void returns nothing and is used only for its effect, such as printing. Short methods can use expression bodies: int Square(int n) => n * n;. Parameters can have default values: string Greet(string name = \"Guest\").",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int result = Square(4) + Square(2);\nConsole.WriteLine(result);\n\nint Square(int n)\n{\n    return n * n;\n}",
+   "output": "20"
+  },
+  "id": "csharp:methods",
+  "url": "pages/student/lesson.html?lesson=methods"
+ },
+ {
+  "language": "C#",
+  "langId": "csharp",
+  "lessonId": "arrays",
+  "title": "Arrays",
+  "goal": "Store a fixed number of values in an array.",
+  "text": "An array holds a fixed number of values of one type: int[] scores = { 70, 85, 90 };. Its size cannot change after it is created. Indexes start at 0, so the last item is scores[scores.Length - 1] (or scores[^1]). Reading an index outside the array throws IndexOutOfRangeException. foreach visits every value, and Array.Sort(scores) sorts the array in place. string.Join(\", \", scores) turns it into readable text.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int[] scores = { 70, 85, 90 };\nint total = 0;\nforeach (int score in scores)\n{\n    total += score;\n}\nConsole.WriteLine(scores.Length);\nConsole.WriteLine(total);",
+   "output": "3\n245"
+  },
+  "id": "csharp:arrays",
+  "url": "pages/student/lesson.html?lesson=arrays"
+ },
+ {
+  "language": "C#",
+  "langId": "csharp",
+  "lessonId": "lists",
+  "title": "List<T>",
+  "goal": "Use List<T> for a collection that grows and shrinks.",
+  "text": "List<string> names = new List<string>(); creates a list that can grow. With the usual implicit usings in .NET 6 and later, no extra using is needed. Add appends an item, the indexer names[i] reads or replaces one, Remove deletes one, Insert puts one at a position and Count returns the number of items. Contains checks whether a value exists, and Sort sorts the list in place.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "List<string> tasks = new List<string>();\ntasks.Add(\"Read\");\ntasks.Add(\"Code\");\ntasks.Add(\"Test\");\ntasks.Remove(\"Code\");\nConsole.WriteLine(tasks.Count);\nConsole.WriteLine(tasks[1]);",
+   "output": "2\nTest"
+  },
+  "id": "csharp:lists",
+  "url": "pages/student/lesson.html?lesson=lists"
+ },
+ {
+  "language": "C#",
+  "langId": "csharp",
+  "lessonId": "dictionaries",
+  "title": "Dictionary<TKey, TValue>",
+  "goal": "Store key-value pairs in a Dictionary.",
+  "text": "A Dictionary stores values by key: var stock = new Dictionary<string, int>();. Each key appears only once. stock[key] = value adds or replaces a value. Reading stock[key] for a missing key throws KeyNotFoundException, so check with ContainsKey or use TryGetValue. GetValueOrDefault(key) returns the default (0 for int) when the key is missing, which is handy for counting.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "var stock = new Dictionary<string, int>();\nstock[\"pens\"] = 12;\nstock[\"books\"] = 3;\nstock[\"pens\"] = 10;\nConsole.WriteLine(stock[\"pens\"]);\nConsole.WriteLine(stock.GetValueOrDefault(\"bags\"));",
+   "output": "10\n0"
+  },
+  "id": "csharp:dictionaries",
+  "url": "pages/student/lesson.html?lesson=dictionaries"
+ },
+ {
+  "language": "C++",
+  "langId": "cpp",
+  "lessonId": "variables",
+  "title": "Variables and types",
+  "goal": "Declare typed variables and print them.",
+  "text": "A C++ program starts in int main(). Include <iostream> to use input and output, and end each statement with a semicolon. C++ is statically typed: int stores whole numbers, double stores decimals, bool stores true/false and std::string (from <string>) stores text. std::cout << value prints a value; std::endl or \"\\n\" ends the line. const makes a value read-only.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name = \"Maya\";\n    int age = 19;\n    age = age + 1;\n    std::cout << name << \"\\n\";\n    std::cout << age << \"\\n\";\n    return 0;\n}",
+   "output": "Maya\n20"
+  },
+  "id": "cpp:variables",
+  "url": "pages/student/lesson.html?lesson=variables"
+ },
+ {
+  "language": "C++",
+  "langId": "cpp",
+  "lessonId": "input-output",
+  "title": "Input and output",
+  "goal": "Read input with std::cin and print with std::cout.",
+  "text": "std::cin >> variable reads the next value, separated by spaces, into a variable of the right type. std::getline(std::cin, line) reads a whole line, including spaces, into a std::string. Chain several values in one statement: std::cout << \"Hello, \" << name << \"!\\n\";",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "#include <iostream>\n#include <string>\n\nint main() {\n    std::string name;\n    std::getline(std::cin, name);\n    std::cout << \"Hello, \" << name << \"!\\n\";\n}",
+   "output": "Hello, Maya!"
+  },
+  "id": "cpp:input-output",
+  "url": "pages/student/lesson.html?lesson=input-output"
+ },
+ {
+  "language": "C++",
+  "langId": "cpp",
+  "lessonId": "numbers",
+  "title": "Operators and arithmetic",
+  "goal": "Calculate with integer and decimal division correctly.",
+  "text": "C++ supports +, -, *, / and % (remainder, for integers). The operand types decide the result type. Dividing two int values performs integer division: 7 / 2 is 3. Use a double, as in 7 / 2.0, to get 3.5. Compound operators such as += and ++ update a variable in place.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int a = 7, b = 2;\nstd::cout << a / b << \"\\n\";\nstd::cout << a % b << \"\\n\";\nstd::cout << a / 2.0 << \"\\n\";",
+   "output": "3\n1\n3.5"
+  },
+  "id": "cpp:numbers",
+  "url": "pages/student/lesson.html?lesson=numbers"
+ },
+ {
+  "language": "C++",
+  "langId": "cpp",
+  "lessonId": "conditions",
+  "title": "Conditions and decisions",
+  "goal": "Choose a branch with if, else if and else.",
+  "text": "if runs its block when the condition is true. Blocks use curly braces { }. Use else if for more cases and else for the rest. Combine conditions with && (and), || (or) and ! (not). Be careful: = assigns while == compares. if (x = 5) assigns 5 and is always true, which is a common bug.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int score = 72;\nif (score >= 90) {\n    std::cout << \"Excellent\\n\";\n} else if (score >= 70) {\n    std::cout << \"Passed\\n\";\n} else {\n    std::cout << \"Try again\\n\";\n}",
+   "output": "Passed"
+  },
+  "id": "cpp:conditions",
+  "url": "pages/student/lesson.html?lesson=conditions"
+ },
+ {
+  "language": "TypeScript",
+  "langId": "typescript",
+  "lessonId": "variables",
+  "title": "Variables and type annotations",
+  "goal": "Declare variables with explicit or inferred types.",
+  "text": "TypeScript is JavaScript with static types. The compiler checks types before the code runs, then outputs plain JavaScript. Add a type after a colon: let age: number = 19. Basic types are number, string and boolean. When you assign a value directly, TypeScript usually infers the type for you. Use const for a binding that never changes and let for one that does. Assigning a value of the wrong type, such as age = \"twenty\", is a compile error.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "const name: string = \"Maya\";\nlet age: number = 19;\nage += 1;\nconsole.log(name);\nconsole.log(age);",
+   "output": "Maya\n20"
+  },
+  "id": "typescript:variables",
+  "url": "pages/student/lesson.html?lesson=variables"
+ },
+ {
+  "language": "TypeScript",
+  "langId": "typescript",
+  "lessonId": "functions",
+  "title": "Typed functions",
+  "goal": "Annotate parameters and return types.",
+  "text": "Give each parameter a type and, optionally, the return type: function add(a: number, b: number): number { return a + b; }. Calling a function with the wrong argument types or the wrong number of arguments is a compile error, which catches many bugs early. Mark a parameter optional with ?, as in greet(name?: string). A function that returns nothing has the return type void.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "function add(a: number, b: number): number {\n  return a + b;\n}\nconsole.log(add(3, 4));",
+   "output": "7"
+  },
+  "id": "typescript:functions",
+  "url": "pages/student/lesson.html?lesson=functions"
+ },
+ {
+  "language": "TypeScript",
+  "langId": "typescript",
+  "lessonId": "numbers",
+  "title": "Operators and template strings",
+  "goal": "Calculate and format results.",
+  "text": "TypeScript uses JavaScript's operators: +, -, *, / and %. There is one number type, so 7 / 2 is 3.5. Use Math.floor(7 / 2) for whole-number division. toFixed(2) formats a number with two decimals as a string. Template strings use backticks and ${}: `Total: ${price * qty}`. The + operator joins text when either side is a string.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "const price: number = 2.5;\nconst qty: number = 3;\nconsole.log(7 / 2);\nconsole.log(`Total: ${(price * qty).toFixed(2)}`);",
+   "output": "3.5\nTotal: 7.50"
+  },
+  "id": "typescript:numbers",
+  "url": "pages/student/lesson.html?lesson=numbers"
+ },
+ {
+  "language": "TypeScript",
+  "langId": "typescript",
+  "lessonId": "conditions",
+  "title": "Conditions and union types",
+  "goal": "Choose a branch and narrow a union type.",
+  "text": "if, else if and else choose a branch. Prefer === and !== because they compare without type conversion. A union type allows several types: let id: number | string. Inside if (typeof id === \"string\") TypeScript knows id is a string; this is called narrowing. Combine conditions with && (and), || (or) and ! (not).",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "const score: number = 72;\nif (score >= 90) {\n  console.log(\"Excellent\");\n} else if (score >= 70) {\n  console.log(\"Passed\");\n} else {\n  console.log(\"Try again\");\n}",
+   "output": "Passed"
+  },
+  "id": "typescript:conditions",
+  "url": "pages/student/lesson.html?lesson=conditions"
+ },
+ {
+  "language": "C",
+  "langId": "c",
+  "lessonId": "variables",
+  "title": "Variables and types",
+  "goal": "Declare typed variables and print them with printf.",
+  "text": "A C program starts in int main(void). Include <stdio.h> for input and output, and end each statement with a semicolon. Common types are int for whole numbers, double for decimals and char for a single character. Text is stored as an array of char, such as char name[] = \"Maya\". printf prints formatted text using placeholders: %d for int, %f for double, %c for char and %s for text. \\n ends the line.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "#include <stdio.h>\n\nint main(void) {\n    char name[] = \"Maya\";\n    int age = 19;\n    age = age + 1;\n    printf(\"%s\\n\", name);\n    printf(\"%d\\n\", age);\n    return 0;\n}",
+   "output": "Maya\n20"
+  },
+  "id": "c:variables",
+  "url": "pages/student/lesson.html?lesson=variables"
+ },
+ {
+  "language": "C",
+  "langId": "c",
+  "lessonId": "input-output",
+  "title": "Input with scanf",
+  "goal": "Read values with scanf and the address operator.",
+  "text": "scanf reads formatted input: scanf(\"%d\", &age) reads an int into age. The & operator passes the variable's address so scanf can store the value there. For a char array, the array name is already an address: scanf(\"%19s\", name). %s in scanf stops at the first space. Use a width such as %19s so the input cannot overflow a 20-character array.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "#include <stdio.h>\n\nint main(void) {\n    int age;\n    scanf(\"%d\", &age);\n    printf(\"Next year: %d\\n\", age + 1);\n    return 0;\n}",
+   "output": "Next year: 20"
+  },
+  "id": "c:input-output",
+  "url": "pages/student/lesson.html?lesson=input-output"
+ },
+ {
+  "language": "C",
+  "langId": "c",
+  "lessonId": "numbers",
+  "title": "Operators and arithmetic",
+  "goal": "Calculate with integer and decimal division correctly.",
+  "text": "C supports +, -, *, / and % (remainder, for integers). The operand types decide the result type. Dividing two int values performs integer division: 7 / 2 is 3. Use a double, as in 7 / 2.0, to get 3.5, and print it with %.1f or %.2f. Compound operators such as += and ++ update a variable in place.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int a = 7, b = 2;\nprintf(\"%d\\n\", a / b);\nprintf(\"%d\\n\", a % b);\nprintf(\"%.1f\\n\", a / 2.0);",
+   "output": "3\n1\n3.5"
+  },
+  "id": "c:numbers",
+  "url": "pages/student/lesson.html?lesson=numbers"
+ },
+ {
+  "language": "C",
+  "langId": "c",
+  "lessonId": "conditions",
+  "title": "Conditions and decisions",
+  "goal": "Choose a branch with if, else if and else.",
+  "text": "if runs its block when the condition is true. In C, any nonzero value counts as true and 0 counts as false. Use else if for more cases and else for the rest. Combine conditions with && (and), || (or) and ! (not). = assigns while == compares. if (x = 5) assigns 5 and is always true, a common bug.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "int score = 72;\nif (score >= 90) {\n    printf(\"Excellent\\n\");\n} else if (score >= 70) {\n    printf(\"Passed\\n\");\n} else {\n    printf(\"Try again\\n\");\n}",
+   "output": "Passed"
+  },
+  "id": "c:conditions",
+  "url": "pages/student/lesson.html?lesson=conditions"
+ },
+ {
+  "language": "PHP",
+  "langId": "php",
+  "lessonId": "variables",
+  "title": "Variables and types",
+  "goal": "Store values in $variables and print them.",
+  "text": "PHP code is written between <?php and ?>. Each statement ends with a semicolon. Variable names start with $, as in $name = \"Maya\";. PHP is dynamically typed: the value decides the type (int, float, string, bool). echo prints text. Use \"\\n\" for a new line in the command line, or <br> in a web page.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "<?php\n$name = \"Maya\";\n$age = 19;\n$age = $age + 1;\necho $name . \"\\n\";\necho $age . \"\\n\";",
+   "output": "Maya\n20"
+  },
+  "id": "php:variables",
+  "url": "pages/student/lesson.html?lesson=variables"
+ },
+ {
+  "language": "PHP",
+  "langId": "php",
+  "lessonId": "input-output",
+  "title": "Strings and output",
+  "goal": "Join and interpolate strings.",
+  "text": "The dot operator joins strings: \"Hello, \" . $name. Inside double quotes, variables are replaced by their values: \"Hello, $name!\". Single quotes print the text exactly as written. In a web page, form values arrive in $_GET or $_POST. Always escape them with htmlspecialchars before printing them in HTML.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "<?php\n$name = \"Maya\";\necho \"Hello, $name!\\n\";\necho 'Hello, $name!';",
+   "output": "Hello, Maya!\nHello, $name!"
+  },
+  "id": "php:input-output",
+  "url": "pages/student/lesson.html?lesson=input-output"
+ },
+ {
+  "language": "PHP",
+  "langId": "php",
+  "lessonId": "numbers",
+  "title": "Operators and arithmetic",
+  "goal": "Calculate and format numbers.",
+  "text": "PHP supports +, -, *, / and % (remainder). ** raises to a power. / always gives the exact result: 7 / 2 is 3.5. Use intdiv(7, 2) for whole-number division, which gives 3. number_format($value, 2) formats a number with two decimals. Compound operators such as += and ++ also work.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "<?php\necho 7 / 2 . \"\\n\";\necho intdiv(7, 2) . \"\\n\";\necho 7 % 2 . \"\\n\";\necho number_format(2.5 * 3, 2);",
+   "output": "3.5\n3\n1\n7.50"
+  },
+  "id": "php:numbers",
+  "url": "pages/student/lesson.html?lesson=numbers"
+ },
+ {
+  "language": "PHP",
+  "langId": "php",
+  "lessonId": "conditions",
+  "title": "Conditions and decisions",
+  "goal": "Choose a branch with if, elseif and else.",
+  "text": "if runs its block when the condition is true. PHP writes the middle case as elseif. == compares values after type conversion, while === also requires the same type. Prefer === to avoid surprises: \"5\" == 5 is true but \"5\" === 5 is false. Combine conditions with && (and), || (or) and ! (not).",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "<?php\n$score = 72;\nif ($score >= 90) {\n    echo \"Excellent\";\n} elseif ($score >= 70) {\n    echo \"Passed\";\n} else {\n    echo \"Try again\";\n}",
+   "output": "Passed"
+  },
+  "id": "php:conditions",
+  "url": "pages/student/lesson.html?lesson=conditions"
+ },
+ {
+  "language": "Ruby",
+  "langId": "ruby",
+  "lessonId": "variables",
+  "title": "Variables and values",
+  "goal": "Store values and print them with puts.",
+  "text": "Ruby needs no type declarations or semicolons: name = \"Maya\" creates a variable. Everything in Ruby is an object, including numbers. Common values are Integer, Float, String, true/false and nil (no value). puts prints a value followed by a new line; print does not add a new line.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "name = \"Maya\"\nage = 19\nage += 1\nputs name\nputs age",
+   "output": "Maya\n20"
+  },
+  "id": "ruby:variables",
+  "url": "pages/student/lesson.html?lesson=variables"
+ },
+ {
+  "language": "Ruby",
+  "langId": "ruby",
+  "lessonId": "input-output",
+  "title": "Input and interpolation",
+  "goal": "Read a line with gets and insert values into text.",
+  "text": "gets reads one line typed by the user, including the newline at the end. gets.chomp removes that newline. Convert text to numbers with to_i (Integer) or to_f (Float): gets.chomp.to_i. Interpolation puts values inside double-quoted strings: \"Hello, #{name}!\".",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "name = gets.chomp\nputs \"Hello, #{name}!\"",
+   "output": "Hello, Maya!"
+  },
+  "id": "ruby:input-output",
+  "url": "pages/student/lesson.html?lesson=input-output"
+ },
+ {
+  "language": "Ruby",
+  "langId": "ruby",
+  "lessonId": "numbers",
+  "title": "Operators and arithmetic",
+  "goal": "Calculate with Integer and Float division correctly.",
+  "text": "Ruby supports +, -, *, / and % (remainder), plus ** for powers. Dividing two Integers gives an Integer: 7 / 2 is 3. Use a Float, as in 7 / 2.0 or 7.fdiv(2), to get 3.5. round(2) rounds a Float to two decimals; format(\"%.2f\", value) returns a formatted string.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "puts 7 / 2\nputs 7 % 2\nputs 7 / 2.0\nputs format(\"%.2f\", 2.5 * 3)",
+   "output": "3\n1\n3.5\n7.50"
+  },
+  "id": "ruby:numbers",
+  "url": "pages/student/lesson.html?lesson=numbers"
+ },
+ {
+  "language": "Ruby",
+  "langId": "ruby",
+  "lessonId": "conditions",
+  "title": "Conditions and decisions",
+  "goal": "Choose a branch with if, elsif and else.",
+  "text": "if runs its block when the condition is true and the block ends with end. The middle case is written elsif. Only false and nil are falsy in Ruby; 0 and empty strings count as true. Combine conditions with && (and), || (or) and ! (not). A short check can be written after a statement: puts \"Passed\" if score >= 70.",
+  "keyPoints": [],
+  "mistakes": [],
+  "example": {
+   "code": "score = 72\nif score >= 90\n  puts \"Excellent\"\nelsif score >= 70\n  puts \"Passed\"\nelse\n  puts \"Try again\"\nend",
+   "output": "Passed"
+  },
+  "id": "ruby:conditions",
+  "url": "pages/student/lesson.html?lesson=conditions"
+ }
+]

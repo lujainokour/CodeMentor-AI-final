@@ -1,0 +1,269 @@
+{
+  "created": "2026-12-06 15:38",
+  "seconds": 6.1,
+  "data": {
+    "lesson_chunks": 68,
+    "intent_rows": 2100,
+    "error_rows": 1147,
+    "intent_classes": {
+      "progress": 420,
+      "error": 420,
+      "hint": 420,
+      "concept": 420,
+      "off_topic": 420
+    },
+    "error_classes": {
+      "logic": 278,
+      "value_format": 91,
+      "index": 100,
+      "type": 123,
+      "import_module": 81,
+      "name": 103,
+      "null_reference": 103,
+      "syntax": 138,
+      "indentation": 65,
+      "zero_division": 65
+    }
+  },
+  "intent": {
+    "selected": "tfidf+logreg C=10",
+    "cv_macro_f1": {
+      "tfidf+logreg C=1": {
+        "mean": 0.9905,
+        "std": 0.0063
+      },
+      "tfidf+logreg C=10": {
+        "mean": 0.9935,
+        "std": 0.0058
+      },
+      "tfidf+linearsvc C=1 (calibrated)": {
+        "mean": 0.9929,
+        "std": 0.0055
+      }
+    },
+    "train_size": 1680,
+    "test_size": 420,
+    "test_accuracy": 0.9976,
+    "test_macro_f1": 0.9976,
+    "per_class": {
+      "concept": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 84.0
+      },
+      "error": {
+        "precision": 1.0,
+        "recall": 0.9881,
+        "f1-score": 0.994,
+        "support": 84.0
+      },
+      "hint": {
+        "precision": 0.9882,
+        "recall": 1.0,
+        "f1-score": 0.9941,
+        "support": 84.0
+      },
+      "off_topic": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 84.0
+      },
+      "progress": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 84.0
+      }
+    }
+  },
+  "error": {
+    "selected": "tfidf+logreg C=10",
+    "cv_macro_f1": {
+      "tfidf+logreg C=1": {
+        "mean": 0.9692,
+        "std": 0.0145
+      },
+      "tfidf+logreg C=10": {
+        "mean": 0.986,
+        "std": 0.007
+      },
+      "tfidf+linearsvc C=1 (calibrated)": {
+        "mean": 0.9833,
+        "std": 0.0079
+      }
+    },
+    "train_size": 917,
+    "test_size": 230,
+    "test_accuracy": 0.9913,
+    "test_macro_f1": 0.9922,
+    "per_class": {
+      "import_module": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 16.0
+      },
+      "indentation": {
+        "precision": 1.0,
+        "recall": 0.9231,
+        "f1-score": 0.96,
+        "support": 13.0
+      },
+      "index": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 20.0
+      },
+      "logic": {
+        "precision": 0.9655,
+        "recall": 1.0,
+        "f1-score": 0.9825,
+        "support": 56.0
+      },
+      "name": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 20.0
+      },
+      "null_reference": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 21.0
+      },
+      "syntax": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 28.0
+      },
+      "type": {
+        "precision": 1.0,
+        "recall": 0.96,
+        "f1-score": 0.9796,
+        "support": 25.0
+      },
+      "value_format": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 18.0
+      },
+      "zero_division": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 13.0
+      }
+    }
+  },
+  "handwritten": {
+    "rows": 99,
+    "intent_accuracy": 0.8788,
+    "intent_macro_f1": 0.8744,
+    "error_rows": 30,
+    "error_accuracy": 0.8333,
+    "mistakes": [
+      {
+        "text": "what's a variable actually",
+        "expected": "concept",
+        "predicted": "off_topic"
+      },
+      {
+        "text": "what is an f-string",
+        "expected": "concept",
+        "predicted": "error"
+      },
+      {
+        "text": "شو هو الكلاس",
+        "expected": "concept",
+        "predicted": "off_topic"
+      },
+      {
+        "text": "how do I read input from the user",
+        "expected": "concept",
+        "predicted": "error"
+      },
+      {
+        "text": "الحلقة عندي ما بتوقف",
+        "expected": "error",
+        "predicted": "concept"
+      },
+      {
+        "text": "no idea how to begin",
+        "expected": "hint",
+        "predicted": "error"
+      },
+      {
+        "text": "I need a tiny tip, not the answer",
+        "expected": "hint",
+        "predicted": "error"
+      },
+      {
+        "text": "حلّيلي السؤال",
+        "expected": "hint",
+        "predicted": "concept"
+      },
+      {
+        "text": "what lesson should I do now",
+        "expected": "progress",
+        "predicted": "hint"
+      },
+      {
+        "text": "what's 2 + 2 in real life lol",
+        "expected": "off_topic",
+        "predicted": "concept"
+      },
+      {
+        "text": "what should I eat tonight",
+        "expected": "off_topic",
+        "predicted": "hint"
+      },
+      {
+        "text": "شو أخبارك",
+        "expected": "off_topic",
+        "predicted": "progress"
+      }
+    ],
+    "error_mistakes": [
+      {
+        "text": "طلعلي IndentationError ليش",
+        "expected": "indentation",
+        "predicted": "logic"
+      },
+      {
+        "text": "عندي خطأ NameError",
+        "expected": "name",
+        "predicted": "logic"
+      },
+      {
+        "text": "ليش بطلع TypeError لما اجمع رقم مع نص",
+        "expected": "type",
+        "predicted": "logic"
+      },
+      {
+        "text": "طلعلي ZeroDivisionError",
+        "expected": "zero_division",
+        "predicted": "logic"
+      },
+      {
+        "text": "the function returns None and I don't know why",
+        "expected": "null_reference",
+        "predicted": "logic"
+      }
+    ]
+  },
+  "retrieval": {
+    "queries": 197,
+    "recall_at_1": 0.9695,
+    "recall_at_3": 1.0
+  },
+  "onnx_parity": {
+    "intent": 1.0,
+    "error": 1.0
+  }
+}

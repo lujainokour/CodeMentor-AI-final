@@ -1,0 +1,1361 @@
+text,error_type
+طلعلي هاد الخطأ TypeError: 'int' object is not callable,type
+ما فهمت هاد الخطأ ModuleNotFoundError: No module named 'request',import_module
+"شو يعني Exception in thread ""main"" java.lang.NullPointerException",null_reference
+got this error: SyntaxError: unterminated string literal,syntax
+"got this error: Exception in thread ""main"" java.lang.NullPointerException",null_reference
+got this error: error CS1002: ; expected,syntax
+شو يعني SyntaxError,syntax
+عندي ايرور TypeError: Cannot read properties of null (reading 'value'),null_reference
+my code fails: Parse throws a FormatException for text that is not a number. Use TryParse when the input comes from a user.,logic
+it only prints the last item what am i doing wrong,logic
+help: parseInt returns NaN,value_format
+الكود بطلع IndexError: list index out of range شو الحل,index
+"كيف اصلح TypeError: list indices must be integers or slices, not str",type
+ليش بطلعلي System.ArgumentOutOfRangeException: Index was out of range,index
+ليش بطلعلي ImportError: cannot import name 'sqrt' from 'math',import_module
+TypeError: unsupported operand type(s) for +: 'int' and 'str' what am i doing wrong,type
+the while loop does not end,logic
+got this error: UnboundLocalError: local variable 'count' referenced before assignment,name
+ما فهمت هاد الخطأ java.util.InputMismatchException,value_format
+error IndentationError: expected an indented block after 'if' statement on line 3 in Java,indentation
+شو يعني TypeError: 'str' object does not support item assignment,type
+ما فهمت هاد الخطأ ValueError: invalid literal for int() with base 10: 'abc',value_format
+dot notation with a variable key javascript,logic
+الكود بطلع java.lang.ArithmeticException شو الحل,zero_division
+شو يعني java.lang.ArithmeticException: / by zero,zero_division
+missing semicolon or wrong quotes c#,logic
+الكود بطلع Uncaught ReferenceError: x is not defined شو الحل,name
+missing parentheses in an average javascript,logic
+"Traceback (most recent call last): File ""main.py"", line 28, in <module> error CS0103: The name 'total' does not exist in the current context",name
+ما فهمت هاد الخطأ ModuleNotFoundError,import_module
+الكود بطلع the if statement always goes to else شو الحل,logic
+طلعلي هاد الخطأ ValueError: invalid literal for int() with base 10: 'abc',value_format
+كيف اصلح AttributeError,null_reference
+كيف اصلح System.DivideByZeroException,zero_division
+what does SyntaxError: expected ':' mean,syntax
+ما فهمت هاد الخطأ IndentationError: unexpected indent,indentation
+"what does TypeError: list indices must be integers or slices, not str mean",type
+how do i fix Uncaught SyntaxError: Unexpected end of input,syntax
+i get it prints the wrong number,logic
+error,type
+got this error: System.ArgumentOutOfRangeException: Index was out of range,index
+i get java.lang.ArithmeticException: / by zero,zero_division
+شو يعني TypeError: Assignment to constant variable.,type
+got this error: error CS0246: The type or namespace name 'Studnet' could not be found,name
+i get Error,import_module
+continue before the update javascript,logic
+i get error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive,import_module
+error System.IndexOutOfRangeException: Index was outside the bounds of the array. in C++,index
+error IndexError: pop from empty list in Ruby,index
+error,name
+System.FormatException: Input string was not in a correct format. what am i doing wrong,value_format
+System.ArgumentOutOfRangeException: Index was out of range ساعدني,index
+ليش البرنامج ما بوقف,logic
+كيف اصلح TypeError,null_reference
+الكود بطلع IndentationError: expected an indented block after 'for' statement شو الحل,indentation
+how do i fix TabError,indentation
+ValueError: invalid literal for int() with base 10: '',value_format
+how do i fix System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.,index
+help: IndexError: string index out of range,index
+ما فهمت هاد الخطأ IndentationError: expected an indented block after function definition,indentation
+"الكود بطلع Parse error: syntax error, unexpected end of file شو الحل",syntax
+"my code fails: The default sort compares text, giving [100, 40, 5].",logic
+got this error: NameError: name 'total' is not defined,name
+"i get Exception in thread ""main"" java.lang.NullPointerException",null_reference
+طلعلي هاد الخطأ NameError: name 'pritn' is not defined,name
+TypeError: undefined is not an object,null_reference
+ليش البرنامج علق,logic
+"my code fails: age is a string, so adding the number 1 raises a TypeError.",type
+شو يعني System.IndexOutOfRangeException,index
+how do i fix it only prints the last item,logic
+what does System.DivideByZeroException: Attempted to divide by zero. mean,zero_division
+ليش بطلعلي IndentationError: expected an indented block after 'for' statement,indentation
+my code says error: bad operand types for binary operator,type
+nextint() followed by nextline() java,logic
+how do i fix SyntaxError,syntax
+what does my function returns None mean,null_reference
+i get NameError: name 'Score' is not defined. Did you mean: 'score'?,name
+طلعلي هاد الخطأ error CS0103: The name 'total' does not exist in the current context,name
+"Traceback (most recent call last): File ""main.py"", line 6, in <module> error: class, interface, or enum expected",syntax
+why do i get java.lang.ArithmeticException: / by zero,zero_division
+i get KeyError: 'name',index
+i get error CS0103: The name 'total' does not exist in the current context,name
+ما فهمت هاد الخطأ ReferenceError: count is not defined,name
+got this error: KeyError: 'name',index
+طلعلي هاد الخطأ expected ';' before '}' token,syntax
+my code fails: int() cannot read text with a decimal point and raises ValueError. Use float() for decimals.,value_format
+"my code fails: The last index is length - 1, so this prints undefined.",index
+الكود بطلع System.DivideByZeroException: Attempted to divide by zero. شو الحل,zero_division
+ما فهمت هاد الخطأ ValueError: invalid literal for int() with base 10: '',value_format
+ما فهمت هاد الخطأ System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.,index
+ليش بطلعلي the output is wrong but there is no error,logic
+error System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary. in Python,index
+طلعلي هاد الخطأ error,name
+طلعلي هاد الخطأ ModuleNotFoundError: No module named 'request',import_module
+help: IndentationError,indentation
+SyntaxError: Unexpected token '}' ساعدني,syntax
+Uncaught SyntaxError: Unexpected end of input what am i doing wrong,syntax
+i get Uncaught SyntaxError: Unexpected end of input,syntax
+why do i get IndentationError: unexpected indent,indentation
+"my code fails: = assigns a value and is not allowed in a condition, so Python raises a SyntaxError. Use == to compare.",syntax
+ZeroDivisionError: division by zero on line 12,zero_division
+"Traceback (most recent call last): File ""main.py"", line 35, in <module> java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0",index
+TypeError: unsupported operand type(s) for +: 'int' and 'str' ساعدني,type
+"my code fails: If the saved volume is 0, || treats it as missing and uses 50. ?? keeps the 0.",logic
+help: java.util.InputMismatchException,value_format
+"ليش بطلعلي ValueError: not enough values to unpack (expected 2, got 1)",value_format
+help: Error: Cannot find module 'express',import_module
+the function returns undefined,null_reference
+error error CS0234: The type or namespace name 'Linq' does not exist in the namespace 'System' in C++,import_module
+why do i get KeyError,index
+using || when 0 is a valid value javascript,logic
+عندي ايرور TypeError: object of type 'int' has no len(),type
+my code says infinite loop,logic
+my code fails: ${ } only works inside backticks. With quotes it is printed literally.,logic
+what does my loop never stops mean,logic
+ليش بطلعلي ValueError,value_format
+error: bad operand types for binary operator,type
+my code says the result is off by one,logic
+error ValueError: could not convert string to float: '' in PHP,value_format
+IndexError: list index out of range what am i doing wrong,index
+طلعلي هاد الخطأ TypeError: Cannot read properties of undefined (reading 'length'),null_reference
+got this error: TypeError: Cannot read properties of undefined (reading 'length'),null_reference
+got this error: error: ';' expected,syntax
+missing parentheses in an average python,logic
+help: System.FormatException,value_format
+forgetting the f in an f-string python,logic
+error: incompatible types: String cannot be converted to int ساعدني,type
+trusting user input with parse c#,logic
+ما فهمت هاد الخطأ ValueError: too many values to unpack,value_format
+System.IndexOutOfRangeException,index
+my code says ValueError: invalid literal for int() with base 10: '',value_format
+كيف اصلح TypeError: object of type 'int' has no len(),type
+i get java.lang.NullPointerException,null_reference
+the condition is never true on line 11,logic
+help: TypeError,type
+what does error mean,name
+help: fatal error: iostream.h: No such file or directory,import_module
+it only prints the last item on line 4,logic
+ليش بطلعلي ModuleNotFoundError,import_module
+my code says the if statement always goes to else,logic
+help: IndexError,index
+عندي ايرور error CS0029: Cannot implicitly convert type 'string' to 'int',type
+how do i fix IndexError: string index out of range,index
+ليش بطلعلي IndexError,index
+ValueError: too many values to unpack ساعدني,value_format
+error error: bad operand types for binary operator in TypeScript,type
+ReferenceError: count is not defined ساعدني,name
+got this error: ZeroDivisionError,zero_division
+البرنامج علق,logic
+"Traceback (most recent call last): File ""main.py"", line 21, in <module> TypeError: object of type 'int' has no len()",type
+i get the loop runs one time too many,logic
+error error: cannot find symbol in C,name
+my code fails: This throws TypeError: Assignment to constant variable. Use let when the value must change.,type
+ما فهمت هاد الخطأ TypeError: unsupported operand type(s) for +: 'int' and 'str',type
+طلعلي هاد الخطأ SyntaxError,syntax
+اللوب بلف مره زياده شو المشكله,logic
+"Traceback (most recent call last): File ""main.py"", line 26, in <module> the loop runs one time too many",logic
+reassigning a const javascript,logic
+System.NullReferenceException: Object reference not set to an instance of an object. what am i doing wrong,null_reference
+طلعلي هاد الخطأ ModuleNotFoundError,import_module
+عندي ايرور error,syntax
+error the output is wrong but there is no error in C,logic
+"TypeError: can only concatenate str (not ""int"") to str on line 3",type
+how do i fix error CS1002: ; expected,syntax
+error the condition is never true in JavaScript,logic
+"Traceback (most recent call last): File ""main.py"", line 6, in <module> IndentationError: expected an indented block after function definition",indentation
+TypeError: 'str' object does not support item assignment on line 30,type
+why do i get error: incompatible types: String cannot be converted to int,type
+i get IndentationError: expected an indented block after 'if' statement on line 3,indentation
+help: KeyError,index
+my code says System.DivideByZeroException,zero_division
+doing maths with the text from readline c#,logic
+"Traceback (most recent call last): File ""main.py"", line 16, in <module> NameError: name 'Score' is not defined. Did you mean: 'score'?",name
+كيف اصلح IndentationError: unindent does not match any outer indentation level,indentation
+"Traceback (most recent call last): File ""main.py"", line 2, in <module> SyntaxError: Unexpected token '}'",syntax
+expecting int() to round python,logic
+how do i fix TypeError: undefined is not an object,null_reference
+error NameError: name 'pritn' is not defined in PHP,name
+help: ImportError,import_module
+got this error: TypeError,type
+طلعلي هاد الخطأ System.NullReferenceException,null_reference
+طلعلي هاد الخطأ java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5,index
+my code says Error,import_module
+ModuleNotFoundError: No module named 'numpy' on line 32,import_module
+java.util.InputMismatchException on line 25,value_format
+help: System.ArgumentOutOfRangeException: Index was out of range,index
+why do i get error,name
+كيف اصلح the program runs forever,logic
+how do i fix ModuleNotFoundError,import_module
+"error TypeError: list indices must be integers or slices, not str in TypeScript",type
+why do i get error CS1503: Argument 1: cannot convert from 'int' to 'string',type
+help: SyntaxError,syntax
+SyntaxError: invalid character,syntax
+the loop runs one time too many ساعدني,logic
+how do i fix expected ';' before '}' token,syntax
+طلعلي هاد الخطأ IndentationError,indentation
+why do i get java.lang.IndexOutOfBoundsException,index
+how do i fix TypeError: object of type 'int' has no len(),type
+System.ArgumentOutOfRangeException: Index was out of range,index
+عندي ايرور TypeError: 'int' object is not callable,type
+TypeError: missing 1 required positional argument: 'name' ساعدني,type
+كيف اصلح the result is NaN after dividing by count,zero_division
+help: error CS1513: } expected,syntax
+what does ReferenceError: count is not defined mean,name
+storing text in a number variable java,logic
+"help: java.lang.NumberFormatException: For input string: ""12a""",value_format
+java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5 ساعدني,index
+"شو يعني TypeError: can only concatenate str (not ""int"") to str",type
+error TypeError: x.map is not a function in C#,type
+my code fails: Every statement ends with ;. Strings use double quotes and a char uses single quotes around exactly one character.,logic
+TypeError: Assignment to constant variable.,type
+my code says IndentationError: unindent does not match any outer indentation level,indentation
+عندي ايرور the output is wrong but there is no error,logic
+how do i fix ZeroDivisionError: float division by zero,zero_division
+ما فهمت هاد الخطأ parseInt returns NaN,value_format
+what does the if statement always goes to else mean,logic
+error CS1002: ; expected what am i doing wrong,syntax
+help: ReferenceError: Cannot access 'value' before initialization,name
+i get error CS0234: The type or namespace name 'Linq' does not exist in the namespace 'System',import_module
+error ZeroDivisionError: integer division or modulo by zero in C,zero_division
+كيف اصلح my code prints nothing,logic
+dividing by zero for an empty list javascript,logic
+got this error: it prints the wrong number,logic
+my code says error CS1513: } expected,syntax
+TypeError: object of type 'int' has no len() what am i doing wrong,type
+IndentationError ساعدني,indentation
+i get TypeError: 'int' object is not callable,type
+error System.DivideByZeroException: Attempted to divide by zero. in C++,zero_division
+IndentationError: unexpected indent on line 17,indentation
+"Traceback (most recent call last): File ""main.py"", line 13, in <module> error CS0246: The type or namespace name 'Studnet' could not be found",name
+KeyError,index
+اللوب بلف مره زياده,logic
+كيف اصلح java.util.InputMismatchException,value_format
+error error CS1513: } expected in C,syntax
+the if statement always goes to else on line 14,logic
+error: cannot find symbol on line 39,name
+عندي ايرور ValueError: invalid literal for int() with base 10: '',value_format
+my code says TypeError: Cannot read properties of null (reading 'value'),null_reference
+"how do i fix TypeError: can only concatenate str (not ""int"") to str",type
+my code says the output is wrong but there is no error,logic
+got this error: TabError: inconsistent use of tabs and spaces in indentation,indentation
+TypeError: x.map is not a function what am i doing wrong,type
+النتيجه غلط بس ما في ايرور شو المشكله,logic
+help: TypeError: missing 1 required positional argument: 'name',type
+شو يعني ValueError,value_format
+TypeError: 'int' object is not callable on line 18,type
+"Traceback (most recent call last): File ""main.py"", line 9, in <module> Parse error: syntax error, unexpected end of file",syntax
+why do i get ValueError: math domain error,value_format
+"Traceback (most recent call last): File ""main.py"", line 23, in <module> the if statement always goes to else",logic
+why do i get IndexError: string index out of range,index
+TypeError: 'NoneType' object is not subscriptable,null_reference
+why do i get error CS0103: The name 'total' does not exist in the current context,name
+writing true instead of true python,logic
+Error: Cannot find module 'express',import_module
+what does ModuleNotFoundError: No module named 'numpy' mean,import_module
+my code says the result is NaN after dividing by count,zero_division
+help: ImportError: cannot import name 'sqrt' from 'math',import_module
+كيف اصلح TypeError: 'NoneType' object is not iterable,null_reference
+بطبع اخر عنصر بس,logic
+what does parseInt returns NaN mean,value_format
+الكود بطلع System.IndexOutOfRangeException: Index was outside the bounds of the array. شو الحل,index
+got this error: SyntaxError: Unexpected token '}',syntax
+طلعلي هاد الخطأ TypeError: Cannot read properties of null (reading 'value'),null_reference
+using = instead of == c#,logic
+converting decimal text with int() python,logic
+i get java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5,index
+ZeroDivisionError: division by zero what am i doing wrong,zero_division
+how do i fix SyntaxError: unterminated string literal,syntax
+الكود بطلع TypeError: 'int' object is not callable شو الحل,type
+error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive ساعدني,import_module
+got this error: IndentationError,indentation
+ليش بطلعلي TypeError: object of type 'int' has no len(),type
+how do i fix ValueError: invalid literal for int() with base 10: '',value_format
+شو يعني java.lang.NumberFormatException,value_format
+طلعلي هاد الخطأ IndentationError: expected an indented block after 'if' statement on line 3,indentation
+my code says expected ';' before '}' token,syntax
+عندي ايرور error CS0234: The type or namespace name 'Linq' does not exist in the namespace 'System',import_module
+المجموع دايما صفر,logic
+how do i fix IndentationError: expected an indented block after 'for' statement,indentation
+كيف اصلح the average prints Infinity,zero_division
+"my code fails: Both values are strings, so + joins them and prints 105.",logic
+كيف اصلح the result is off by one,logic
+الكود بطلع ModuleNotFoundError شو الحل,import_module
+forgetting the import java,logic
+"Traceback (most recent call last): File ""main.py"", line 31, in <module> my code prints nothing",logic
+what does java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5 mean,index
+help: TypeError: 'NoneType' object is not subscriptable,null_reference
+الكود بطلع KeyError شو الحل,index
+الكود بطلع TypeError شو الحل,type
+got this error: System.ArgumentOutOfRangeException,index
+عندي ايرور java.lang.IndexOutOfBoundsException,index
+how do i fix ImportError: cannot import name 'sqrt' from 'math',import_module
+الكود بطلع error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive شو الحل,import_module
+"my code fails: Because print is indented, it runs on every round and shows 1, 3, 6. Un-indent it to print only the final total.",indentation
+"my code fails: = assigns. The result is an int, not a bool, so the compiler reports error CS0029.",type
+got this error: AttributeError: 'NoneType' object has no attribute 'append',null_reference
+"why do i get TypeError: can only concatenate str (not ""int"") to str",type
+شو يعني fatal error: iostream.h: No such file or directory,import_module
+my code fails: Python's boolean values are True and False with a capital letter. Lowercase true is treated as an unknown variable name (NameError).,name
+why do i get NameError: name 'total' is not defined,name
+help: IndexError: pop from empty list,index
+ليش بطلعلي UnboundLocalError,name
+شو يعني SyntaxError: invalid character,syntax
+i get TypeError: unsupported operand type(s) for +: 'int' and 'str',type
+كيف اصلح error: incompatible types: String cannot be converted to int,type
+using = instead of == java,logic
+"my code fails: ""19"" is a String. The compiler reports: incompatible types: String cannot be converted to int.",logic
+شو يعني ZeroDivisionError,zero_division
+"Traceback (most recent call last): File ""main.py"", line 11, in <module> ValueError: not enough values to unpack (expected 2, got 1)",value_format
+عندي ايرور error: cannot find symbol symbol: variable total,name
+ما فهمت هاد الخطأ the loop runs one time too many,logic
+why do i get NameError: name 'pritn' is not defined,name
+my code fails: The if line needs a colon and its block must be indented. Python reports a SyntaxError or IndentationError.,syntax
+طلعلي هاد الخطأ TypeError,type
+"my code fails: = assigns 100 to score, and 100 is truthy, so this always prints Perfect and changes score.",logic
+"الكود بطلع error: class, interface, or enum expected شو الحل",syntax
+my code says java.lang.NullPointerException,null_reference
+adding numbers inside a text join java,logic
+what does error: package java.utils does not exist mean,import_module
+what does UnboundLocalError: local variable 'count' referenced before assignment mean,name
+ValueError ساعدني,value_format
+java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0 on line 31,index
+"Traceback (most recent call last): File ""main.py"", line 22, in <module> java.lang.NullPointerException",null_reference
+why do i get ReferenceError,name
+got this error: System.Collections.Generic.KeyNotFoundException,index
+"my code says java.lang.StringIndexOutOfBoundsException: index 3, length 3",index
+IndentationError: expected an indented block after function definition on line 2,indentation
+what does System.ArgumentOutOfRangeException: Index was out of range mean,index
+my code says java.lang.StringIndexOutOfBoundsException,index
+شو يعني ImportError,import_module
+"Traceback (most recent call last): File ""main.py"", line 3, in <module> ReferenceError: Cannot access 'value' before initialization",name
+why do i get ZeroDivisionError,zero_division
+"my code fails: count never changes, so the loop never ends.",logic
+i get SyntaxError: invalid character,syntax
+how do i fix error: cannot find symbol,name
+what does the result is NaN after dividing by count mean,zero_division
+"why do i get TypeError: list indices must be integers or slices, not str",type
+AttributeError: 'NoneType' object has no attribute 'append' what am i doing wrong,null_reference
+NameError: name 'Score' is not defined. Did you mean: 'score'? ساعدني,name
+help: java.lang.NullPointerException,null_reference
+IndexError: pop from empty list ساعدني,index
+كيف اصلح error,import_module
+"my code fails: ""19"" is a string, not an int. The compiler reports error CS0029: Cannot implicitly convert type 'string' to 'int'.",type
+طلعلي هاد الخطأ System.IndexOutOfRangeException: Index was outside the bounds of the array.,index
+why do i get expected ';' before '}' token,syntax
+ليش بطلعلي TypeError: undefined is not an object,null_reference
+my code says SyntaxError: '(' was never closed,syntax
+ليش بطلعلي error,import_module
+java.lang.NullPointerException,null_reference
+TypeError ساعدني,null_reference
+كيف اصلح the if statement always goes to else,logic
+شو يعني java.lang.ArrayIndexOutOfBoundsException,index
+error CS1503: Argument 1: cannot convert from 'int' to 'string' on line 16,type
+شو يعني IndexError: list index out of range,index
+different capitalisation python,logic
+got this error: SyntaxError: expected ':',syntax
+help: the average prints Infinity,zero_division
+help: IndentationError: expected an indented block,indentation
+java.lang.ArithmeticException: / by zero ساعدني,zero_division
+what does the total is always 0 mean,logic
+error CS0029: Cannot implicitly convert type 'string' to 'int',type
+what does ModuleNotFoundError: No module named 'request' mean,import_module
+ليش بطلعلي TypeError,type
+error IndentationError: expected an indented block after 'for' statement in Java,indentation
+ما فهمت هاد الخطأ TypeError,type
+شو يعني IndentationError,indentation
+i get ValueError: invalid literal for int() with base 10: 'abc',value_format
+"my code fails: Python refuses to join a str and an int and raises TypeError: can only concatenate str (not ""int"") to str.",type
+"my code fails: count never changes, so the condition is always True and the loop never ends.",logic
+sorting numbers without a compare function javascript,logic
+my code says KeyError: 'age',index
+i get the total is always 0,logic
+كيف اصلح it only prints the last item,logic
+why do i get System.DivideByZeroException: Attempted to divide by zero.,zero_division
+"how do i fix java.lang.StringIndexOutOfBoundsException: index 3, length 3",index
+how do i fix the program runs forever,logic
+got this error: java.lang.StringIndexOutOfBoundsException,index
+"my code fails: A long function is hard to test and to change. Split it into parse, calculate and format steps.",logic
+"help: TypeError: list indices must be integers or slices, not str",type
+ما فهمت هاد الخطأ TabError: inconsistent use of tabs and spaces in indentation,indentation
+ما فهمت هاد الخطأ TypeError: missing 1 required positional argument: 'name',type
+Uncaught SyntaxError: Cannot use import statement outside a module on line 36,import_module
+"طلعلي هاد الخطأ TypeError: list indices must be integers or slices, not str",type
+شو يعني my function returns None,null_reference
+why do i get TypeError: Cannot read properties of null (reading 'value'),null_reference
+help: IndentationError: expected an indented block after 'if' statement on line 3,indentation
+الكود بطلع TabError شو الحل,indentation
+عندي ايرور NameError: name 'Score' is not defined. Did you mean: 'score'?,name
+"my code fails: A score of 95 matches the first condition, so Excellent can never be printed. Put the stricter test first.",logic
+كيف اصلح TypeError: Cannot read properties of undefined (reading 'length'),null_reference
+i get the condition is never true,logic
+ليش بطلعلي error CS1513: } expected,syntax
+got this error: ModuleNotFoundError: No module named 'numpy',import_module
+how do i fix the result is NaN after dividing by count,zero_division
+الكود بطلع TypeError: Cannot read properties of null (reading 'value') شو الحل,null_reference
+طلعلي هاد الخطأ the program freezes,logic
+طلعلي هاد الخطأ ValueError: math domain error,value_format
+عندي ايرور IndexError: string index out of range,index
+my code says IndentationError: expected an indented block after 'for' statement,indentation
+one giant function javascript,logic
+help: the while loop does not end,logic
+البرنامج ما بوقف شو المشكله,logic
+ما فهمت هاد الخطأ TypeError: 'NoneType' object is not subscriptable,null_reference
+why do i get Uncaught ReferenceError: x is not defined,name
+"my code fails: ""Sat"" on its own is a non-empty string, which counts as True, so this prints Weekend for every day.",logic
+TypeError: Cannot read properties of undefined (reading 'length'),null_reference
+my code says the program runs forever,logic
+"my code fails: NaN is never equal to anything, including itself, so this is always false.",logic
+ليش بطلعلي IndexError: string index out of range,index
+my code says fatal error: iostream.h: No such file or directory,import_module
+بطبع رقم غلط شو المشكله,logic
+"my code fails: Local variables have no default value, so the compiler reports: variable total might not have been initialized.",logic
+شو يعني error: bad operand types for binary operator,type
+"my code fails: The compiler refuses: incompatible types: possible lossy conversion from double to int. Use a double, or cast on purpose if you really want the whole part.",logic
+got this error: NameError,name
+the answer is wrong and i don't know why,logic
+شو يعني IndentationError: expected an indented block,indentation
+what does the function returns undefined mean,null_reference
+ما فهمت هاد الخطأ error: bad operand types for binary operator,type
+"how do i fix error: class, interface, or enum expected",syntax
+Uncaught SyntaxError: Cannot use import statement outside a module ساعدني,import_module
+why do i get the loop runs one time too many,logic
+got this error: java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5,index
+الكود بطلع error: cannot find symbol شو الحل,name
+got this error: TypeError: 'str' object does not support item assignment,type
+UnboundLocalError ساعدني,name
+"my code fails: input() returns the string ""5"", and ""5"" === 5 is false. Convert first.",logic
+ليش بطلعلي error: incompatible types: String cannot be converted to int,type
+got this error: Error: Cannot find module 'express',import_module
+طلعلي هاد الخطأ ZeroDivisionError: division by zero,zero_division
+ZeroDivisionError: float division by zero,zero_division
+TypeError: undefined is not an object on line 24,null_reference
+missing colon or indentation python,indentation
+الكود بطلع IndentationError شو الحل,indentation
+"شو يعني Parse error: syntax error, unexpected end of file",syntax
+what does SyntaxError: unterminated string literal mean,syntax
+"الكود بطلع ValueError: not enough values to unpack (expected 2, got 1) شو الحل",value_format
+"my code fails: This prints 1 to 9. To include 10, use <= 10.",logic
+كيف اصلح TabError,indentation
+عندي ايرور ValueError: could not convert string to float: '',value_format
+error System.ArgumentOutOfRangeException: Index was out of range in TypeScript,index
+System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary. ساعدني,index
+الكود بطلع SyntaxError شو الحل,syntax
+what does error CS0246: The type or namespace name 'Studnet' could not be found mean,name
+comparing input text to a number javascript,logic
+how do i fix TypeError: 'NoneType' object is not iterable,null_reference
+error SyntaxError: invalid character in C#,syntax
+my code says System.FormatException: Input string was not in a correct format.,value_format
+"error: class, interface, or enum expected what am i doing wrong",syntax
+it only prints the last item,logic
+دايما بروح عال else شو المشكله,logic
+ليش الحلقه ما بتخلص,logic
+النتيجه غلط بس ما في ايرور,logic
+شو يعني KeyError,index
+using = instead of == python,logic
+error the result is off by one in JavaScript,logic
+why do i get the if statement always goes to else,logic
+ما فهمت هاد الخطأ KeyError,index
+ليش بطلعلي error CS0029: Cannot implicitly convert type 'string' to 'int',type
+error IndexError: list index out of range in JavaScript,index
+what does TypeError mean,type
+"error Exception in thread ""main"" java.lang.NullPointerException in Ruby",null_reference
+how do i fix fatal error: iostream.h: No such file or directory,import_module
+"طلعلي هاد الخطأ java.lang.NumberFormatException: For input string: ""12a""",value_format
+why do i get error: illegal start of expression,syntax
+"ValueError: not enough values to unpack (expected 2, got 1)",value_format
+ليش بطلعلي error: cannot find symbol symbol: variable total,name
+ليش بطلعلي ModuleNotFoundError: No module named 'numpy',import_module
+what does System.FormatException: Input string was not in a correct format. mean,value_format
+my code says java.lang.ArrayIndexOutOfBoundsException,index
+"Traceback (most recent call last): File ""main.py"", line 26, in <module> SyntaxError: invalid syntax",syntax
+how do i fix TypeError: x.map is not a function,type
+why do i get Error: Cannot find module 'express',import_module
+"my code says TypeError: can only concatenate str (not ""int"") to str",type
+help: error: cannot find symbol,name
+طلعلي هاد الخطأ Uncaught SyntaxError: Unexpected end of input,syntax
+error expected ';' before '}' token in Ruby,syntax
+what does SyntaxError: invalid syntax mean,syntax
+what does TypeError: 'str' object does not support item assignment mean,type
+"Traceback (most recent call last): File ""main.py"", line 35, in <module> TypeError: missing 1 required positional argument: 'name'",type
+ما فهمت هاد الخطأ TypeError: 'NoneType' object is not iterable,null_reference
+what does ModuleNotFoundError mean,import_module
+got this error: error: illegal start of expression,syntax
+how do i fix the loop runs one time too many,logic
+the result is off by one,logic
+what does error mean,syntax
+"i get TypeError: can only concatenate str (not ""int"") to str",type
+help: System.NullReferenceException: Object reference not set to an instance of an object.,null_reference
+why do i get the average prints Infinity,zero_division
+"i get error: class, interface, or enum expected",syntax
+the answer is wrong and i don't know why ساعدني,logic
+help: NameError: name 'total' is not defined,name
+شو يعني expected ';' before '}' token,syntax
+TypeError: 'NoneType' object is not iterable on line 31,null_reference
+reading a property of undefined javascript,null_reference
+Uncaught SyntaxError: Cannot use import statement outside a module what am i doing wrong,import_module
+the output is wrong but there is no error what am i doing wrong,logic
+"Traceback (most recent call last): File ""main.py"", line 23, in <module> ZeroDivisionError: division by zero",zero_division
+why do i get IndentationError: unindent does not match any outer indentation level,indentation
+help: ZeroDivisionError: integer division or modulo by zero,zero_division
+i get TypeError,null_reference
+شو يعني error,syntax
+how do i fix TypeError,null_reference
+SyntaxError: '(' was never closed ساعدني,syntax
+error ZeroDivisionError: float division by zero in Ruby,zero_division
+my code says Uncaught SyntaxError: Cannot use import statement outside a module,import_module
+شو يعني Error: Cannot find module 'express',import_module
+"my code fails: text + 1 joins strings (""19"" + 1 is ""191"") and cannot be stored in an int, so this does not compile.",logic
+IndentationError: expected an indented block after 'if' statement on line 3 on line 10,indentation
+what does TypeError: 'NoneType' object is not iterable mean,null_reference
+ما فهمت هاد الخطأ the answer is wrong and i don't know why,logic
+"my code fails: userName and username are different names, so this throws ReferenceError: username is not defined.",name
+error java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0 in C#,index
+"Traceback (most recent call last): File ""main.py"", line 26, in <module> System.NullReferenceException: Object reference not set to an instance of an object.",null_reference
+why do i get TypeError: 'NoneType' object is not iterable,null_reference
+help: error: illegal start of expression,syntax
+i get TypeError: Assignment to constant variable.,type
+ما فهمت هاد الخطأ java.lang.NullPointerException,null_reference
+"error java.lang.StringIndexOutOfBoundsException: index 3, length 3 in C",index
+why do i get IndexError: pop from empty list,index
+help: SyntaxError: expected ':',syntax
+ما فهمت هاد الخطأ Error: Cannot find module 'express',import_module
+doing maths with input text python,logic
+got this error: error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive,import_module
+using a variable before giving it a value c#,logic
+what does fatal error: iostream.h: No such file or directory mean,import_module
+got this error: error: incompatible types: String cannot be converted to int,type
+how do i fix the condition is never true,logic
+error SyntaxError: '(' was never closed in PHP,syntax
+i get ModuleNotFoundError: No module named 'request',import_module
+error TypeError: Cannot read properties of null (reading 'value') in PHP,null_reference
+"my code fails: sum / 2 is calculated with ints first (3), and only then stored in the double, so average is 3, not 3.5.",logic
+why do i get NameError,name
+integer division in an average c#,zero_division
+error KeyError: 'age' in Python,index
+error System.NullReferenceException: Object reference not set to an instance of an object. in C#,null_reference
+java.lang.ArrayIndexOutOfBoundsException,index
+الكود بطلع KeyError: 'age' شو الحل,index
+my code says IndentationError: unexpected indent,indentation
+كيف اصلح the total is always 0,logic
+كيف اصلح error: ';' expected,syntax
+using a variable before declaring it javascript,logic
+كيف اصلح System.IndexOutOfRangeException,index
+الكود بطلع ReferenceError: Cannot access 'value' before initialization شو الحل,name
+كيف اصلح SyntaxError: invalid syntax,syntax
+my function returns None,null_reference
+updating after continue python,logic
+my code says ValueError,value_format
+طلعلي هاد الخطأ ValueError,value_format
+ما فهمت هاد الخطأ my code prints nothing,logic
+got this error: the total is always 0,logic
+"my code fails: This prints 1 to 9 because the stop value is excluded. To include 10, the stop must be 11.",logic
+"Traceback (most recent call last): File ""main.py"", line 40, in <module> ValueError: could not convert string to float: ''",value_format
+ليش بطلعلي parseInt returns NaN,value_format
+TypeError: missing 1 required positional argument: 'name',type
+ValueError: too many values to unpack what am i doing wrong,value_format
+TypeError: unsupported operand type(s) for +: 'int' and 'str',type
+error the program runs forever in PHP,logic
+a semicolon after the condition java,logic
+ليش بطلعلي System.NullReferenceException: Object reference not set to an instance of an object.,null_reference
+different capitalisation javascript,logic
+"شو يعني ValueError: not enough values to unpack (expected 2, got 1)",value_format
+IndexError: list index out of range,index
+"what does Exception in thread ""main"" java.lang.NullPointerException mean",null_reference
+my code says SyntaxError: missing ) after argument list,syntax
+error error CS0246: The type or namespace name 'Studnet' could not be found in Ruby,name
+Uncaught ReferenceError: x is not defined on line 13,name
+"i get java.lang.NumberFormatException: For input string: ""12a""",value_format
+ValueError: invalid literal for int() with base 10: 'abc',value_format
+help: java.lang.IndexOutOfBoundsException,index
+comparing strings with == java,logic
+the average prints Infinity what am i doing wrong,zero_division
+the function returns undefined what am i doing wrong,null_reference
+ModuleNotFoundError: No module named 'numpy' what am i doing wrong,import_module
+storing a decimal in an int java,logic
+what does System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary. mean,index
+ليش بطلعلي the result is off by one,logic
+ليش بطلعلي java.lang.IndexOutOfBoundsException,index
+how do i fix java.lang.NullPointerException,null_reference
+how do i fix java.util.InputMismatchException,value_format
+ValueError: could not convert string to float: '' what am i doing wrong,value_format
+"عندي ايرور Parse error: syntax error, unexpected end of file",syntax
+System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary. what am i doing wrong,index
+UnboundLocalError: local variable 'count' referenced before assignment what am i doing wrong,name
+what does error: incompatible types: String cannot be converted to int mean,type
+طلعلي هاد الخطأ error CS1002: ; expected,syntax
+طلعلي هاد الخطأ java.lang.StringIndexOutOfBoundsException,index
+ليش بطلعلي IndentationError,indentation
+my code says ModuleNotFoundError: No module named 'request',import_module
+طلعلي هاد الخطأ Uncaught ReferenceError: x is not defined,name
+why do i get IndexError,index
+ReferenceError: count is not defined,name
+"my code fails: 95 already matches the first condition, so Excellent can never be printed.",logic
+"my code fails: sum / 2 is calculated with ints (3) before it is stored, so average is 3.0, not 3.5.",logic
+what does it prints the wrong number mean,logic
+what does java.lang.ArithmeticException mean,zero_division
+ليش بطلعلي error CS0103: The name 'total' does not exist in the current context,name
+طلعلي هاد الخطأ my loop never stops,logic
+شو يعني the average prints Infinity,zero_division
+عندي ايرور SyntaxError,syntax
+error: ';' expected ساعدني,syntax
+my code says error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive,import_module
+help: TypeError: object of type 'int' has no len(),type
+error CS0029: Cannot implicitly convert type 'string' to 'int' what am i doing wrong,type
+error CS0246: The type or namespace name 'Studnet' could not be found,name
+what does SyntaxError: Unexpected token '}' mean,syntax
+my code says the average prints Infinity,zero_division
+i get TypeError: Cannot read properties of undefined (reading 'length'),null_reference
+"Traceback (most recent call last): File ""main.py"", line 2, in <module> NameError: name 'pritn' is not defined",name
+ما فهمت هاد الخطأ SyntaxError: expected ':',syntax
+infinite loop on line 36,logic
+ليش بطلعلي java.lang.ArithmeticException: / by zero,zero_division
+طلعلي هاد الخطأ UnboundLocalError: local variable 'count' referenced before assignment,name
+parseInt returns NaN on line 23,value_format
+help: IndentationError: unexpected indent,indentation
+"error TypeError: can only concatenate str (not ""int"") to str in Java",type
+my code fails: C# refuses to read an unassigned local variable (error CS0165).,logic
+mixing and / or without parentheses python,logic
+what does SyntaxError mean,syntax
+IndexError: string index out of range,index
+"Traceback (most recent call last): File ""main.py"", line 33, in <module> the function returns undefined",null_reference
+"my code fails: With no tasks this is 0 / 0, which is NaN, and the page shows NaN%.",logic
+"عندي ايرور TypeError: list indices must be integers or slices, not str",type
+طلعلي هاد الخطأ TypeError,null_reference
+i get parseInt returns NaN,value_format
+help: SyntaxError: unterminated string literal,syntax
+the answer is wrong and i don't know why what am i doing wrong,logic
+عندي ايرور the answer is wrong and i don't know why,logic
+expecting exact decimal results python,logic
+my code says ImportError,import_module
+my code fails: Only c is divided by 3 because / runs before +. Group the sum first.,logic
+off-by-one boundary javascript,logic
+my code says ValueError: invalid literal for int() with base 10: 'abc',value_format
+i get ZeroDivisionError: float division by zero,zero_division
+عندي ايرور TypeError: undefined is not an object,null_reference
+الكود بطلع infinite loop شو الحل,logic
+help: IndentationError: unindent does not match any outer indentation level,indentation
+my code says error: illegal start of expression,syntax
+my code says java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0,index
+"Traceback (most recent call last): File ""main.py"", line 33, in <module> SyntaxError: '(' was never closed",syntax
+got this error: error,syntax
+error: ';' expected on line 22,syntax
+TypeError: Assignment to constant variable. on line 8,type
+error CS1513: } expected what am i doing wrong,syntax
+help: TypeError: Cannot read properties of undefined (reading 'length'),null_reference
+java.lang.ArithmeticException: / by zero,zero_division
+ValueError: invalid literal for int() with base 10: '' on line 25,value_format
+"عندي ايرور java.lang.StringIndexOutOfBoundsException: index 3, length 3",index
+error CS0029: Cannot implicitly convert type 'string' to 'int' on line 33,type
+الكود بطلع TypeError: missing 1 required positional argument: 'name' شو الحل,type
+got this error: TypeError: 'NoneType' object is not iterable,null_reference
+TypeError: Cannot read properties of null (reading 'value'),null_reference
+the total is always 0 on line 25,logic
+الكود بطلع error شو الحل,syntax
+"Traceback (most recent call last): File ""main.py"", line 23, in <module> error: package java.utils does not exist",import_module
+why do i get TypeError: 'int' object is not callable,type
+my code says NameError,name
+i get ValueError: could not convert string to float: '',value_format
+عندي ايرور the total is always 0,logic
+SyntaxError: '(' was never closed,syntax
+"my code fails: student.key looks for a property literally called key, which gives undefined.",null_reference
+عندي ايرور error,type
+عندي ايرور IndexError,index
+error java.lang.ArithmeticException: / by zero in JavaScript,zero_division
+شو يعني the while loop does not end,logic
+KeyError: 'age' what am i doing wrong,index
+ليش بطلعلي SyntaxError: '(' was never closed,syntax
+شو يعني TypeError,type
+الكود بطلع ZeroDivisionError: integer division or modulo by zero شو الحل,zero_division
+how do i fix the output is wrong but there is no error,logic
+help: ReferenceError: count is not defined,name
+طلعلي هاد الخطأ ValueError: invalid literal for int() with base 10: '',value_format
+Uncaught SyntaxError: Cannot use import statement outside a module,import_module
+my code says IndentationError,indentation
+بطبع رقم غلط,logic
+ليش بطلعلي the function returns undefined,null_reference
+TypeError: 'int' object is not callable,type
+كيف اصلح error,type
+how do i fix SyntaxError: invalid syntax,syntax
+"my code fails: ""Sat"" alone is truthy, so the condition is true for every day.",logic
+error AttributeError: 'NoneType' object has no attribute 'append' in C,null_reference
+what does expected ';' before '}' token mean,syntax
+عندي ايرور the result is off by one,logic
+why do i get UnboundLocalError: local variable 'count' referenced before assignment,name
+IndentationError: unindent does not match any outer indentation level,indentation
+i get AttributeError: 'NoneType' object has no attribute 'append',null_reference
+كيف اصلح SyntaxError,syntax
+الكود بطلع the output is wrong but there is no error شو الحل,logic
+error Uncaught ReferenceError: x is not defined in Ruby,name
+expected ';' before '}' token,syntax
+i get IndexError: pop from empty list,index
+i get System.Collections.Generic.KeyNotFoundException,index
+what does TypeError: Assignment to constant variable. mean,type
+my function returns None on line 17,null_reference
+ليش المجموع دايما صفر,logic
+"my code fails: = assigns, and the result is an int, so the compiler reports: incompatible types: int cannot be converted to boolean.",logic
+كيف اصلح error CS1513: } expected,syntax
+my code says error CS0029: Cannot implicitly convert type 'string' to 'int',type
+الكود بطلع error: illegal start of expression شو الحل,syntax
+my code prints nothing what am i doing wrong,logic
+كيف اصلح Uncaught ReferenceError: x is not defined,name
+ما فهمت هاد الخطأ System.FormatException,value_format
+why do i get SyntaxError: invalid character,syntax
+الكود بطلع ZeroDivisionError: float division by zero شو الحل,zero_division
+"Traceback (most recent call last): File ""main.py"", line 3, in <module> TypeError: Cannot read properties of undefined (reading 'length')",null_reference
+incomplete comparison javascript,logic
+i get the program runs forever,logic
+i get TypeError: x.map is not a function,type
+why do i get my code prints nothing,logic
+why do i get java.lang.NullPointerException,null_reference
+ما فهمت هاد الخطأ ValueError: math domain error,value_format
+help: Uncaught SyntaxError: Unexpected end of input,syntax
+عندي ايرور the loop runs one time too many,logic
+my code says ModuleNotFoundError,import_module
+ما فهمت هاد الخطأ System.FormatException: Input string was not in a correct format.,value_format
+كيف اصلح error,name
+ليش بطلعلي KeyError: 'age',index
+"Traceback (most recent call last): File ""main.py"", line 18, in <module> ValueError: math domain error",value_format
+KeyError: 'name',index
+"help: ValueError: not enough values to unpack (expected 2, got 1)",value_format
+help: System.DivideByZeroException,zero_division
+my code says ValueError: too many values to unpack,value_format
+شو يعني ZeroDivisionError: division by zero,zero_division
+KeyError: 'name' ساعدني,index
+got this error: error,type
+الحلقه ما بتخلص شو المشكله,logic
+why do i get SyntaxError: missing ) after argument list,syntax
+ليش بطلعلي SyntaxError,syntax
+"my code fails: When n is 2, continue skips the update, so n stays 2 forever. Update before continue.",logic
+"Traceback (most recent call last): File ""main.py"", line 21, in <module> error: bad operand types for binary operator",type
+error: cannot find symbol symbol: variable total on line 14,name
+error IndentationError: unindent does not match any outer indentation level in PHP,indentation
+Error: Cannot find module 'express' ساعدني,import_module
+شو يعني KeyError: 'name',index
+ما فهمت هاد الخطأ SyntaxError: invalid syntax,syntax
+i get error CS0246: The type or namespace name 'Studnet' could not be found,name
+i get java.util.InputMismatchException,value_format
+i get ImportError: cannot import name 'sqrt' from 'math',import_module
+IndentationError: expected an indented block after 'if' statement on line 3 ساعدني,indentation
+help: TypeError: 'str' object does not support item assignment,type
+"Traceback (most recent call last): File ""main.py"", line 32, in <module> the result is NaN after dividing by count",zero_division
+البرنامج ما بوقف,logic
+TypeError: 'int' object is not callable what am i doing wrong,type
+help: NameError: name 'Score' is not defined. Did you mean: 'score'?,name
+SyntaxError: invalid syntax what am i doing wrong,syntax
+عندي ايرور my code prints nothing,logic
+"my code fails: Without import java.util.Scanner; at the top of the file, the compiler reports: cannot find symbol Scanner.",logic
+"my code fails: Python runs line 1 before line 2, so total does not exist yet. The program stops with NameError: name 'total' is not defined.",name
+how do i fix the while loop does not end,logic
+شو يعني the program freezes,logic
+help: Uncaught ReferenceError: x is not defined,name
+why do i get the result is NaN after dividing by count,zero_division
+my code says my code prints nothing,logic
+"my code fails: nextInt() leaves the Enter key in the input, so nextLine() immediately returns an empty String and the name is lost.",logic
+طلعلي هاد الخطأ KeyError,index
+i get java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0,index
+طلعلي هاد الخطأ SyntaxError: '(' was never closed,syntax
+"Traceback (most recent call last): File ""main.py"", line 24, in <module> error CS1002: ; expected",syntax
+"كيف اصلح java.lang.NumberFormatException: For input string: ""12a""",value_format
+ليش بطلعلي System.ArgumentOutOfRangeException,index
+طلعلي هاد الخطأ TypeError: x.map is not a function,type
+why do i get ReferenceError: count is not defined,name
+my code says ZeroDivisionError,zero_division
+ليش دايما بروح عال else,logic
+IndentationError: unindent does not match any outer indentation level on line 35,indentation
+ما فهمت هاد الخطأ IndentationError,indentation
+ReferenceError: Cannot access 'value' before initialization ساعدني,name
+الكود بطلع TypeError: 'str' object does not support item assignment شو الحل,type
+error it only prints the last item in C++,logic
+الكود بطلع IndexError: string index out of range شو الحل,index
+printing inside the loop by accident python,logic
+fatal error: iostream.h: No such file or directory ساعدني,import_module
+my code fails: Name and name are different variables. Pick one spelling and use it everywhere; lowercase is the convention.,logic
+كيف اصلح System.ArgumentOutOfRangeException: Index was out of range,index
+why do i get TypeError: Assignment to constant variable.,type
+"ما فهمت هاد الخطأ Exception in thread ""main"" java.lang.NullPointerException",null_reference
+the if statement always goes to else what am i doing wrong,logic
+طلعلي هاد الخطأ parseInt returns NaN,value_format
+طلعلي هاد الخطأ AttributeError: 'NoneType' object has no attribute 'append',null_reference
+طلعلي هاد الخطأ error,syntax
+IndentationError: expected an indented block after 'for' statement what am i doing wrong,indentation
+how do i fix KeyError: 'name',index
+شو يعني error CS0246: The type or namespace name 'Studnet' could not be found,name
+the loop runs one time too many,logic
+what does error: ';' expected mean,syntax
+got this error: my function returns None,null_reference
+how do i fix System.NullReferenceException: Object reference not set to an instance of an object.,null_reference
+got this error: the program freezes,logic
+error my function returns None in PHP,null_reference
+ليش بطلعلي ValueError: could not convert string to float: '',value_format
+error CS0029: Cannot implicitly convert type 'string' to 'int' ساعدني,type
+error ValueError: math domain error in TypeScript,value_format
+IndentationError: expected an indented block after 'for' statement ساعدني,indentation
+my code says KeyError,index
+got this error: IndexError,index
+resetting the accumulator inside the loop python,logic
+got this error: SyntaxError: invalid syntax,syntax
+i get IndentationError: expected an indented block,indentation
+incomplete comparison with or python,logic
+using = in a condition javascript,logic
+شو يعني the result is NaN after dividing by count,zero_division
+عندي ايرور TypeError: Assignment to constant variable.,type
+how do i fix error CS0029: Cannot implicitly convert type 'string' to 'int',type
+عندي ايرور ReferenceError,name
+عندي ايرور IndentationError: expected an indented block after function definition,indentation
+what does System.FormatException mean,value_format
+help: error CS0234: The type or namespace name 'Linq' does not exist in the namespace 'System',import_module
+why do i get error,import_module
+why do i get java.util.InputMismatchException,value_format
+"i get java.lang.StringIndexOutOfBoundsException: index 3, length 3",index
+i get ModuleNotFoundError,import_module
+ValueError: math domain error what am i doing wrong,value_format
+using a variable before assigning it python,logic
+"java.lang.NumberFormatException: For input string: ""12a"" on line 29",value_format
+ليش بطلعلي java.util.InputMismatchException,value_format
+طلعلي هاد الخطأ error: illegal start of expression,syntax
+عندي ايرور ZeroDivisionError: float division by zero,zero_division
+ما فهمت هاد الخطأ SyntaxError: invalid character,syntax
+طلعلي هاد الخطأ it prints the wrong number,logic
+what does SyntaxError: '(' was never closed mean,syntax
+"شو يعني java.lang.StringIndexOutOfBoundsException: index 3, length 3",index
+ليش بطلعلي System.FormatException: Input string was not in a correct format.,value_format
+ما فهمت هاد الخطأ java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0,index
+عندي ايرور AttributeError,null_reference
+why do i get SyntaxError: '(' was never closed,syntax
+ليش بطلعلي ReferenceError: Cannot access 'value' before initialization,name
+كيف اصلح TabError: inconsistent use of tabs and spaces in indentation,indentation
+ما فهمت هاد الخطأ System.ArgumentOutOfRangeException,index
+how do i fix IndentationError: expected an indented block,indentation
+عندي ايرور error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive,import_module
+"why do i get error: class, interface, or enum expected",syntax
+help: java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0,index
+how do i fix IndexError,index
+ما فهمت هاد الخطأ System.DivideByZeroException: Attempted to divide by zero.,zero_division
+كيف اصلح ZeroDivisionError: float division by zero,zero_division
+java.util.InputMismatchException,value_format
+what does SyntaxError: missing ) after argument list mean,syntax
+ValueError: invalid literal for int() with base 10: 'abc' on line 11,value_format
+"my code says Parse error: syntax error, unexpected end of file",syntax
+ValueError: invalid literal for int() with base 10: '' what am i doing wrong,value_format
+المجموع دايما صفر شو المشكله,logic
+"my code fails: Without the f prefix the braces are printed literally: Hello, {name}.",logic
+how do i fix ReferenceError: Cannot access 'value' before initialization,name
+a semicolon right after the condition c#,logic
+كيف اصلح ZeroDivisionError,zero_division
+my code says SyntaxError: expected ':',syntax
+i get error CS1002: ; expected,syntax
+how do i fix ValueError: too many values to unpack,value_format
+my code fails: Only c is divided by 3 because / runs before +.,logic
+my code says SyntaxError: Unexpected token '}',syntax
+ليش بطلعلي SyntaxError: missing ) after argument list,syntax
+عندي ايرور error CS0246: The type or namespace name 'Studnet' could not be found,name
+NameError: name 'Score' is not defined. Did you mean: 'score'?,name
+ليش بطلعلي System.DivideByZeroException: Attempted to divide by zero.,zero_division
+"my code fails: toFixed returns a string, so + 1 joins text and gives ""2.501"". Format only at the end, when printing.",logic
+help: infinite loop,logic
+كيف اصلح ValueError,value_format
+ليش بطلعلي TypeError,null_reference
+عندي ايرور TypeError,type
+how do i fix error CS1503: Argument 1: cannot convert from 'int' to 'string',type
+error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive on line 11,import_module
+my code says UnboundLocalError,name
+كيف اصلح IndentationError: unexpected indent,indentation
+الكود بطلع SyntaxError: expected ':' شو الحل,syntax
+error ساعدني,name
+got this error: the program runs forever,logic
+my code says TypeError: 'NoneType' object is not iterable,null_reference
+System.FormatException ساعدني,value_format
+"why do i get java.lang.NumberFormatException: For input string: ""12a""",value_format
+why do i get ModuleNotFoundError: No module named 'request',import_module
+"my code fails: With braces the body is a block, so nothing is returned and square(3) is undefined.",null_reference
+error: incompatible types: String cannot be converted to int what am i doing wrong,type
+"my code fails: and runs first, so this means is_admin or (is_member and is_active). If you meant (is_admin or is_member) and is_active, write the parentheses.",logic
+شو يعني it only prints the last item,logic
+the program freezes what am i doing wrong,logic
+"help: Exception in thread ""main"" java.lang.NullPointerException",null_reference
+i get IndentationError,indentation
+my code says error: cannot find symbol,name
+java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0 ساعدني,index
+"my code says error: class, interface, or enum expected",syntax
+error ReferenceError: Cannot access 'value' before initialization in TypeScript,name
+طلعلي هاد الخطأ IndexError: pop from empty list,index
+كيف اصلح error,syntax
+comparing with nan javascript,logic
+"what does Parse error: syntax error, unexpected end of file mean",syntax
+"Traceback (most recent call last): File ""main.py"", line 39, in <module> UnboundLocalError: local variable 'count' referenced before assignment",name
+i get SyntaxError: invalid syntax,syntax
+عندي ايرور KeyError: 'name',index
+SyntaxError: expected ':' on line 27,syntax
+the program freezes on line 12,logic
+what does ZeroDivisionError: float division by zero mean,zero_division
+help: TypeError,null_reference
+"Exception in thread ""main"" java.lang.NullPointerException on line 32",null_reference
+help: ValueError: math domain error,value_format
+what does TypeError: object of type 'int' has no len() mean,type
+error TypeError: Assignment to constant variable. in PHP,type
+i get IndentationError: expected an indented block after 'for' statement,indentation
+i get error CS1513: } expected,syntax
+ImportError: cannot import name 'sqrt' from 'math' what am i doing wrong,import_module
+شو يعني Error,import_module
+الكود بطلع java.util.InputMismatchException شو الحل,value_format
+عندي ايرور ImportError: cannot import name 'sqrt' from 'math',import_module
+my code says System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.,index
+كيف اصلح error: cannot find symbol,name
+got this error: System.IndexOutOfRangeException: Index was outside the bounds of the array.,index
+how do i fix ReferenceError: count is not defined,name
+reading past the end javascript,logic
+الكود بطلع IndentationError: unindent does not match any outer indentation level شو الحل,indentation
+"got this error: ValueError: not enough values to unpack (expected 2, got 1)",value_format
+ليش اللوب بلف مره زياده,logic
+الكود بطلع ReferenceError: count is not defined شو الحل,name
+طلعلي هاد الخطأ it only prints the last item,logic
+ليش بطلعلي ValueError: too many values to unpack,value_format
+بطبع اخر عنصر بس شو المشكله,logic
+الكود بطلع System.Collections.Generic.KeyNotFoundException شو الحل,index
+TypeError,null_reference
+كيف اصلح System.FormatException: Input string was not in a correct format.,value_format
+ZeroDivisionError,zero_division
+how do i fix infinite loop,logic
+storing the wrong type c#,logic
+my code says IndentationError: expected an indented block after function definition,indentation
+doing more maths on tofixed javascript,logic
+"my code fails: Without $ the braces are printed as they are: Hello, {name}!",logic
+ليش بطلعلي NameError,name
+what does TypeError: Cannot read properties of undefined (reading 'length') mean,null_reference
+طلعلي هاد الخطأ TabError: inconsistent use of tabs and spaces in indentation,indentation
+help: TypeError: unsupported operand type(s) for +: 'int' and 'str',type
+كيف اصلح my function returns None,null_reference
+i get error: illegal start of expression,syntax
+how do i fix TypeError: 'str' object does not support item assignment,type
+how do i fix NameError: name 'total' is not defined,name
+my code says TabError: inconsistent use of tabs and spaces in indentation,indentation
+i get System.IndexOutOfRangeException,index
+SyntaxError: unterminated string literal on line 25,syntax
+help: my code prints nothing,logic
+my code fails: A name cannot start with a digit and cannot contain spaces. Both lines raise a SyntaxError.,syntax
+"Parse error: syntax error, unexpected end of file",syntax
+how do i fix error: cannot find symbol symbol: variable total,name
+what does ZeroDivisionError: integer division or modulo by zero mean,zero_division
+كيف اصلح SyntaxError: unterminated string literal,syntax
+ModuleNotFoundError: No module named 'numpy',import_module
+it prints the wrong number,logic
+help: error: incompatible types: String cannot be converted to int,type
+"Traceback (most recent call last): File ""main.py"", line 19, in <module> the answer is wrong and i don't know why",logic
+ما فهمت هاد الخطأ infinite loop,logic
+شو يعني error: ';' expected,syntax
+شو يعني NameError: name 'total' is not defined,name
+the total is always 0,logic
+got this error: it only prints the last item,logic
+"Traceback (most recent call last): File ""main.py"", line 15, in <module> TypeError: 'int' object is not callable",type
+my code says SyntaxError,syntax
+using quotes instead of backticks javascript,logic
+كيف اصلح ModuleNotFoundError: No module named 'request',import_module
+i get my loop never stops,logic
+الكود بطلع System.NullReferenceException شو الحل,null_reference
+كيف اصلح TypeError,type
+i get KeyError: 'age',index
+the while loop does not end ساعدني,logic
+how do i fix IndexError: pop from empty list,index
+الكود بطلع SyntaxError: unterminated string literal شو الحل,syntax
+ما فهمت هاد الخطأ SyntaxError,syntax
+how do i fix error: illegal start of expression,syntax
+IndentationError: expected an indented block after function definition what am i doing wrong,indentation
+"Traceback (most recent call last): File ""main.py"", line 3, in <module> TypeError: undefined is not an object",null_reference
+"my code fails: The semicolon ends the if with an empty statement, so the block below runs every time.",logic
+كيف اصلح KeyError: 'age',index
+what does TypeError: unsupported operand type(s) for +: 'int' and 'str' mean,type
+got this error: System.DivideByZeroException: Attempted to divide by zero.,zero_division
+UnboundLocalError: local variable 'count' referenced before assignment,name
+عندي ايرور error,name
+"TypeError: can only concatenate str (not ""int"") to str ساعدني",type
+شو يعني error: illegal start of expression,syntax
+"كيف اصلح java.lang.StringIndexOutOfBoundsException: index 3, length 3",index
+what does Error: Cannot find module 'express' mean,import_module
+شو يعني UnboundLocalError: local variable 'count' referenced before assignment,name
+java.lang.ArithmeticException: / by zero what am i doing wrong,zero_division
+writing string instead of string java,logic
+help: NameError,name
+"my code fails: total is recreated every round, and it is not even visible after the loop.",logic
+"my code fails: Java works left to right: ""Total: "" + 2 is text, then + 3 adds more text, printing Total: 23.",logic
+my code says AttributeError: 'NoneType' object has no attribute 'append',null_reference
+"help: Parse error: syntax error, unexpected end of file",syntax
+عندي ايرور System.IndexOutOfRangeException: Index was outside the bounds of the array.,index
+checking a wide condition first c#,logic
+عندي ايرور TypeError: 'str' object does not support item assignment,type
+"TypeError: list indices must be integers or slices, not str what am i doing wrong",type
+missing update javascript,logic
+the program runs forever on line 2,logic
+الكود بطلع TypeError: Assignment to constant variable. شو الحل,type
+شو يعني System.NullReferenceException: Object reference not set to an instance of an object.,null_reference
+دايما بروح عال else,logic
+كيف اصلح it prints the wrong number,logic
+TypeError ساعدني,type
+how do i fix TabError: inconsistent use of tabs and spaces in indentation,indentation
+شو يعني SyntaxError: missing ) after argument list,syntax
+help: the result is off by one,logic
+help: error CS1503: Argument 1: cannot convert from 'int' to 'string',type
+error Uncaught SyntaxError: Cannot use import statement outside a module in C++,import_module
+what does IndentationError mean,indentation
+how do i fix ZeroDivisionError,zero_division
+SyntaxError: Unexpected token '}',syntax
+what does NameError: name 'Score' is not defined. Did you mean: 'score'? mean,name
+عندي ايرور ZeroDivisionError: integer division or modulo by zero,zero_division
+help: error: cannot find symbol symbol: variable total,name
+ما فهمت هاد الخطأ the program runs forever,logic
+error IndentationError: expected an indented block in Ruby,indentation
+got this error: java.lang.NumberFormatException,value_format
+كيف اصلح the condition is never true,logic
+what does ValueError: could not convert string to float: '' mean,value_format
+error fatal error: iostream.h: No such file or directory in TypeScript,import_module
+طلعلي هاد الخطأ error: bad operand types for binary operator,type
+why do i get System.FormatException: Input string was not in a correct format.,value_format
+what does my code prints nothing mean,logic
+why do i get error: package java.utils does not exist,import_module
+كيف اصلح ImportError,import_module
+البرنامج علق شو المشكله,logic
+my code says ReferenceError,name
+got this error: ZeroDivisionError: integer division or modulo by zero,zero_division
+the output is wrong but there is no error,logic
+parseInt returns NaN what am i doing wrong,value_format
+الكود بطلع TypeError: 'NoneType' object is not subscriptable شو الحل,null_reference
+error: package java.utils does not exist ساعدني,import_module
+"طلعلي هاد الخطأ Exception in thread ""main"" java.lang.NullPointerException",null_reference
+"my code fails: The ; ends the if with an empty statement, so the block below always runs. The compiler warns about a possible mistaken empty statement (CS0642).",logic
+كيف اصلح error CS1002: ; expected,syntax
+عندي ايرور error CS1513: } expected,syntax
+الكود بطلع error: cannot find symbol symbol: variable total شو الحل,name
+the if statement always goes to else ساعدني,logic
+"how do i fix ValueError: not enough values to unpack (expected 2, got 1)",value_format
+"عندي ايرور TypeError: can only concatenate str (not ""int"") to str",type
+"my code fails: int() cuts off the decimal part instead of rounding, so this prints 3. Use round(3.9) when you want 4.",logic
+طلعلي هاد الخطأ error: package java.utils does not exist,import_module
+System.DivideByZeroException: Attempted to divide by zero.,zero_division
+i get SyntaxError: expected ':',syntax
+طلعلي هاد الخطأ ReferenceError,name
+Uncaught ReferenceError: x is not defined what am i doing wrong,name
+how do i fix the result is off by one,logic
+got this error: the answer is wrong and i don't know why,logic
+i get System.NullReferenceException,null_reference
+help: ValueError: invalid literal for int() with base 10: 'abc',value_format
+error the average prints Infinity in Ruby,zero_division
+reading a variable that has no value yet java,logic
+IndentationError: expected an indented block ساعدني,indentation
+TypeError: x.map is not a function,type
+why do i get it prints the wrong number,logic
+كيف اصلح error CS0234: The type or namespace name 'Linq' does not exist in the namespace 'System',import_module
+my code says IndexError: string index out of range,index
+شو يعني the condition is never true,logic
+error SyntaxError: Unexpected token '}' in Java,syntax
+how do i fix ModuleNotFoundError: No module named 'numpy',import_module
+"my code fails: age is text, so ""19"" + 1 prints 191.",logic
+عندي ايرور java.lang.IndexOutOfBoundsException: Index 0 out of bounds for length 0,index
+i get error: cannot find symbol symbol: variable total,name
+java.lang.NullPointerException ساعدني,null_reference
+الكود بطلع IndexError: pop from empty list شو الحل,index
+ما فهمت هاد الخطأ the function returns undefined,null_reference
+i get System.ArgumentOutOfRangeException,index
+error KeyError: 'name' in Ruby,index
+"my code fails: When n is 2, continue skips n++, so n stays 2 forever.",logic
+ValueError: could not convert string to float: '' ساعدني,value_format
+got this error: ReferenceError: count is not defined,name
+كيف اصلح java.lang.NumberFormatException,value_format
+كيف اصلح error: package java.utils does not exist,import_module
+the while loop does not end what am i doing wrong,logic
+error: package java.utils does not exist what am i doing wrong,import_module
+ZeroDivisionError: integer division or modulo by zero what am i doing wrong,zero_division
+why do i get ZeroDivisionError: float division by zero,zero_division
+عندي ايرور java.lang.NullPointerException,null_reference
+why do i get TypeError: unsupported operand type(s) for +: 'int' and 'str',type
+NameError: name 'Score' is not defined. Did you mean: 'score'? on line 16,name
+what does KeyError: 'age' mean,index
+my code fails: let and const variables cannot be used before their declaration line: ReferenceError: Cannot access 'total' before initialization.,name
+ما فهمت هاد الخطأ IndexError,index
+why do i get the total is always 0,logic
+resetting the total inside the loop javascript,logic
+my code says TypeError,null_reference
+ليش بطلعلي ReferenceError,name
+my code says java.util.InputMismatchException,value_format
+invalid variable names python,logic
+الكود بطلع error CS1503: Argument 1: cannot convert from 'int' to 'string' شو الحل,type
+fatal error: iostream.h: No such file or directory what am i doing wrong,import_module
+System.Collections.Generic.KeyNotFoundException ساعدني,index
+الكود بطلع java.lang.StringIndexOutOfBoundsException شو الحل,index
+error CS1002: ; expected on line 39,syntax
+got this error: IndentationError: expected an indented block after 'for' statement,indentation
+ليش بطلعلي NameError: name 'Score' is not defined. Did you mean: 'score'?,name
+error: ';' expected,syntax
+error CS0234: The type or namespace name 'Linq' does not exist in the namespace 'System',import_module
+why do i get TypeError: missing 1 required positional argument: 'name',type
+how do i fix error CS0234: The type or namespace name 'Linq' does not exist in the namespace 'System',import_module
+i get the program freezes,logic
+عندي ايرور NameError: name 'pritn' is not defined,name
+الكود بطلع my loop never stops شو الحل,logic
+got this error: java.lang.NullPointerException,null_reference
+adding numeric text javascript,logic
+why do i get the answer is wrong and i don't know why,logic
+forgetting the update python,logic
+why do i get my loop never stops,logic
+why do i get ValueError: could not convert string to float: '',value_format
+Error ساعدني,import_module
+كيف اصلح java.lang.ArrayIndexOutOfBoundsException,index
+ما فهمت هاد الخطأ Uncaught SyntaxError: Unexpected end of input,syntax
+help: error: ';' expected,syntax
+why do i get the program freezes,logic
+ما فهمت هاد الخطأ SyntaxError: unterminated string literal,syntax
+الكود بطلع IndexError شو الحل,index
+error,import_module
+conditions in the wrong order python,logic
+كيف اصلح IndentationError,indentation
+my code says error: cannot find symbol symbol: variable total,name
+الكود بطلع java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5 شو الحل,index
+الكود بطلع NameError شو الحل,name
+what does ReferenceError mean,name
+طلعلي هاد الخطأ TypeError: 'NoneType' object is not subscriptable,null_reference
+help: error,type
+my code says TypeError: 'NoneType' object is not subscriptable,null_reference
+شو يعني ModuleNotFoundError: No module named 'numpy',import_module
+الكود بطلع the result is NaN after dividing by count شو الحل,zero_division
+i get error,name
+my code says TypeError: undefined is not an object,null_reference
+why do i get TypeError: 'str' object does not support item assignment,type
+got this error: TypeError: 'NoneType' object is not subscriptable,null_reference
+ليش بطلعلي java.lang.ArithmeticException,zero_division
+error error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive in C#,import_module
+how do i fix error: bad operand types for binary operator,type
+what does the condition is never true mean,logic
+System.NullReferenceException: Object reference not set to an instance of an object. ساعدني,null_reference
+عندي ايرور ZeroDivisionError,zero_division
+i get ValueError: too many values to unpack,value_format
+why do i get IndentationError,indentation
+شو يعني error CS1503: Argument 1: cannot convert from 'int' to 'string',type
+IndexError: pop from empty list what am i doing wrong,index
+"java.lang.NumberFormatException: For input string: ""12a"" what am i doing wrong",value_format
+شو يعني TypeError,null_reference
+what does NameError: name 'pritn' is not defined mean,name
+الكود بطلع SyntaxError: Unexpected token '}' شو الحل,syntax
+i get error: cannot find symbol,name
+help: the condition is never true,logic
+كيف اصلح SyntaxError: invalid character,syntax
+ما فهمت هاد الخطأ ModuleNotFoundError: No module named 'numpy',import_module
+what does IndentationError: expected an indented block mean,indentation
+NameError: name 'total' is not defined on line 34,name
+ليش بطلعلي error: cannot find symbol,name
+System.IndexOutOfRangeException: Index was outside the bounds of the array.,index
+joining text and a number with + python,logic
+ما فهمت هاد الخطأ ValueError,value_format
+عندي ايرور TypeError: unsupported operand type(s) for +: 'int' and 'str',type
+my code says TypeError,type
+TypeError: x.map is not a function ساعدني,type
+what does error CS1503: Argument 1: cannot convert from 'int' to 'string' mean,type
+my code says java.lang.ArithmeticException,zero_division
+what does System.NullReferenceException: Object reference not set to an instance of an object. mean,null_reference
+how do i fix NameError: name 'pritn' is not defined,name
+what does error: cannot find symbol symbol: variable total mean,name
+the answer is wrong and i don't know why on line 26,logic
+what does ValueError: math domain error mean,value_format
+UnboundLocalError: local variable 'count' referenced before assignment ساعدني,name
+"my code fails: Casting drops the decimal part, so rounded is 4. Use Math.Round when you want 5.",logic
+the output is wrong but there is no error on line 5,logic
+i get SyntaxError,syntax
+"my code fails: If user has no address, this throws TypeError: Cannot read properties of undefined.",type
+Uncaught SyntaxError: Unexpected end of input,syntax
+ليش الكود ما بطبع اشي,logic
+"my code fails: This prints False because of tiny binary rounding errors. Round before comparing, or compare with a small tolerance.",logic
+help: error,syntax
+شو يعني Uncaught SyntaxError: Cannot use import statement outside a module,import_module
+TypeError: Cannot read properties of undefined (reading 'length') ساعدني,null_reference
+why do i get TypeError,type
+شو يعني AttributeError: 'NoneType' object has no attribute 'append',null_reference
+AttributeError: 'NoneType' object has no attribute 'append' ساعدني,null_reference
+ValueError,value_format
+error infinite loop in C,logic
+IndentationError: unexpected indent ساعدني,indentation
+شو يعني it prints the wrong number,logic
+why do i get error CS0246: The type or namespace name 'Newtonsoft' could not be found (are you missing a using directive,import_module
+ليش بطلعلي error CS1503: Argument 1: cannot convert from 'int' to 'string',type
+why do i get ValueError,value_format
+my code says error,type
+how do i fix the function returns undefined,null_reference
+why do i get Uncaught SyntaxError: Unexpected end of input,syntax
+كيف اصلح ZeroDivisionError: division by zero,zero_division
+"my code fails: total is set back to 0 on every round, so only the last number survives and 3 is printed instead of 6.",logic
+"Traceback (most recent call last): File ""main.py"", line 30, in <module> java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5",index
+i get System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.,index
+why do i get error,syntax
+what does IndexError mean,index
+TypeError: 'NoneType' object is not iterable ساعدني,null_reference
+"what does ValueError: not enough values to unpack (expected 2, got 1) mean",value_format
+help: error: package java.utils does not exist,import_module
+help: the loop runs one time too many,logic
+why do i get IndentationError: expected an indented block after 'if' statement on line 3,indentation
+كيف اصلح ZeroDivisionError: integer division or modulo by zero,zero_division
+KeyError: 'name' what am i doing wrong,index
+what does the while loop does not end mean,logic
+"ما فهمت هاد الخطأ error: class, interface, or enum expected",syntax
+ما فهمت هاد الخطأ the while loop does not end,logic
+"Traceback (most recent call last): File ""main.py"", line 19, in <module> SyntaxError: invalid character",syntax
+off-by-one with range python,logic
+my code fails: Java is case-sensitive and the class is String with a capital S. string is reported as: cannot find symbol.,logic
+my code says error CS0103: The name 'total' does not exist in the current context,name
+TypeError: Cannot read properties of null (reading 'value') on line 10,null_reference
+my code says Error: Cannot find module 'express',import_module
+help: ValueError,value_format
+how do i fix AttributeError,null_reference
+طلعلي هاد الخطأ the total is always 0,logic
+how do i fix error CS0103: The name 'total' does not exist in the current context,name
+AttributeError: 'NoneType' object has no attribute 'append',null_reference
+شو يعني the function returns undefined,null_reference
+how do i fix ReferenceError,name
+ما فهمت هاد الخطأ NameError,name
+الكود بطلع IndentationError: expected an indented block شو الحل,indentation
+الكود بطلع fatal error: iostream.h: No such file or directory شو الحل,import_module
+ليش بطلعلي java.lang.NullPointerException,null_reference
+شو يعني IndentationError: expected an indented block after function definition,indentation
+my code says my loop never stops,logic
+شو يعني IndentationError: unindent does not match any outer indentation level,indentation
+integer division in an average java,zero_division
+TypeError,type
+why do i get SyntaxError: unterminated string literal,syntax
+expecting a cast to round c#,logic
+why do i get java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5,index
+my code says the function returns undefined,null_reference
+TypeError: object of type 'int' has no len() on line 6,type
+الكود بطلع error شو الحل,type
+TabError: inconsistent use of tabs and spaces in indentation,indentation
+الكود ما بطبع اشي,logic
+java.lang.ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5,index
+i get TypeError: missing 1 required positional argument: 'name',type
+error IndentationError: unexpected indent in PHP,indentation
+TypeError: undefined is not an object ساعدني,null_reference
+ما فهمت هاد الخطأ the average prints Infinity,zero_division
+error: incompatible types: String cannot be converted to int,type
+my code says error: ';' expected,syntax
+"my code says java.lang.NumberFormatException: For input string: ""12a""",value_format
+IndentationError: unexpected indent,indentation
+printing instead of returning javascript,logic
+كيف اصلح SyntaxError: Unexpected token '}',syntax
+ما فهمت هاد الخطأ the condition is never true,logic
+i get SyntaxError: missing ) after argument list,syntax
+got this error: ValueError: too many values to unpack,value_format
+"Traceback (most recent call last): File ""main.py"", line 18, in <module> ImportError: cannot import name 'sqrt' from 'math'",import_module
+error: bad operand types for binary operator on line 14,type
+"Traceback (most recent call last): File ""main.py"", line 13, in <module> the program freezes",logic
+forgetting the $ before an interpolated string c#,logic
+ما فهمت هاد الخطأ ZeroDivisionError,zero_division
+i get IndexError: list index out of range,index
+عندي ايرور expected ';' before '}' token,syntax
+i get Uncaught ReferenceError: x is not defined,name
+كيف اصلح IndexError: list index out of range,index
+i get my function returns None,null_reference
+i get System.FormatException: Input string was not in a correct format.,value_format
+got this error: SyntaxError: invalid character,syntax
+عندي ايرور the program runs forever,logic
+how do i fix error: package java.utils does not exist,import_module
+my code says NameError: name 'total' is not defined,name
+help: System.IndexOutOfRangeException: Index was outside the bounds of the array.,index
+got this error: System.NullReferenceException,null_reference
+"how do i fix TypeError: list indices must be integers or slices, not str",type
+ReferenceError: Cannot access 'value' before initialization,name
+what does TabError: inconsistent use of tabs and spaces in indentation mean,indentation
+help: IndentationError: expected an indented block after function definition,indentation
+KeyError: 'age' on line 11,index
+got this error: ZeroDivisionError: division by zero,zero_division
+عندي ايرور error CS0103: The name 'total' does not exist in the current context,name
+ليش بطبع رقم غلط,logic
+help: System.FormatException: Input string was not in a correct format.,value_format
+help: ModuleNotFoundError: No module named 'request',import_module
+كيف اصلح NameError: name 'pritn' is not defined,name
+got this error: java.util.InputMismatchException,value_format
+i get AttributeError,null_reference
+"error Parse error: syntax error, unexpected end of file in PHP",syntax
+my code says error CS1503: Argument 1: cannot convert from 'int' to 'string',type
+why do i get UnboundLocalError,name
+ما فهمت هاد الخطأ NameError: name 'total' is not defined,name
+عندي ايرور ValueError: math domain error,value_format
+الكود ما بطبع اشي شو المشكله,logic
+error my loop never stops in Ruby,logic
+ZeroDivisionError ساعدني,zero_division
+"طلعلي هاد الخطأ error: class, interface, or enum expected",syntax
+why do i get the result is off by one,logic
+الكود بطلع ImportError: cannot import name 'sqrt' from 'math' شو الحل,import_module
+ما فهمت هاد الخطأ my loop never stops,logic
+"help: java.lang.StringIndexOutOfBoundsException: index 3, length 3",index
+what does TypeError: undefined is not an object mean,null_reference
+ليش بطلعلي SyntaxError: invalid syntax,syntax
+"why do i get java.lang.StringIndexOutOfBoundsException: index 3, length 3",index
+عندي ايرور NameError,name
+TypeError: x.map is not a function on line 20,type
+IndentationError: expected an indented block what am i doing wrong,indentation
+got this error: the result is NaN after dividing by count,zero_division
+عندي ايرور my function returns None,null_reference
+what does ReferenceError: Cannot access 'value' before initialization mean,name
+what does error CS0029: Cannot implicitly convert type 'string' to 'int' mean,type
+ليش بطبع اخر عنصر بس,logic
+java.lang.NumberFormatException,value_format
+what does java.lang.ArithmeticException: / by zero mean,zero_division
+"Traceback (most recent call last): File ""main.py"", line 24, in <module> ValueError: too many values to unpack",value_format
+"Traceback (most recent call last): File ""main.py"", line 37, in <module> IndexError: string index out of range",index
+ليش النتيجه غلط بس ما في ايرور,logic
+IndexError: list index out of range on line 27,index
+i get the while loop does not end,logic
+i get infinite loop,logic
+i get ZeroDivisionError: integer division or modulo by zero,zero_division
+braces in an arrow function without return javascript,logic
+"Traceback (most recent call last): File ""main.py"", line 17, in <module> error CS1513: } expected",syntax
+شو يعني IndentationError: expected an indented block after 'if' statement on line 3,indentation
+ليش بطلعلي infinite loop,logic
+got this error: Uncaught SyntaxError: Cannot use import statement outside a module,import_module
+i get TabError,indentation
+why do i get parseInt returns NaN,value_format
+why do i get IndentationError: expected an indented block after function definition,indentation
+الحلقه ما بتخلص,logic
+what does ValueError: invalid literal for int() with base 10: '' mean,value_format
+شو يعني TypeError: x.map is not a function,type
+got this error: ImportError: cannot import name 'sqrt' from 'math',import_module
+كيف اصلح System.Collections.Generic.KeyNotFoundException: The given key was not present in the dictionary.,index
+how do i fix TypeError,type
+my code says TypeError: missing 1 required positional argument: 'name',type
+it prints the wrong number what am i doing wrong,logic
+what does System.IndexOutOfRangeException: Index was outside the bounds of the array. mean,index
+NameError: name 'pritn' is not defined,name
+how do i fix ZeroDivisionError: division by zero,zero_division
+ليش بطلعلي Uncaught SyntaxError: Unexpected end of input,syntax
+كيف اصلح error CS0246: The type or namespace name 'Studnet' could not be found,name
+the average prints Infinity on line 13,zero_division
+why do i get ZeroDivisionError: division by zero,zero_division
+الكود بطلع ValueError: invalid literal for int() with base 10: 'abc' شو الحل,value_format
+"Traceback (most recent call last): File ""main.py"", line 17, in <module> TypeError: Cannot read properties of null (reading 'value')",null_reference
+got this error: TypeError,null_reference
+how do i fix IndentationError,indentation
+كيف اصلح Uncaught SyntaxError: Cannot use import statement outside a module,import_module
+how do i fix System.IndexOutOfRangeException: Index was outside the bounds of the array.,index
+System.ArgumentOutOfRangeException: Index was out of range on line 25,index
+شو يعني System.DivideByZeroException,zero_division
+عندي ايرور SyntaxError: missing ) after argument list,syntax
+help: System.DivideByZeroException: Attempted to divide by zero.,zero_division
+"Traceback (most recent call last): File ""main.py"", line 19, in <module> TypeError: 'NoneType' object is not subscriptable",null_reference
+my loop never stops,logic
+"my code fails: == compares object references, so it can be false even when the text is identical (for example text read with Scanner).",logic
+طلعلي هاد الخطأ NameError: name 'total' is not defined,name
+error CS1002: ; expected ساعدني,syntax
+got this error: SyntaxError,syntax
+the program freezes ساعدني,logic
+got this error: SyntaxError: missing ) after argument list,syntax
+ValueError: invalid literal for int() with base 10: 'abc' what am i doing wrong,value_format
+help: SyntaxError: missing ) after argument list,syntax
+ليش بطلعلي error CS0234: The type or namespace name 'Linq' does not exist in the namespace 'System',import_module
+"my code fails: double returns undefined, so result is NaN.",null_reference
+how do i fix ModuleNotFoundError: No module named 'request',import_module
+error TypeError: 'NoneType' object is not subscriptable in Ruby,null_reference
+"عندي ايرور java.lang.NumberFormatException: For input string: ""12a""",value_format
+شو يعني NameError,name
+عندي ايرور SyntaxError: expected ':',syntax
+help: IndexError: list index out of range,index
+got this error: error CS0234: The type or namespace name 'Linq' does not exist in the namespace 'System',import_module
+IndentationError: expected an indented block after 'if' statement on line 3 what am i doing wrong,indentation
+error TabError: inconsistent use of tabs and spaces in indentation in Ruby,indentation
+adding input without converting javascript,logic
+how do i fix ValueError,value_format
+error CS0103: The name 'total' does not exist in the current context what am i doing wrong,name

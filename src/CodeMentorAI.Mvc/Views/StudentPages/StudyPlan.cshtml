@@ -1,0 +1,113 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script>
+    <noscript><meta http-equiv="refresh" content="0;url=../auth/login.html"><style>body{display:none!important}</style></noscript>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My study plan | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/progress-page.css"><link rel="stylesheet" href="../../css/student-premium.css">
+    <script src="../../js/language-catalog.js" defer></script><script src="../../js/learning-language.js" defer></script>
+    <script src="../../js/workspace-shell.js" defer></script>
+    <script src="../../js/student-workspace.js" defer></script>
+    <link rel="stylesheet" href="../../css/student-redesign.css">
+    <link rel="stylesheet" href="../../css/insights.css?v=20261208f">
+    <script src="../../js/study-plan.js?v=20261204b" defer></script>
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="workspace-page student-premium sp-progress-page glass-ui">
+    <a href="#plan-main" class="skip-link">Skip to content</a>
+
+    <aside class="workspace-sidebar" id="workspace-sidebar">
+        <a href="../../index.html" class="logo">CodeMentor AI</a>
+        <p class="sidebar-label">STUDENT WORKSPACE</p>
+        <nav class="workspace-navigation" aria-label="Student navigation">
+            <a href="../../pages/student/dashboard.html">Dashboard</a>
+            <a href="../../pages/student/learning-path.html">Learning path</a>
+            <a href="../../pages/student/progress.html">My progress</a>
+            <a href="../../pages/student/study-plan.html" aria-current="page">My study plan</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <a href="../../pages/student/profile.html">Profile settings</a>
+            <button type="button" id="logout-button">Log out</button>
+        </div>
+    </aside>
+
+    <div class="workspace-body">
+        <header class="workspace-topbar">
+            <div class="workspace-topbar-left">
+                <button type="button" class="workspace-menu-toggle" id="workspace-menu-toggle" aria-label="Open navigation" aria-controls="workspace-sidebar" aria-expanded="false">☰</button>
+                <span>Student workspace / My study plan</span>
+            </div>
+            <a href="../../pages/student/profile.html" class="account-pill">
+                <span class="account-initials" id="account-initials">S</span>
+                <span id="account-name">Student</span>
+            </a>
+        </header>
+
+        <main class="workspace-main pg-main" id="plan-main">
+            <header class="pg-head">
+                <div class="pg-title-row">
+                    <h1>My study plan <span class="ins-ai-chip">AI</span></h1>
+                </div>
+                <p class="workspace-intro">A 7-day plan built from your next lessons, the topics you find hardest and open practice tasks, sized to the time you have each day.</p>
+            </header>
+
+            <p id="workspace-message" class="form-message" role="status" aria-live="polite"></p>
+
+            <section class="sp-card plan-controls" aria-labelledby="plan-time-title">
+                <div class="plan-time">
+                    <h2 class="sp-card-title" id="plan-time-title">Your time</h2>
+                    <p class="plan-average" id="plan-average">Measuring your study time…</p>
+                </div>
+                <form class="plan-form" id="plan-form">
+                    <div class="form-field">
+                        <label for="plan-minutes">Minutes I can study each day</label>
+                        <div class="plan-minutes-row">
+                            <input type="range" id="plan-minutes-range" min="10" max="180" step="5" value="30" aria-label="Minutes per day">
+                            <input type="number" id="plan-minutes" min="10" max="240" step="5" value="30" inputmode="numeric">
+                        </div>
+                    </div>
+                    <div class="plan-buttons">
+                        <button type="submit" class="button" id="plan-generate">Make my plan</button>
+                        <button type="button" class="button button-outline" id="plan-auto">Use my real average</button>
+                    </div>
+                </form>
+                <p class="form-message" id="plan-message" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="sp-card plan-coach" id="plan-coach" hidden aria-labelledby="plan-coach-title">
+                <h2 class="sp-card-title" id="plan-coach-title">Your coach says</h2>
+                <p id="plan-coach-text"></p>
+                <p class="sp-small" id="plan-meta"></p>
+            </section>
+
+            <section aria-labelledby="plan-week-title">
+                <h2 class="plan-week-title" id="plan-week-title">This week</h2>
+                <p class="sp-small" id="plan-progress"></p>
+                <ol class="plan-week" id="plan-week"></ol>
+                <div class="review-empty-state" id="plan-empty" hidden>
+                    <h3>No plan yet</h3>
+                    <p>Choose your minutes per day and select Make my plan.</p>
+                </div>
+            </section>
+
+            <section class="sp-card plan-time-chart" aria-labelledby="plan-chart-title">
+                <h2 class="sp-card-title" id="plan-chart-title">Study minutes, last 7 days</h2>
+                <div class="ins-days plan-days" id="plan-days"></div>
+                <p class="sp-small">Counted only while a CodeMentor page is open in front of you and you are using it.</p>
+            </section>
+
+            <footer class="workspace-footer">CodeMentor AI · My study plan</footer>
+        </main>
+    </div>
+</body>
+</html>

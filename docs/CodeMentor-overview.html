@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeMentor AI · The whole platform on one page</title>
+<style>
+:root{
+  --wine:#2b0a12; --wine-2:#4a1420; --wine-soft:#6d2a38; --sky:#b1d4e1; --mist:#dce9ef; --card:#eef5f8;
+  --ink:#1d0b10; --muted:#5b4a50; --line:#c4d9e2; --ai:#7a3cf0; --ai-bg:#efe7ff; --ok:#1d6b4a; --ok-bg:#dff3e9;
+  --r:18px; --shadow:0 1px 2px rgba(43,10,18,.06),0 8px 24px rgba(43,10,18,.07);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--sky)}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:var(--wine);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:18px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px}
+.brand i{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#fff;color:var(--wine);font-style:normal;font-weight:800}
+.top nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:14px;padding:7px 12px;border-radius:10px;opacity:.85}
+.top nav a:hover{background:var(--wine-2);opacity:1}
+
+/* hero */
+.hero{padding:56px 0 34px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--wine-soft)}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.04;margin:10px 0 14px;color:var(--wine);letter-spacing:-.02em}
+.lead{max-width:760px;font-size:19px;color:var(--muted);margin:0}
+.stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:30px}
+.stat{background:var(--card);border-radius:16px;padding:16px 16px 14px;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:30px;line-height:1;color:var(--wine)}
+.stat span{font-size:13px;color:var(--muted)}
+
+section{padding:34px 0}
+h2{font-size:30px;margin:6px 0 6px;color:var(--wine);letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 22px;max-width:760px}
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:22px}
+
+/* architecture */
+.arch svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* roles */
+.roles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.role h3{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:21px;color:var(--wine)}
+.role h3 em{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--wine);color:#fff;font-size:17px}
+.role p.who{margin:0 0 14px;color:var(--muted);font-size:14px}
+.group{margin:12px 0 0}
+.group h4{margin:0 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--wine-soft)}
+.group ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.group li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:14px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.chip{font-size:10.5px;font-weight:800;letter-spacing:.06em;padding:2px 7px;border-radius:999px;background:var(--ai-bg);color:var(--ai);white-space:nowrap}
+.chip.new{background:var(--ok-bg);color:var(--ok)}
+
+/* journey */
+.journey{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s}
+.step{position:relative;background:var(--card);border-radius:16px;padding:16px 14px 14px;box-shadow:var(--shadow)}
+.step::before{counter-increment:s;content:"0" counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:var(--wine);color:#fff;font-size:12px;font-weight:800;margin-bottom:10px}
+.step b{display:block;color:var(--wine);margin-bottom:4px}
+.step span{font-size:13.5px;color:var(--muted)}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:20px;color:var(--wine-soft);font-weight:800;z-index:1}
+.helper{margin-top:12px;display:flex;gap:10px;align-items:center;background:var(--ai-bg);color:#3a1b78;border-radius:14px;padding:12px 16px;font-size:14.5px}
+
+/* AI */
+.ai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ai .card h3{margin:0 0 2px;font-size:19px;color:var(--wine);display:flex;gap:10px;align-items:center}
+.ai .how{font-size:12px;font-weight:700;color:var(--ai);letter-spacing:.04em;text-transform:uppercase;margin:0 0 10px}
+.ai ul{margin:0;padding-left:18px;font-size:14.5px}
+.ai li{margin:3px 0}
+.where{margin-top:12px;font-size:13px;color:var(--muted);border-top:1px dashed var(--line);padding-top:10px}
+.where b{color:var(--wine)}
+
+/* quality */
+.quality{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.quality h3{margin:0 0 8px;font-size:17px;color:var(--wine)}
+.quality ul{margin:0;padding-left:18px;font-size:14.5px}
+.quality li{margin:3px 0}
+
+/* demo */
+.demo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;align-items:start}
+.demo ol{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:d}
+.demo li{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px}
+.demo li::before{counter-increment:d;content:counter(d);display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--wine);color:#fff;font-weight:800;font-size:13px}
+.demo li b{display:block;color:var(--wine)}
+.demo li span{font-size:13.5px;color:var(--muted)}
+.demo li time{font-size:12px;font-weight:700;color:var(--wine-soft);white-space:nowrap}
+.say{background:var(--wine);color:#fff}
+.say h3{margin:0 0 10px;color:#fff}
+.say p{margin:0 0 10px;font-size:15px;opacity:.95}
+.say .q{background:var(--wine-2);border-radius:12px;padding:10px 12px;margin-top:8px;font-size:14px}
+.say .q b{display:block;margin-bottom:2px}
+
+footer{padding:28px 0 50px;color:var(--muted);font-size:13px}
+
+@media (max-width:980px){
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .roles,.quality{grid-template-columns:1fr}
+  .journey{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .step::after{display:none}
+  .ai,.demo{grid-template-columns:1fr}
+  .top nav{display:none}
+}
+@media print{.top{position:static}body{background:#fff}.card,.stat,.step{box-shadow:none;border:1px solid var(--line)}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><i>C</i>CodeMentor AI · Platform overview</div>
+    <nav>
+      <a href="#architecture">How it's built</a><a href="#roles">Who uses it</a><a href="#journey">Student journey</a>
+      <a href="#ai">AI</a><a href="#quality">Security &amp; quality</a><a href="#demo">Demo plan</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <div class="eyebrow">Full-stack graduation project · ASP.NET Core MVC · SQL Server · AI</div>
+    <h1>Learn to code, practise, get hired,<br>with an AI mentor beside you.</h1>
+    <p class="lead">CodeMentor AI is a learning platform for programming. Students follow a levelled path, practise in a real
+      code editor, take graded quizzes and get help from an AI that sees the page they are on. Admins watch every student's
+      level and who needs attention, and companies find trained students for internships and jobs.</p>
+    <div class="stats">
+      <div class="stat"><b>3</b><span>roles: student, admin, company</span></div>
+      <div class="stat"><b>52</b><span>database tables</span></div>
+      <div class="stat"><b>20</b><span>SQL triggers · 81 checks</span></div>
+      <div class="stat"><b>45+</b><span>REST API endpoints</span></div>
+      <div class="stat"><b>4</b><span>AI features</span></div>
+      <div class="stat"><b>460+</b><span>automated tests (unit + smoke)</span></div>
+    </div>
+  </div>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture">
+    <div class="eyebrow">01 · How it's built</div>
+    <h2>One server, three layers, one database</h2>
+    <p class="sub">The browser never talks to the database or to the AI provider directly. Everything goes through the
+      ASP.NET Core server, which checks the session, the role and the CSRF token first.</p>
+    <div class="card arch">
+      <svg viewBox="0 0 1100 380" role="img" aria-label="Architecture: browser, ASP.NET Core server, SQL Server and AI">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6d2a38"/></marker>
+        </defs>
+        <style>
+          .bx{fill:#fff;stroke:#c4d9e2;stroke-width:1.5}.hd{font:700 15px Segoe UI,sans-serif;fill:#2b0a12}.tx{font:13px Segoe UI,sans-serif;fill:#5b4a50}
+          .ln{stroke:#6d2a38;stroke-width:2;fill:none;marker-end:url(#ar)}.lb{font:600 12px Segoe UI,sans-serif;fill:#6d2a38}
+          .srv{fill:#2b0a12}.srvt{font:700 16px Segoe UI,sans-serif;fill:#fff}.ai{fill:#efe7ff;stroke:#7a3cf0;stroke-width:1.5}
+          .ait{font:700 14px Segoe UI,sans-serif;fill:#4b1fb0}
+        </style>
+        <!-- browser -->
+        <rect class="bx" x="10" y="40" width="210" height="300" rx="16"/>
+        <text class="hd" x="30" y="72">Browser</text>
+        <text class="tx" x="30" y="100">92 Razor pages</text>
+        <text class="tx" x="30" y="122">HTML · CSS · JavaScript</text>
+        <text class="tx" x="30" y="144">Code runner in the page</text>
+        <text class="tx" x="30" y="166">Study-time heartbeat (30 s)</text>
+        <text class="tx" x="30" y="188">Screenshot capture</text>
+        <text class="tx" x="30" y="232">Session cookie</text>
+        <text class="tx" x="30" y="254">(HttpOnly, SameSite)</text>
+        <text class="tx" x="30" y="276">+ CSRF token</text>
+        <!-- server -->
+        <rect class="srv" x="300" y="20" width="470" height="340" rx="18"/>
+        <text class="srvt" x="324" y="52">ASP.NET Core MVC server (.NET 10)</text>
+        <rect x="324" y="70" width="200" height="120" rx="12" fill="#4a1420"/>
+        <text class="srvt" x="340" y="98" style="font-size:14px">Controllers</text>
+        <text x="340" y="122" fill="#f3dfe4" style="font:13px Segoe UI">18 page + API controllers</text>
+        <text x="340" y="144" fill="#f3dfe4" style="font:13px Segoe UI">Auth middleware · roles</text>
+        <text x="340" y="166" fill="#f3dfe4" style="font:13px Segoe UI">Rate limits · CSRF</text>
+        <rect x="546" y="70" width="200" height="120" rx="12" fill="#4a1420"/>
+        <text class="srvt" x="562" y="98" style="font-size:14px">Services</text>
+        <text x="562" y="122" fill="#f3dfe4" style="font:13px Segoe UI">Auth · Student · Admin</text>
+        <text x="562" y="144" fill="#f3dfe4" style="font:13px Segoe UI">Companies · Mentoring</text>
+        <text x="562" y="166" fill="#f3dfe4" style="font:13px Segoe UI">Assistant · Insights · Study</text>
+        <rect x="324" y="210" width="200" height="126" rx="12" fill="#4a1420"/>
+        <text class="srvt" x="340" y="238" style="font-size:14px">EF Core</text>
+        <text x="340" y="262" fill="#f3dfe4" style="font:13px Segoe UI">DbContext · 15 migrations</text>
+        <text x="340" y="284" fill="#f3dfe4" style="font:13px Segoe UI">Curriculum seeder</text>
+        <rect class="ai" x="546" y="210" width="200" height="126" rx="12"/>
+        <text class="ait" x="562" y="238">AI inside the server</text>
+        <text x="562" y="262" fill="#4b1fb0" style="font:13px Segoe UI">Risk model (ONNX Runtime)</text>
+        <text x="562" y="284" fill="#4b1fb0" style="font:13px Segoe UI">Mastery (BKT)</text>
+        <text x="562" y="306" fill="#4b1fb0" style="font:13px Segoe UI">7-day plan builder</text>
+        <!-- db -->
+        <rect class="bx" x="860" y="40" width="230" height="170" rx="16"/>
+        <text class="hd" x="880" y="72">SQL Server</text>
+        <text class="tx" x="880" y="100">52 tables · 3 views</text>
+        <text class="tx" x="880" y="122">20 triggers · 81 checks</text>
+        <text class="tx" x="880" y="144">3 stored procedures</text>
+        <text class="tx" x="880" y="166">Foreign keys + cascades</text>
+        <text class="tx" x="880" y="188">Backup in /database</text>
+        <!-- llm -->
+        <rect class="ai" x="860" y="240" width="230" height="100" rx="16"/>
+        <text class="ait" x="880" y="270">Gemini (LLM)</text>
+        <text x="880" y="294" fill="#4b1fb0" style="font:13px Segoe UI">Chat · summaries · coach notes</text>
+        <text x="880" y="316" fill="#4b1fb0" style="font:13px Segoe UI">Key only on the server</text>
+        <!-- arrows -->
+        <path class="ln" d="M222 150 H318"/><text class="lb" x="232" y="140">JSON API</text>
+        <path class="ln" d="M524 130 H540"/>
+        <path class="ln" d="M424 192 V204"/>
+        <path class="ln" d="M772 120 H854"/><text class="lb" x="782" y="110">SQL</text>
+        <path class="ln" d="M772 290 H854"/><text class="lb" x="782" y="280">API call</text>
+      </svg>
+      <div class="legend"><span style="--c:#2b0a12">Server code (C#)</span><span style="--c:#efe7ff">AI parts</span><span style="--c:#fff">Browser and database</span></div>
+    </div>
+  </section>
+
+  <!-- ROLES -->
+  <section id="roles">
+    <div class="eyebrow">02 · Who uses it</div>
+    <h2>Three workspaces, one platform</h2>
+    <p class="sub">Each role signs in to its own workspace with its own sidebar. The server checks the role on every
+      request, so a student can never open an admin page or another student's data.</p>
+    <div class="roles">
+      <div class="card role">
+        <h3><em>S</em>Student</h3>
+        <p class="who">Learns, practises and builds a profile for jobs.</p>
+        <div class="group"><h4>Learn</h4><ul>
+          <li>Dashboard · Today card <span class="chip">AI</span></li><li>Learning path (levels unlock in order)</li><li>Lessons + lesson checks</li>
+          <li>Practice tasks + code editor</li><li>Level quizzes (graded on server)</li>
+          <li>My progress · My level <span class="chip">AI</span></li><li>My study plan <span class="chip">AI</span></li>
+        </ul></div>
+        <div class="group"><h4>Grow</h4><ul>
+          <li>Projects · Badges</li><li>Virtual internship</li><li>Jobs &amp; training</li>
+        </ul></div>
+        <div class="group"><h4>Support</h4><ul>
+          <li>Ask CodeMentor (page + screenshot) <span class="chip">AI</span></li><li>Community</li><li>Tutoring sessions</li>
+        </ul></div>
+      </div>
+      <div class="card role">
+        <h3><em>A</em>Admin</h3>
+        <p class="who">Runs the platform and watches learning quality.</p>
+        <div class="group"><h4>Overview</h4><ul>
+          <li>Dashboard</li><li>Analytics</li>
+        </ul></div>
+        <div class="group"><h4>People</h4><ul>
+          <li>Students</li><li>Student insights <span class="chip">AI</span></li><li>Account access (approve, suspend, roles)</li>
+          <li>Companies (review)</li><li>Student tutors &amp; oversight</li>
+        </ul></div>
+        <div class="group"><h4>Content &amp; sessions</h4><ul>
+          <li>Learning paths, levels, lessons</li><li>Platform sessions · bookings</li><li>Availability &amp; pricing</li>
+          <li>Community requests</li>
+        </ul></div>
+      </div>
+      <div class="card role">
+        <h3><em>C</em>Company</h3>
+        <p class="who">Posts opportunities and hires trained students.</p>
+        <div class="group"><h4>Hiring</h4><ul>
+          <li>Dashboard</li><li>Opportunities &amp; jobs</li><li>Applications</li><li>Talent directory</li>
+        </ul></div>
+        <div class="group"><h4>Talk</h4><ul>
+          <li>Messages &amp; interviews</li><li>Company profile</li>
+        </ul></div>
+        <div class="group"><h4>Approval</h4><ul>
+          <li>New companies wait for admin review</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- JOURNEY -->
+  <section id="journey">
+    <div class="eyebrow">03 · Student journey</div>
+    <h2>From sign-up to a job, step by step</h2>
+    <p class="sub">The same four steps (My path · Learn · Practise · Quiz &amp; progress) sit at the top of every learning
+      page, so the student always knows where they are.</p>
+    <div class="journey">
+      <div class="step"><b>Sign up</b><span>Email verification, profile, language and goal.</span></div>
+      <div class="step"><b>Placement</b><span>Short test sets the starting level.</span></div>
+      <div class="step"><b>Learn</b><span>Lessons with examples, mistakes and checks.</span></div>
+      <div class="step"><b>Practise</b><span>Real code tasks, tested on the server.</span></div>
+      <div class="step"><b>Quiz</b><span>Pass 70% to unlock the next level.</span></div>
+      <div class="step"><b>Grow</b><span>Projects, badges, internship, jobs.</span></div>
+    </div>
+    <div class="helper"><span class="chip">AI</span> At every step: Ask CodeMentor sees the lesson, the student's code and
+      the last error, or a screenshot, and explains without giving away quiz answers.</div>
+  </section>
+
+  <!-- AI -->
+  <section id="ai">
+    <div class="eyebrow">04 · The AI layer</div>
+    <h2>Four AI features, each with the right tool</h2>
+    <p class="sub">Machine learning where numbers decide, a language model where words help. Everything except the
+      written text works with no internet and no API key.</p>
+    <div class="ai">
+      <div class="card">
+        <h3>Needs-attention model <span class="chip">ML</span></h3>
+        <p class="how">Logistic regression · ONNX Runtime · on the server</p>
+        <ul>
+          <li>14 learning signals per student (activity, accuracy, code pass rate, quiz score, days away, trend…)</li>
+          <li>Probability + threshold 0.38 → "Needs attention"</li>
+          <li>Shows the top 3 reasons: exact, because the model is linear</li>
+          <li>Pilot: trained on simulated data, test AUC 0.676</li>
+        </ul>
+        <p class="where">Where: <b>Admin → Student insights (AI)</b></p>
+      </div>
+      <div class="card">
+        <h3>Level &amp; mastery <span class="chip">ML</span></h3>
+        <p class="how">Bayesian Knowledge Tracing per topic</p>
+        <ul>
+          <li>Every answer updates the chance the student knows the topic</li>
+          <li>Level: Beginner → Developing → Proficient → Advanced</li>
+          <li>Strongest topics and what to focus on</li>
+          <li>Students see encouragement, never the word "risk"</li>
+        </ul>
+        <p class="where">Where: <b>Student → My progress</b> and the admin drawer</p>
+      </div>
+      <div class="card">
+        <h3>Study time &amp; 7-day plan <span class="chip">AI</span></h3>
+        <p class="how">Real tracked minutes + rules + optional LLM note</p>
+        <ul>
+          <li>Counts study time only while the tab is open and the student is active</li>
+          <li>Plan from chosen or real daily minutes, next lessons, weak topics, tasks</li>
+          <li>Review days, weekly quiz day, tick days as done</li>
+        </ul>
+        <p class="where">Where: <b>Student → My study plan</b></p>
+      </div>
+      <div class="card">
+        <h3>Ask CodeMentor <span class="chip">LLM</span></h3>
+        <p class="how">Gemini through the server · page context · images</p>
+        <ul>
+          <li>Knows the lesson, the code and the last error on screen</li>
+          <li>📎 upload · 📸 capture screen · paste, up to 2 MB, checked by content</li>
+          <li>Never reveals quiz answers; the key never reaches the browser</li>
+        </ul>
+        <p class="where">Where: <b>the Ask CodeMentor button on every page</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUALITY -->
+  <section id="quality">
+    <div class="eyebrow">05 · Security &amp; quality</div>
+    <h2>Built to be trusted</h2>
+    <p class="sub">The rules live on the server and in the database, not only in the page.</p>
+    <div class="quality">
+      <div class="card"><h3>Security</h3><ul>
+        <li>Hashed passwords (ASP.NET Core PasswordHasher)</li><li>HttpOnly, SameSite session cookies</li>
+        <li>CSRF token on every change</li><li>Role checks on every API</li><li>Rate limits on sign-in and AI</li>
+        <li>Email verification, password reset</li><li>Secrets in user-secrets, not in code</li>
+      </ul></div>
+      <div class="card"><h3>Data integrity</h3><ul>
+        <li>52 tables with foreign keys</li><li>81 check constraints</li><li>20 triggers that keep records consistent</li>
+        <li>Quizzes graded on the server</li><li>Additive migrations, backups before changes</li>
+      </ul></div>
+      <div class="card"><h3>Testing</h3><ul>
+        <li>83 xUnit tests (incl. the AI model)</li><li>~400 end-to-end smoke checks across 11 areas</li>
+        <li>Browser checks for every new page</li><li>Pages load without layout jumps and crossfade between pages</li>
+      </ul></div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section id="demo">
+    <div class="eyebrow">06 · Demo plan</div>
+    <h2>Ten minutes that show everything</h2>
+    <p class="sub">Open the site with Ctrl+F5 in Visual Studio first. Use the test accounts in docs/TEST-ACCOUNTS.txt.</p>
+    <div class="demo">
+      <ol>
+        <li><div><b>Home page → sign up</b><span>Show email verification and the welcome guide.</span></div><time>1 min</time></li>
+        <li><div><b>Learning path → a lesson</b><span>The journey bar, examples, a lesson check.</span></div><time>1 min</time></li>
+        <li><div><b>Ask CodeMentor on the lesson</b><span>Ask "explain this", then attach an error screenshot.</span></div><time>1.5 min</time></li>
+        <li><div><b>Practice task in the code editor</b><span>Run code, tests pass on the server.</span></div><time>1 min</time></li>
+        <li><div><b>My progress → My level</b><span>BKT level and topics to focus on.</span></div><time>1 min</time></li>
+        <li><div><b>My study plan</b><span>Pick 45 min/day, make the plan, tick a day.</span></div><time>1 min</time></li>
+        <li><div><b>Admin → Student insights (AI)</b><span>Filters, open a student, reasons, mastery, AI summary.</span></div><time>2 min</time></li>
+        <li><div><b>Admin → Companies · Company workspace</b><span>Approve a company, show jobs and applicants.</span></div><time>1.5 min</time></li>
+      </ol>
+      <div class="card say">
+        <h3>If the doctor asks…</h3>
+        <div class="q"><b>Why ONNX?</b>The model is trained once in Python and runs inside .NET with no Python and no internet.</div>
+        <div class="q"><b>Is the model accurate?</b>It's a pilot on simulated data (AUC 0.676). It flags students to look at; it never decides alone. It will be retrained on real data.</div>
+        <div class="q"><b>Why is everyone "needs attention"?</b>Nobody studied in the last 14 days on this database. Study a little and press Recompute.</div>
+        <div class="q"><b>Can a student cheat with the AI?</b>On quiz pages it explains but never gives the answer, and quizzes are graded on the server.</div>
+        <div class="q"><b>Where is the API key?</b>In .NET user-secrets on the server, never in the page or in Git.</div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">CodeMentor AI · ASP.NET Core MVC (.NET 10) · EF Core · SQL Server · ONNX Runtime · Gemini · Details: README.md and docs/ai-model.md</footer>
+</body>
+</html>

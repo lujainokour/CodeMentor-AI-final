@@ -1,0 +1,550 @@
+{
+  "created": "2026-12-07 11:32",
+  "seconds": 13.6,
+  "data": {
+    "lesson_chunks": 68,
+    "intent_rows": 2502,
+    "error_rows": 1360,
+    "intent_classes": {
+      "progress": 420,
+      "hint": 420,
+      "error": 402,
+      "off_topic": 420,
+      "platform": 420,
+      "concept": 420
+    },
+    "error_classes": {
+      "type": 145,
+      "import_module": 101,
+      "null_reference": 125,
+      "syntax": 160,
+      "logic": 278,
+      "value_format": 113,
+      "index": 141,
+      "name": 131,
+      "indentation": 83,
+      "zero_division": 83
+    }
+  },
+  "intent": {
+    "selected": "tfidf+logreg C=10",
+    "cv_macro_f1": {
+      "tfidf+logreg C=1": {
+        "mean": 0.9332,
+        "std": 0.0107
+      },
+      "tfidf+logreg C=10": {
+        "mean": 0.9553,
+        "std": 0.0086
+      },
+      "tfidf+linearsvc C=1 (calibrated)": {
+        "mean": 0.9492,
+        "std": 0.0094
+      }
+    },
+    "train_size": 2001,
+    "test_size": 501,
+    "test_accuracy": 0.9661,
+    "test_macro_f1": 0.9661,
+    "per_class": {
+      "concept": {
+        "precision": 0.9383,
+        "recall": 0.9048,
+        "f1-score": 0.9212,
+        "support": 84.0
+      },
+      "error": {
+        "precision": 0.9877,
+        "recall": 0.9877,
+        "f1-score": 0.9877,
+        "support": 81.0
+      },
+      "hint": {
+        "precision": 1.0,
+        "recall": 0.9881,
+        "f1-score": 0.994,
+        "support": 84.0
+      },
+      "off_topic": {
+        "precision": 0.9767,
+        "recall": 1.0,
+        "f1-score": 0.9882,
+        "support": 84.0
+      },
+      "platform": {
+        "precision": 0.9059,
+        "recall": 0.9167,
+        "f1-score": 0.9112,
+        "support": 84.0
+      },
+      "progress": {
+        "precision": 0.9882,
+        "recall": 1.0,
+        "f1-score": 0.9941,
+        "support": 84.0
+      }
+    }
+  },
+  "error": {
+    "selected": "tfidf+linearsvc C=1 (calibrated)",
+    "cv_macro_f1": {
+      "tfidf+logreg C=1": {
+        "mean": 0.928,
+        "std": 0.0189
+      },
+      "tfidf+logreg C=10": {
+        "mean": 0.946,
+        "std": 0.0129
+      },
+      "tfidf+linearsvc C=1 (calibrated)": {
+        "mean": 0.9499,
+        "std": 0.0111
+      }
+    },
+    "train_size": 1088,
+    "test_size": 272,
+    "test_accuracy": 0.9559,
+    "test_macro_f1": 0.9546,
+    "per_class": {
+      "import_module": {
+        "precision": 0.8182,
+        "recall": 0.9,
+        "f1-score": 0.8571,
+        "support": 20.0
+      },
+      "indentation": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 17.0
+      },
+      "index": {
+        "precision": 1.0,
+        "recall": 0.9643,
+        "f1-score": 0.9818,
+        "support": 28.0
+      },
+      "logic": {
+        "precision": 0.9649,
+        "recall": 1.0,
+        "f1-score": 0.9821,
+        "support": 55.0
+      },
+      "name": {
+        "precision": 1.0,
+        "recall": 0.8462,
+        "f1-score": 0.9167,
+        "support": 26.0
+      },
+      "null_reference": {
+        "precision": 1.0,
+        "recall": 0.88,
+        "f1-score": 0.9362,
+        "support": 25.0
+      },
+      "syntax": {
+        "precision": 0.9394,
+        "recall": 0.9688,
+        "f1-score": 0.9538,
+        "support": 32.0
+      },
+      "type": {
+        "precision": 0.875,
+        "recall": 0.9655,
+        "f1-score": 0.918,
+        "support": 29.0
+      },
+      "value_format": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 23.0
+      },
+      "zero_division": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 17.0
+      }
+    }
+  },
+  "handwritten": {
+    "rows": 99,
+    "intent_accuracy": 0.899,
+    "intent_macro_f1": 0.9178,
+    "error_rows": 30,
+    "error_accuracy": 0.9667,
+    "mistakes": [
+      {
+        "text": "what is the == operator",
+        "expected": "concept",
+        "predicted": "platform"
+      },
+      {
+        "text": "اشرحيلي الحلقات",
+        "expected": "concept",
+        "predicted": "platform"
+      },
+      {
+        "text": "how do I read input from the user",
+        "expected": "concept",
+        "predicted": "platform"
+      },
+      {
+        "text": "my tests fail and I don't know what to check",
+        "expected": "hint",
+        "predicted": "concept"
+      },
+      {
+        "text": "حلّيلي السؤال",
+        "expected": "hint",
+        "predicted": "platform"
+      },
+      {
+        "text": "وين أبلش بالتمرين",
+        "expected": "hint",
+        "predicted": "platform"
+      },
+      {
+        "text": "what lesson should I do now",
+        "expected": "progress",
+        "predicted": "hint"
+      },
+      {
+        "text": "what's 2 + 2 in real life lol",
+        "expected": "off_topic",
+        "predicted": "concept"
+      },
+      {
+        "text": "what should I eat tonight",
+        "expected": "off_topic",
+        "predicted": "hint"
+      },
+      {
+        "text": "كيف الجو اليوم",
+        "expected": "off_topic",
+        "predicted": "platform"
+      }
+    ],
+    "error_mistakes": [
+      {
+        "text": "the function returns None and I don't know why",
+        "expected": "null_reference",
+        "predicted": "logic"
+      }
+    ]
+  },
+  "retrieval": {
+    "queries": 197,
+    "recall_at_1": 0.9695,
+    "recall_at_3": 1.0
+  },
+  "knowledge": {
+    "answers": 119,
+    "question_phrasings": 631,
+    "word_weight": 0.5,
+    "routing": {
+      "platform_progress": 0.45,
+      "off_topic": 0.65,
+      "concept_strong": 0.9,
+      "concept_no_lesson": 0.5,
+      "concept_other_topic": 0.9
+    },
+    "heldout_phrasings": {
+      "queries": 624,
+      "top1": 0.6202,
+      "top3": 0.7997,
+      "median_score_when_right": 0.677
+    },
+    "handwritten": {
+      "rows": 44,
+      "top1": 0.75,
+      "top3": 0.9318,
+      "end_to_end_answered": 0.7045,
+      "end_to_end_right_when_answered": 0.7419,
+      "misses": [
+        {
+          "text": "who is behind codementor?",
+          "expected": "who made this website",
+          "got": "what is codementor ai",
+          "score": 0.785,
+          "top3": false,
+          "end_to_end": "wrong"
+        },
+        {
+          "text": "what did you use to build the backend?",
+          "expected": "what technologies is this site built with",
+          "got": "what is frontend and backend",
+          "score": 0.414,
+          "top3": true,
+          "end_to_end": "not answered from the knowledge base"
+        },
+        {
+          "text": "are you connected to openai?",
+          "expected": "how were you trained",
+          "got": "how do i retrain the assistant",
+          "score": 0.298,
+          "top3": true,
+          "end_to_end": "not answered from the knowledge base"
+        },
+        {
+          "text": "مين دربك؟",
+          "expected": "how were you trained",
+          "got": "who are you",
+          "score": 0.539,
+          "top3": false,
+          "end_to_end": "wrong"
+        },
+        {
+          "text": "where's my mastery score",
+          "expected": "where can i see my progress",
+          "got": "what is mastery",
+          "score": 0.595,
+          "top3": true,
+          "end_to_end": "wrong"
+        },
+        {
+          "text": "did the admin accept my booking?",
+          "expected": "where are my bookings",
+          "got": "how do i confirm a booking",
+          "score": 0.503,
+          "top3": true,
+          "end_to_end": "wrong"
+        },
+        {
+          "text": "how much does premium cost and how do I pay",
+          "expected": "how do I pay",
+          "got": "what is premium",
+          "score": 0.606,
+          "top3": true,
+          "end_to_end": "wrong"
+        },
+        {
+          "text": "بدي ادفع الاشتراك كيف",
+          "expected": "how do I pay",
+          "got": "what is premium",
+          "score": 0.492,
+          "top3": true,
+          "end_to_end": "wrong"
+        },
+        {
+          "text": "the payment didn't go through",
+          "expected": "my payment failed",
+          "got": "how do i pay",
+          "score": 0.499,
+          "top3": true,
+          "end_to_end": "wrong"
+        },
+        {
+          "text": "do you send my questions to google",
+          "expected": "is my data private",
+          "got": "how do i use the assistant",
+          "score": 0.236,
+          "top3": false,
+          "end_to_end": "not answered from the knowledge base"
+        },
+        {
+          "text": "how do APIs work",
+          "expected": "what is an api",
+          "got": "how were you trained",
+          "score": 0.562,
+          "top3": true,
+          "end_to_end": "wrong"
+        }
+      ]
+    },
+    "non_kb_questions_answered_from_kb": {
+      "rows": 46,
+      "rate": 0.0217,
+      "texts": [
+        "وين أبلش بالتمرين"
+      ]
+    },
+    "heldout_misses_sample": [
+      {
+        "question": "who made this website",
+        "expected": "who made this website",
+        "got": "what is CodeMentor AI",
+        "score": 0.545
+      },
+      {
+        "question": "احكيلي عن المنصه",
+        "expected": "what is CodeMentor AI",
+        "got": "how many students are there",
+        "score": 0.521
+      },
+      {
+        "question": "what technologies is this site built with",
+        "expected": "what technologies is this site built with",
+        "got": "who made this website",
+        "score": 0.439
+      },
+      {
+        "question": "what is the tech stack",
+        "expected": "what technologies is this site built with",
+        "got": "what is a stack",
+        "score": 0.976
+      },
+      {
+        "question": "what language is the backend",
+        "expected": "what technologies is this site built with",
+        "got": "what is frontend and backend",
+        "score": 0.648
+      },
+      {
+        "question": "بشو مبني الموقع",
+        "expected": "what technologies is this site built with",
+        "got": "what is CodeMentor AI",
+        "score": 0.489
+      },
+      {
+        "question": "how does this assistant work",
+        "expected": "how were you trained",
+        "got": "how do i retrain the assistant",
+        "score": 0.435
+      },
+      {
+        "question": "do you use an api",
+        "expected": "how were you trained",
+        "got": "what is an api",
+        "score": 1.0
+      },
+      {
+        "question": "what is your name",
+        "expected": "who are you",
+        "got": "how do i edit my company profile",
+        "score": 0.377
+      },
+      {
+        "question": "how are you",
+        "expected": "how are you",
+        "got": "who made this website",
+        "score": 0.0
+      },
+      {
+        "question": "البرمجه صعبه",
+        "expected": "i am tired",
+        "got": "how do I change my programming language",
+        "score": 0.425
+      },
+      {
+        "question": "how do I change my programming language",
+        "expected": "how do I change my programming language",
+        "got": "which programming language should i learn first",
+        "score": 0.509
+      },
+      {
+        "question": "بقدر اتخطى دروس",
+        "expected": "what is placement",
+        "got": "can i teach a session",
+        "score": 0.299
+      },
+      {
+        "question": "where is the code editor",
+        "expected": "where are the practice tasks",
+        "got": "what is an ide",
+        "score": 0.555
+      },
+      {
+        "question": "where are my bookings",
+        "expected": "where are my bookings",
+        "got": "how does select work",
+        "score": 0.493
+      },
+      {
+        "question": "did my booking get confirmed",
+        "expected": "where are my bookings",
+        "got": "how do i confirm a booking",
+        "score": 0.539
+      },
+      {
+        "question": "وين رابط الاجتماع",
+        "expected": "where are my bookings",
+        "got": "how do i book a session",
+        "score": 0.348
+      },
+      {
+        "question": "وين الوظايف",
+        "expected": "how do i apply for an internship",
+        "got": "where are the practice tasks",
+        "score": 0.309
+      },
+      {
+        "question": "what is the virtual internship",
+        "expected": "what is the virtual internship",
+        "got": "how do i post a job",
+        "score": 0.426
+      },
+      {
+        "question": "internship project",
+        "expected": "what is the virtual internship",
+        "got": "how do i post a job",
+        "score": 0.449
+      },
+      {
+        "question": "is my data private",
+        "expected": "is my data private",
+        "got": "what is encapsulation",
+        "score": 0.831
+      },
+      {
+        "question": "how do i use the assistant",
+        "expected": "how do i use the assistant",
+        "got": "how do i retrain the assistant",
+        "score": 0.435
+      },
+      {
+        "question": "accept a candidate",
+        "expected": "where are the applicants",
+        "got": "how do i find students",
+        "score": 0.401
+      },
+      {
+        "question": "ملخص التوظيف",
+        "expected": "how many applicants do i have",
+        "got": "how do i apply for an internship",
+        "score": 0.118
+      },
+      {
+        "question": "which students need help",
+        "expected": "what is student insights",
+        "got": "how do i find students",
+        "score": 0.37
+      },
+      {
+        "question": "edit learning paths",
+        "expected": "how do i manage courses",
+        "got": "how do I start learning",
+        "score": 0.44
+      },
+      {
+        "question": "كيف ادير الكورسات",
+        "expected": "how do i manage courses",
+        "got": "how do i manage students",
+        "score": 0.463
+      },
+      {
+        "question": "قديش طالب عنا",
+        "expected": "how many students are there",
+        "got": "how many applicants do i have",
+        "score": 0.371
+      },
+      {
+        "question": "مراجعه جلسات الطلاب",
+        "expected": "tutor oversight",
+        "got": "how do i manage students",
+        "score": 0.375
+      },
+      {
+        "question": "how do i retrain the assistant",
+        "expected": "how do i retrain the assistant",
+        "got": "how do i manage courses",
+        "score": 0.567
+      }
+    ]
+  },
+  "onnx_parity": {
+    "intent": 1.0,
+    "error": 1.0
+  }
+}

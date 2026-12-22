@@ -1,0 +1,236 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script>
+    <noscript><meta http-equiv="refresh" content="0;url=../auth/login.html"><style>body{display:none!important}</style></noscript>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lesson | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css"><link rel="stylesheet" href="../../css/interaction-kit.css"><link rel="stylesheet" href="../../css/lesson-navigation.css">
+    <script src="../../js/language-catalog.js" defer></script><script src="../../js/learning-language.js" defer></script><script src="../../js/placement-banks.js" defer></script><script src="../../js/placement-engine.js" defer></script><script src="../../js/placement-store.js" defer></script>
+    <script src="../../js/workspace-shell.js" defer></script><script src="../../js/subscription-store.js" defer></script>
+    <script src="../../js/learning-context.js" defer></script>
+    <script src="../../js/student-workspace.js" defer></script>
+    <script src="../../js/python-lessons.js" defer></script><script src="../../js/python-extension.js" defer></script><script src="../../js/curriculum-registry.js" defer></script><script src="../../js/curricula/python.js" defer></script><script src="../../js/curricula/javascript.js" defer></script><script src="../../js/curricula/lessons-only.js" defer></script><script src="../../js/domain/learning.js" defer></script><script src="../../js/data/learning-repository.js" defer></script><script src="../../js/python-curriculum.js" defer></script>
+    <script src="../../js/admin-course-data.js" defer></script>
+    <script src="../../js/course-content-store.js" defer></script>
+    <script src="../../js/lesson-content.js" defer></script>
+    <script src="../../js/python-runner.js" defer></script><script src="../../js/javascript-worker.js" defer></script><script src="../../js/javascript-runner.js" defer></script>
+    <script src="../../js/ui/evidence-feedback.js" defer></script><script src="../../js/lesson.js" defer></script><script src="../../js/interaction-kit.js" defer></script><script src="../../js/completion-moments.js" defer></script>
+    <script src="../../js/community-ask.js" defer></script>
+    <link rel="stylesheet" href="../../css/student-redesign.css">
+    <script src="../../js/student-journey.js?v=20261204b" defer></script>
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="workspace-page student-ui glass-ui">
+    <a href="#lesson-main" class="skip-link">Skip to content</a>
+
+    <aside class="workspace-sidebar" id="workspace-sidebar">
+        <a href="../../index.html" class="logo">CodeMentor AI</a>
+        <p class="sidebar-label">STUDENT WORKSPACE</p>
+
+        <nav class="workspace-navigation" aria-label="Student navigation">
+            <a href="../../pages/student/dashboard.html">Dashboard</a>
+            <a href="../../pages/student/learning-path.html" aria-current="page">Learning path</a>
+            <a href="../../pages/student/practice.html">Practice tasks</a>
+            <a href="../../pages/student/mentor.html">AI Mentor</a>
+            <a href="../../pages/student/progress.html">My progress</a>
+            <a href="../../pages/student/project.html">Projects</a>
+            <a href="../../pages/student/certificates.html">Completion badge</a>
+            <a href="../../pages/student/workspace.html">Coding workspace</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../pages/student/profile.html">Profile settings</a>
+            <button type="button" id="logout-button">Log out</button>
+        </div>
+    </aside>
+
+    <div class="workspace-body">
+        <header class="workspace-topbar">
+    <script src="../../js/theme.js"></script>
+            <div class="workspace-topbar-left">
+                <button
+                    type="button"
+                    class="workspace-menu-toggle"
+                    id="workspace-menu-toggle"
+                    aria-label="Open navigation"
+                    aria-controls="workspace-sidebar"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <span>Python Foundations / Lesson</span>
+            </div>
+
+            <a href="../../pages/student/profile.html" class="account-pill">
+                <span class="account-initials" id="account-initials">S</span>
+                <span id="account-name">Student</span>
+            </a>
+        </header>
+
+        <main class="workspace-main" id="lesson-main">
+            <a href="../../pages/student/module.html?level=1" class="module-back">
+                ← Back to Python Foundations
+            </a>
+
+            <p class="eyebrow" id="lesson-position"></p>
+            <h1 id="lesson-title">Lesson</h1>
+            <p class="workspace-intro" id="lesson-intro"></p>
+
+            <p
+                id="workspace-message"
+                class="form-message"
+                role="status"
+                aria-live="polite"
+            ></p>
+
+            <div class="module-layout">
+                <div>
+                    <article class="dashboard-card">
+                        <h2 id="concept-title"></h2>
+                        <div id="lesson-explanation"></div>
+                        <section aria-labelledby="topic-objectives-title">
+                            <h3 id="topic-objectives-title">Learning goals</h3>
+                            <ul id="topic-objectives" class="roadmap-requirements"></ul>
+                        </section>
+
+                        <section class="lesson-video-section" id="lesson-video-section" aria-labelledby="lesson-video-title" hidden>
+                            <h3 id="lesson-video-title">Watch this topic explained</h3>
+                            <p>Watch a related explanation, then try the example below.</p>
+                            <div id="lesson-topic-videos"></div>
+                        </section>
+
+                        <pre class="question-code"><code id="lesson-code"></code></pre>
+
+                        <h3 class="lesson-small-heading">Example output</h3>
+                        <pre class="lesson-output" id="lesson-output"></pre>
+
+                        <p class="dashboard-footnote">
+                            This is a prepared example, not a live code execution.
+                        </p>
+                    </article>
+
+                    <section class="dashboard-card module-section" id="topic-exercise" aria-labelledby="topic-exercise-title" hidden>
+                        <h2 id="topic-exercise-title">Try it yourself</h2>
+                        <p id="topic-exercise-prompt"></p>
+                        <label for="topic-exercise-code">Your Python solution</label>
+                        <textarea id="topic-exercise-code" class="code-editor" rows="9" spellcheck="false"></textarea>
+                        <label for="topic-exercise-input">Sample input (one value per line)</label>
+                        <textarea id="topic-exercise-input" class="code-editor" rows="3" spellcheck="false"></textarea>
+                        <button type="button" id="topic-exercise-run" class="button button-primary">Run example</button>
+                        <pre class="lesson-output" id="topic-exercise-output" aria-live="polite"></pre>
+                        <p class="dashboard-footnote">Use the coding workspace to practise with more examples and automated task checks.</p>
+                    </section>
+
+                    <section class="dashboard-card module-section" aria-labelledby="lesson-sources-title">
+                        <h2 id="lesson-sources-title">External learning sources</h2>
+                        <p class="dashboard-footnote">Optional videos, articles and documentation selected for this lesson. These external sites are separate from platform content and open in a new tab.</p>
+                        <div id="lesson-external-sources"></div>
+                    </section>
+                    <section class="dashboard-card module-section"
+                             aria-labelledby="check-title">
+                        <h2 id="check-title">Check your understanding.</h2>
+
+                        <form id="knowledge-form">
+                            <fieldset class="question-options">
+                                <legend id="knowledge-question"></legend>
+                                <div id="knowledge-options"></div>
+                            </fieldset>
+
+                            <div class="lesson-answer-actions">
+<button type="submit"
+                                    class="button button-outline">
+                                Check answer
+                            </button>
+                        <a href="../../pages/student/module.html?level=1"
+                           class="button button-outline"
+                           id="next-activity">
+                            Next activity →
+                        </a>
+                            </div>
+
+                            <p
+                                id="knowledge-feedback"
+                                class="form-message lesson-feedback"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
+                        </form>
+
+                        <p class="dashboard-footnote">
+                            This check is for practice. It is not your level assessment.
+                        </p>
+                    </section>
+                    <section class="dashboard-card lesson-next-panel" aria-labelledby="lesson-next-title">
+                        <h2 id="lesson-next-title">Lesson completion</h2>
+
+                        <p id="lesson-next-description">
+                            When you have reviewed the explanation and example,
+                            mark this lesson complete.
+                        </p>
+
+                        <p id="completion-status" class="dashboard-meta" aria-live="polite"></p>
+                    <div id="lesson-feedback-panel" class="evidence-feedback" aria-live="polite" hidden></div>
+
+                        <div class="lesson-next-actions">
+                        <button
+                            type="button"
+                            class="button button-primary lesson-complete"
+                            id="complete-lesson"
+                        >
+                            Complete lesson
+                        </button>
+
+
+                        </div>
+
+                        <p class="dashboard-footnote">
+                            Completion is saved to your account.
+                        </p>
+                    </section>
+                </div>
+
+                <aside class="module-aside">
+                    <section class="dashboard-card">
+                        <h2>In this level</h2>
+
+                        <nav aria-label="Level lessons"
+                             class="lesson-navigation"
+                             id="lesson-navigation"></nav>
+                    </section>
+
+                    <section class="dashboard-card dashboard-sage">
+                        <h2>Need another explanation?</h2>
+                        <p>Discuss this concept with your mentor.</p>
+
+                        <a href="../../pages/student/mentor.html" class="button button-outline"
+                           id="lesson-mentor-link">
+                            Ask AI Mentor
+                        </a>
+                    </section>
+
+
+                </aside>
+            </div>
+
+            <footer class="workspace-footer">
+                CodeMentor AI · Python lesson
+            </footer>
+        </main>
+    </div>
+</body>
+</html>
+
+
+
+

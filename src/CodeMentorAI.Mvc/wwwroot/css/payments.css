@@ -1,0 +1,51 @@
+/* Checkout (CliQ via JoPACC sandbox) and the admin Payments page. Colours come from the site's theme variables. */
+.pay-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 0 0 20px; }
+.pay-head h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); }
+.pay-sandbox { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 999px; background: #fdf0d5; color: #7a4b00; border: 1px solid #f0d49a; font-size: 13px; font-weight: 700; }
+
+.pay-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 20px; align-items: start; transition: opacity .18s; }
+.pay-layout.is-loading { opacity: .55; min-height: 360px; }
+.pay-card { padding: 22px 24px; border-radius: 20px; border: 1px solid rgba(0,0,0,.08); background: var(--sx-card, rgba(255,255,255,.72)); box-shadow: 0 8px 28px rgba(38, 2, 4, .08); }
+.pay-card h2 { margin: 0 0 12px; font-size: 20px; }
+.pay-item { margin: 0; font-size: 18px; font-weight: 800; }
+.pay-item-sub { margin: 4px 0 14px; color: inherit; opacity: .78; }
+.pay-lines { margin: 0; display: grid; gap: 10px; }
+.pay-lines div { display: flex; justify-content: space-between; gap: 16px; padding-top: 10px; border-top: 1px solid rgba(0,0,0,.08); }
+.pay-lines dt { opacity: .78; }
+.pay-lines dd { margin: 0; font-weight: 700; text-align: right; }
+.pay-lines div:first-child dd { font-size: 20px; }
+.pay-fineprint { margin: 14px 0 0; font-size: 13px; opacity: .75; }
+.pay-steps { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 6px; }
+.pay-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+.pay-buttons .button { min-height: 46px; border-radius: 999px; padding-inline: 24px; }
+.pay-status { margin-top: 16px; padding: 14px 16px; border-radius: 14px; background: rgba(0,0,0,.04); }
+.pay-status p { margin: 6px 0 0; }
+.pay-ref { font-size: 12.5px; opacity: .7; word-break: break-all; }
+.pay-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 800; letter-spacing: .02em; }
+.pay-badge.is-paid, .pay-badge.is-accepted, .pay-badge.is-confirmed { background: #dff3e6; color: #17603a; }
+.pay-badge.is-pending { background: #fdf0d5; color: #7a4b00; }
+.pay-badge.is-rejected, .pay-badge.is-failed { background: #fbe3e6; color: #9c1a37; }
+.pay-back { margin-top: 16px; }
+@media (max-width: 860px) { .pay-layout { grid-template-columns: minmax(0, 1fr); } }
+
+/* Pay link on booking cards and the Plans page */
+.pay-inline { display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.pay-inline .pay-badge { font-size: 12px; }
+
+/* Admin › Payments */
+.apay-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 18px; }
+.apay-stat { padding: 16px 18px; border-radius: 18px; border: 1px solid rgba(0,0,0,.08); background: var(--ax-card, rgba(255,255,255,.7)); }
+.apay-stat p { margin: 0; font-size: 13.5px; opacity: .8; }
+.apay-stat strong { display: block; margin-top: 4px; font-size: 26px; }
+.apay-filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: end; margin-bottom: 14px; }
+.apay-filters label { display: grid; gap: 4px; font-size: 13px; font-weight: 700; }
+.apay-table-wrap { overflow-x: auto; border-radius: 18px; border: 1px solid rgba(0,0,0,.08); background: var(--ax-card, rgba(255,255,255,.7)); }
+.apay-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.apay-table th, .apay-table td { padding: 12px 14px; text-align: left; border-bottom: 1px solid rgba(0,0,0,.06); vertical-align: top; }
+.apay-table th { font-size: 12.5px; text-transform: uppercase; letter-spacing: .04em; opacity: .75; }
+.apay-table td small { display: block; opacity: .7; margin-top: 2px; word-break: break-all; }
+.apay-empty { padding: 28px; text-align: center; opacity: .8; }
+@media (max-width: 900px) { .apay-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 2026-12-06: when real CliQ payment is on, the old local preview button is not shown. */
+body.cm-pay-enabled #subscription-upgrade { display: none !important; }

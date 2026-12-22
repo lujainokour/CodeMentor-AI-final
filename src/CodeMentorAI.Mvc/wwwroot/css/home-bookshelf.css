@@ -1,0 +1,178 @@
+/* Home page language bookshelf, in the site's burgundy and ice-blue palette. */
+.bookshelf {
+    --bs-wine: #3F0810;
+    --bs-gold: #F1D9A8;
+    --bs-paper: #FBF6EC;
+    position: relative;
+    margin: 8px 0 34px;
+    padding: 34px clamp(16px, 4vw, 48px) 26px;
+    border-radius: 28px;
+    border: 1px solid color-mix(in srgb, var(--bs-wine) 14%, transparent);
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(255,255,255,.85), transparent 60%),
+        radial-gradient(ellipse at 15% 100%, color-mix(in srgb, var(--bs-wine) 9%, transparent), transparent 55%),
+        linear-gradient(180deg, #EEF5FB, #DCE9F4);
+    box-shadow: 0 24px 60px -34px rgba(63, 8, 16, .45), inset 0 1px 0 rgba(255,255,255,.8);
+    overflow: hidden;
+}
+
+/* The title of the book you are looking at */
+.bs-now { text-align: center; min-height: 92px; }
+.bs-now-kind {
+    display: block;
+    font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase;
+    color: color-mix(in srgb, var(--bs-wine) 70%, transparent);
+}
+.bs-now-title {
+    display: block; margin-top: 6px;
+    font-size: clamp(34px, 5vw, 54px); line-height: 1.05; font-weight: 800; letter-spacing: -.02em;
+    color: var(--bs-wine);
+}
+
+/* Shelf and books */
+.bs-stage { position: relative; height: 330px; display: flex; flex-direction: column; justify-content: flex-end; }
+.bs-books {
+    display: flex; align-items: flex-end; justify-content: center; gap: 8px;
+    height: 300px; padding: 0 12px; position: relative; z-index: 1;
+}
+.bs-board {
+    height: 20px; margin: 0 -8px; border-radius: 6px;
+    background: linear-gradient(180deg, #6B1424 0%, #4A0C17 55%, #2E050C 100%);
+    box-shadow: 0 18px 26px -10px rgba(46, 5, 12, .55), inset 0 1px 0 rgba(255,255,255,.18);
+}
+.bs-book {
+    --bg: var(--bs-wine); --fg: var(--bs-gold); --band: rgba(241,217,168,.55);
+    position: relative; flex: 0 0 auto;
+    width: 64px; height: var(--h, 90%);
+    padding: 0; border: 0; cursor: pointer;
+    border-radius: 5px 5px 2px 2px;
+    background:
+        linear-gradient(90deg, rgba(0,0,0,.22), rgba(255,255,255,.10) 18%, rgba(255,255,255,0) 40%, rgba(0,0,0,.18)),
+        var(--bg);
+    color: var(--fg);
+    box-shadow: 0 2px 0 rgba(0,0,0,.18), 6px 0 14px -8px rgba(0,0,0,.45);
+    transform-origin: 50% 100%;
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s;
+}
+.bs-book:hover, .bs-book.is-current, .bs-book:focus-visible {
+    transform: translateY(-22px) rotate(-1.5deg);
+    box-shadow: 0 26px 30px -16px rgba(46, 5, 12, .6), 6px 0 14px -8px rgba(0,0,0,.45);
+}
+.bs-book:focus-visible { outline: 3px solid var(--bs-wine); outline-offset: 4px; }
+.bs-spine {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+    padding: 14px 0 12px;
+}
+.bs-spine::before, .bs-spine::after {      /* gilded bands */
+    content: ""; position: absolute; left: 6px; right: 6px; height: 2px; background: var(--band);
+}
+.bs-spine::before { top: 52px; box-shadow: 0 5px 0 var(--band); }
+.bs-spine::after { bottom: 40px; box-shadow: 0 -5px 0 var(--band); }
+.bs-spine-mark {
+    display: grid; place-items: center; width: 38px; height: 26px;
+    border: 1.5px solid var(--band); border-radius: 13px;
+    font: 800 12px/1 ui-monospace, "Cascadia Code", Consolas, monospace;
+}
+.bs-spine-name {
+    writing-mode: vertical-rl; transform: rotate(180deg);
+    font-size: 19px; font-weight: 800; letter-spacing: .06em; white-space: nowrap;
+}
+.bs-spine-foot { font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; opacity: .75; }
+
+/* Tones, all from the site palette */
+.bs-wine  { --bg: #3F0810; }
+.bs-wine2 { --bg: #6B1424; }
+.bs-plum  { --bg: #4C1C38; }
+.bs-rose  { --bg: #9E4253; --fg: #FFF1E6; --band: rgba(255,241,230,.6); }
+.bs-ink   { --bg: #1B3550; --fg: #DCEBF8; --band: rgba(220,235,248,.55); }
+.bs-ink2  { --bg: #2B5276; --fg: #E7F2FB; --band: rgba(231,242,251,.55); }
+.bs-ice   { --bg: #BCDDF3; --fg: #3F0810; --band: rgba(63,8,16,.35); }
+.bs-sand  { --bg: #E4CFA6; --fg: #3F0810; --band: rgba(63,8,16,.35); }
+.bs-cream { --bg: #F4ECDD; --fg: #3F0810; --band: rgba(63,8,16,.3); }
+
+.bs-hint { margin: 18px 0 0; text-align: center; font-size: 15px; color: color-mix(in srgb, var(--bs-wine) 78%, transparent); }
+.bs-hint a { color: var(--bs-wine); font-weight: 800; margin-inline-start: 6px; }
+
+/* The open book */
+.bs-dialog {
+    --bg: #3F0810; --fg: #F1D9A8;
+    width: min(940px, 94vw); max-height: 92vh; padding: 0; border: 0; background: transparent; overflow: visible;
+    color: #3F0810;
+}
+.bs-dialog::backdrop { background: rgba(24, 4, 9, .58); backdrop-filter: blur(4px); }
+.bs-open-book {
+    display: grid; grid-template-columns: 1fr 1fr;
+    border-radius: 10px; overflow: hidden;
+    background: var(--bg); padding: 12px;            /* the cover shows round the pages */
+    box-shadow: 0 40px 80px -30px rgba(0,0,0,.65);
+}
+.bs-dialog[open] .bs-open-book { animation: bs-open .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes bs-open { from { transform: perspective(1600px) rotateX(8deg) scale(.86); opacity: 0; } to { transform: none; opacity: 1; } }
+.bs-page { position: relative; min-height: 440px; padding: 40px 38px 46px; background: #FBF6EC; }
+.bs-page-left {
+    border-radius: 4px 0 0 4px;
+    background: linear-gradient(90deg, #FBF6EC 80%, #E9DFCC), #FBF6EC;
+    display: flex; flex-direction: column; gap: 26px;
+}
+.bs-page-right { border-radius: 0 4px 4px 0; background: linear-gradient(90deg, #E9DFCC, #FBF6EC 18%); }
+.bs-cover-mark {
+    display: grid; place-items: center; width: 132px; height: 132px; border-radius: 50%;
+    background: var(--bg); color: var(--fg);
+    font: 800 40px/1 ui-monospace, "Cascadia Code", Consolas, monospace;
+    box-shadow: inset 0 0 0 6px rgba(255,255,255,.12), 0 14px 28px -14px rgba(0,0,0,.5);
+}
+.bs-code {
+    margin: 0; padding: 18px 20px; border-radius: 12px; overflow-x: auto;
+    background: #2A0509; color: #F6E7CF;
+    font: 15px/1.6 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre;
+}
+.bs-kind { font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: #7A2A36; }
+.bs-dialog-title { margin: 8px 0 14px; font-size: 44px; line-height: 1.05; font-weight: 800; color: #3F0810; }
+.bs-blurb { margin: 0 0 18px; font-size: 17px; line-height: 1.6; color: #2A1A1D; }
+.bs-facts { list-style: none; margin: 0 0 26px; padding: 0; display: grid; gap: 10px; }
+.bs-facts li { position: relative; padding-inline-start: 26px; font-size: 15.5px; font-weight: 600; color: #3F0810; }
+.bs-facts li::before {
+    content: ""; position: absolute; inset-inline-start: 0; top: .42em; width: 12px; height: 12px; border-radius: 50%;
+    background: #3F0810; box-shadow: inset 0 0 0 3px #F4D9DD;
+}
+.bs-cta {
+    display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border-radius: 999px;
+    background: #3F0810; color: #FFFFFF; font-weight: 800; text-decoration: none;
+    transition: transform .2s, background .2s;
+}
+.bs-cta:hover { background: #5A1020; transform: translateY(-1px); }
+.bs-cta:focus-visible, .bs-close:focus-visible { outline: 3px solid #F1D9A8; outline-offset: 3px; }
+.bs-page-num { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-size: 12px; color: #9A7F73; font-style: italic; }
+.bs-close {
+    position: absolute; top: -48px; right: 0;
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px;
+    border: 1px solid rgba(255,255,255,.4); background: rgba(255,255,255,.12); color: #FFFFFF;
+    font-weight: 700; cursor: pointer;
+}
+.bs-close kbd { font: 700 11px/1 ui-monospace, Consolas, monospace; padding: 3px 6px; border-radius: 5px; background: rgba(255,255,255,.2); }
+
+@media (max-width: 760px) {
+    .bs-stage { height: 270px; }
+    .bs-books { height: 240px; gap: 5px; justify-content: flex-start; overflow-x: auto; overflow-y: visible; padding-top: 26px; scrollbar-width: thin; }
+    .bs-book { width: 46px; }
+    .bs-spine-name { font-size: 15px; }
+    .bs-spine-mark { width: 32px; font-size: 10px; }
+    .bs-open-book { grid-template-columns: 1fr; }
+    .bs-page { min-height: 0; padding: 28px 24px 40px; }
+    .bs-page-left { display: none; }
+    .bs-page-right { border-radius: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .bs-book { transition: none; }
+    .bs-dialog[open] .bs-open-book { animation: none; }
+}
+
+/* The site styles every dialog as a frosted white card; the book needs none of that. */
+html body dialog.bs-dialog {
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    backdrop-filter: none !important; border-radius: 0 !important; padding: 0 !important; overflow: visible !important;
+}
+html body dialog.bs-dialog::backdrop { background: rgba(24, 4, 9, .62) !important; backdrop-filter: blur(5px) !important; }
+html body .bs-dialog .bs-dialog-title { margin: 8px 0 14px !important; font-size: 46px !important; line-height: 1.05 !important; font-weight: 800 !important; color: #3F0810 !important; letter-spacing: -.02em; }
+html body .bookshelf .bs-now-title { color: #3F0810; }

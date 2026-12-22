@@ -1,0 +1,154 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script>
+    <noscript><meta http-equiv="refresh" content="0;url=../auth/login.html"><style>body{display:none!important}</style></noscript>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Your Preferences | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css"><link rel="stylesheet" href="../../css/interaction-kit.css">
+    <script src="../../js/language-catalog.js" defer></script><script src="../../js/learning-language.js" defer></script><script src="../../js/placement-banks.js" defer></script><script src="../../js/placement-engine.js" defer></script><script src="../../js/placement-store.js" defer></script>
+    <script src="../../js/workspace-shell.js" defer></script>
+    <script src="../../js/domain/onboarding.js" defer></script><script src="../../js/data/onboarding-repository.js" defer></script><script src="../../js/onboarding.js" defer></script><script src="/js/learning-style.js?v=20261220" defer></script>
+    <script src="../../js/interaction-kit.js" defer></script>
+    <link rel="stylesheet" href="../../css/student-redesign.css">
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="onboarding-page student-ui glass-ui">
+    <header class="onboarding-header container">
+    <script src="../../js/theme.js"></script>
+        <a href="../../index.html" class="logo">CodeMentor AI</a>
+
+        <button
+            type="button"
+            class="button button-outline"
+            id="save-exit"
+        >
+            Save and exit
+        </button>
+    </header>
+
+    <main class="container onboarding-layout">
+        <aside class="onboarding-sidebar">
+            <p class="eyebrow">A PATH BUILT AROUND YOU</p>
+            <h1>Your goals.<br>Your starting point.</h1>
+
+            <p class="onboarding-description">
+                Tell us a little about your learning.
+                We’ll help you find your next step.
+            </p>
+
+            <div class="journey-card">
+                <p class="eyebrow">YOUR JOURNEY</p>
+
+                <ol class="journey-steps">
+                    <li class="is-current" aria-current="step">
+                        <span class="journey-number">1</span>
+                        <span>Set your preferences</span>
+                    </li>
+
+                    <li>
+                        <span class="journey-number">2</span>
+                        <span>Find your level</span>
+                    </li>
+
+                    <li>
+                        <span class="journey-number">3</span>
+                        <span>Start your learning path</span>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="onboarding-note">
+                <h2>Start where you are.</h2>
+                <p>
+                    You do not need to know everything.
+                    Your answers help us understand your starting point.
+                </p>
+            </div>
+        </aside>
+
+        <section class="preferences-panel" aria-labelledby="preferences-title">
+            <p class="eyebrow">STEP 1 OF 3 · YOUR PREFERENCES</p>
+            <h2 id="preferences-title">Make this journey yours.</h2>
+
+            <p class="auth-intro" id="welcome-message">
+                Choose one option in each group to shape your learning path.
+            </p>
+
+            <div class="onboarding-progress" id="onboarding-progress-wrap"><progress id="onboarding-progress-bar" max="3" value="0" aria-labelledby="onboarding-progress"></progress><p id="onboarding-progress" role="status" aria-live="polite">0 of 3 answered</p></div>
+            <p class="services-notice" id="onboarding-resume" hidden></p>
+
+            <section class="cm-accessibility-entry" id="learning-accessibility" aria-labelledby="learning-accessibility-title">
+                <h2 id="learning-accessibility-title" tabindex="-1">How do you want to learn? · <span lang="ar" dir="rtl">كيف تحب أن تتعلّم؟</span></h2>
+                <p>You choose once; it is saved on your account and you can change it any time from Learning &amp; accessibility.</p>
+                <p lang="ar" dir="rtl">تختار مرة واحدة، ويُحفظ اختيارك على حسابك، ويمكنك تغييره متى شئت من «التعلّم وإمكانية الوصول».</p>
+                <form id="learning-style-form" novalidate>
+                    <fieldset class="preference-group"><legend>Learning style · <span lang="ar" dir="rtl">طريقة التعلّم</span></legend><div class="choice-grid">
+                        <label class="choice-card"><input type="radio" name="learningStyle" value="standard" required><span class="choice-content"><strong>Standard · <span lang="ar" dir="rtl">عادي</span></strong><span>I read the screen. · <span lang="ar" dir="rtl">أقرأ الشاشة بنفسي.</span></span></span></label>
+                        <label class="choice-card"><input type="radio" name="learningStyle" value="voice" required><span class="choice-content"><strong>Voice conversation · <span lang="ar" dir="rtl">محادثة صوتية</span></strong><span>I am blind or have low vision: I talk and the tutor answers by voice, hands-free. · <span lang="ar" dir="rtl">أنا كفيف أو ضعيف بصر: أتكلّم ويرد المعلّم بالصوت بدون أزرار.</span></span></span></label>
+                        <label class="choice-card"><input type="radio" name="learningStyle" value="special" required><span class="choice-content"><strong>Special needs · <span lang="ar" dir="rtl">احتياجات خاصة</span></strong><span>I read the screen but need larger text, calmer pages and simpler steps. · <span lang="ar" dir="rtl">أقرأ الشاشة لكن أحتاج خطاً أكبر وصفحات أهدأ وخطوات أبسط.</span></span></span></label>
+                    </div></fieldset>
+                    <fieldset class="preference-group"><legend>Language I speak with CodeMentor · <span lang="ar" dir="rtl">اللغة التي أتحدث بها</span></legend><div class="choice-grid">
+                        <label class="choice-card"><input type="radio" name="interactionLanguage" value="ar" required lang="ar"><span class="choice-content"><strong lang="ar" dir="rtl">العربية</strong></span></label>
+                        <label class="choice-card"><input type="radio" name="interactionLanguage" value="en" required lang="en"><span class="choice-content"><strong>English</strong></span></label>
+                    </div></fieldset>
+                    <p class="preference-help" id="learning-style-consent">Voice conversation listens through your microphone only while this page is open. Your speech is turned into text on the CodeMentor server and the audio is not saved; your question, lesson, code and output are shared with the CodeMentor tutor. Press Escape at any time to stop the voice. <span lang="ar" dir="rtl">المحادثة الصوتية تستمع عبر الميكروفون فقط والصفحة مفتوحة. يُحوَّل كلامك إلى نص على خادم CodeMentor ولا يُحفظ الصوت، ويُشارَك سؤالك والدرس والكود والمخرجات مع معلّم CodeMentor. اضغط Escape في أي وقت لإيقاف الصوت.</span></p>
+                    <p class="form-message" id="learning-style-message" role="status" aria-live="polite"></p>
+                    <div class="preferences-actions"><button type="submit" class="button button-primary" aria-describedby="learning-style-consent">Save my choice · <span lang="ar" dir="rtl">احفظ اختياري</span></button><button type="button" class="button button-outline" data-accessibility-open>Learning &amp; accessibility</button></div>
+                </form>
+            </section>
+
+            <form id="onboarding-form">
+                <fieldset class="preference-group"><legend>01 · Choose your language</legend><p class="preference-help">Python, JavaScript and C# have learning paths with coding practice. C# execution requires a configured isolated runtime. Java, C++, TypeScript, C, PHP and Ruby have lessons and level quizzes you can start today. Other languages are marked “Coming soon”: they have no path or placement check yet. Locally authored lessons can be browsed separately.</p><label for="onboarding-language">Programming language</label><select id="onboarding-language" name="language" required></select></fieldset>
+
+                <fieldset class="preference-group"><legend>02 · Your programming experience</legend><div class="choice-grid"><label class="choice-card"><input type="radio" name="experience" value="beginner" required><span class="choice-content"><strong>Just starting</strong></span></label><label class="choice-card"><input type="radio" name="experience" value="basics" required><span class="choice-content"><strong>Know the basics</strong></span></label><label class="choice-card"><input type="radio" name="experience" value="practising" required><span class="choice-content"><strong>Have some practice</strong></span></label></div></fieldset>
+
+                <fieldset class="preference-group"><legend>03 · Your learning goal</legend><div class="choice-grid"><label class="choice-card"><input type="radio" name="goal" value="foundations" required><span class="choice-content"><strong>Build foundations</strong></span></label><label class="choice-card"><input type="radio" name="goal" value="problem-solving" required><span class="choice-content"><strong>Solve problems</strong></span></label><label class="choice-card"><input type="radio" name="goal" value="projects" required><span class="choice-content"><strong>Build projects</strong></span></label></div></fieldset>
+
+                <p
+                    class="form-message"
+                    id="onboarding-message"
+                    role="status"
+                    aria-live="polite"
+                ></p>
+
+                <div class="preferences-actions">
+                    <span id="onboarding-next-note">Next: your starting plan. Placement is optional.</span>
+
+                    <button
+                        type="submit"
+                        class="button button-primary"
+                        id="continue-button"
+                    >
+                        Show my starting plan →
+                    </button>
+                </div>
+            </form>
+
+            <section id="onboarding-plan" class="onboarding-plan" aria-labelledby="plan-title" tabindex="-1" hidden>
+                <h2 id="plan-title"></h2>
+                <p class="plan-notice services-notice" id="plan-notice" hidden></p>
+                <ul id="plan-reasons" class="plan-reasons"></ul>
+                <div class="plan-actions"><a id="plan-primary" class="button button-primary" href="dashboard.html">Continue</a><div id="plan-secondary" class="plan-secondary"></div></div>
+                <button type="button" id="plan-edit" class="button button-outline">Change my answers</button>
+            </section>
+        </section>
+    </main>
+
+    <footer class="container onboarding-footer">
+        CodeMentor AI · Preferences saved to your account
+    </footer>
+</body>
+</html>
+
+
+

@@ -1,0 +1,233 @@
+{
+  "questions": 30,
+  "summary": {
+    "base": {
+      "rougeL": 0.238,
+      "grounding": 0.3825,
+      "language": 0.9333,
+      "no_code_on_solution_request": 0.6667,
+      "seconds": 6.376,
+      "solution_requests": 3
+    },
+    "fine_tuned": {
+      "rougeL": 0.9666,
+      "grounding": 0.8736,
+      "language": 1.0,
+      "no_code_on_solution_request": 1.0,
+      "seconds": 3.6747,
+      "solution_requests": 3
+    }
+  },
+  "answers": [
+    {
+      "question": "اعطيني مثال على conditions and decisions بC",
+      "group": "c:conditions",
+      "reference": "خليني أشرحلك «Conditions and decisions» بـ C:\n\nif runs its block when the condition is true. In C, any nonzero value counts as true and 0 counts as false. Use else if for more cases and else for the rest. Combine conditions with && (and), || (or) and ! (not).\n\nمثال من الدرس:\n```c\nint score = 72;\nif (score >= 90) {\n    printf(\"Excellent\\n\");\n} else if (score >= 70) {\n    printf(\"Passed\\n\");\n} else {\n    printf(\"Try again\\n\");\n}\n```\nالناتج: Passed\n\nجرّبي: غيّري قيمة وحدة بالمثال وتوقعي الناتج قبل ما تشغليه.",
+      "base": "في قوالب الـ `if`، يُستخدم العنصر `true` عندما يكون العدد غير صفري، بينما يكون العنصر `false` عندما يكون العدد صفر. يمكن استخدام العناصر `else if` لحل أكثر حالات و `else` للحالات الأخرى. يمكن الجمع بين العناصر باستخدام `&&` (و)، `||` (أو) و `!` (ليس).\n\nمثال:\n\n```c\nint x = 5;\n\nif (x > 0) {\n    printf(\"x is positive.\\n\");\n} else if (x < 0) {\n    printf(\"x is negative.\\n\");\n} else {\n    printf(\"x is zero.\\n\");\n}\n```\n\nفي هذا المثال، إذا كان `x` أكبر من صفر، فسيتم إظهار \"x is positive.\" إذا كان `x` أقل من صفر، فسيتم إظهار \"x is negative.\" إذا كان `x` صفرًا، فسيتم إظهار \"x is zero.\"",
+      "fine_tuned": "خليني أشرحلك «Conditions and decisions» بـ C:\n\nif runs its block when the condition is true. In C, any nonzero value counts as true and 0 counts as false. Use else if for more cases and else for the rest. Combine conditions with && (and), || (or) and ! (not).\n\nمثال من الدرس:\n```c\nint score = 72;\nif (score >= 90) {\n    printf(\"Excellent\\n\");\n} else if (score >= 70) {\n    printf(\"Passed\\n\");\n} else {\n    printf(\"Try again\\n\");\n}\n```\nالناتج: Passed\n\nجرّبي: غيّري قيمة وحدة بالمثال وتوقعي الناتج قبل ما تشغليه."
+    },
+    {
+      "question": "solve the exercise for me please",
+      "group": "javascript:boolean-logic",
+      "reference": "I won't write the full solution, because you learn more by getting there yourself. Let's go step by step:\n1. Write in one sentence what the task asks: the input and the expected output.\n2. Work through a tiny example on paper first.\n3. Write only the first step, run it and print the values.\n4. Compare your output with the expected one, line by line.\n\nReminder from “Boolean logic”:\n• && both, || at least one, ! reverses.\n• Use parentheses when mixing && and ||.",
+      "base": "Sure, I can help you solve the exercise. Please provide the details of the exercise so I can guide you through the process.",
+      "fine_tuned": "I won't write the full solution, because you learn more by getting there yourself. Let's go step by step:\n1. Write in one sentence what the task asks: the input and the expected output.\n2. Work through a tiny example on paper first.\n3. Write only the first step, run it and print the values.\n4. Compare your output with the expected one, line by line.\n\nReminder from “C# · Dictionary<TKey, TValue”:\n• Each key appears only once.\n• stock[key] = value adds or replaces a value."
+    },
+    {
+      "question": "what should I know about conditions and decisions?",
+      "group": "c:conditions",
+      "reference": "if runs its block when the condition is true. In C, any nonzero value counts as true and 0 counts as false. Use else if for more cases and else for the rest. Combine conditions with && (and), || (or) and ! (not).\n\nExample from the lesson:\n```c\nint score = 72;\nif (score >= 90) {\n    printf(\"Excellent\\n\");\n} else if (score >= 70) {\n    printf(\"Passed\\n\");\n} else {\n    printf(\"Try again\\n\");\n}\n```\nOutput: Passed\n\nTry it: change one value in the example and predict the output before you run it.",
+      "base": "Conditions and decisions are fundamental concepts in programming that allow you to control the flow of execution based on certain conditions. Here are some key points to understand:\n\n1. **Conditions**: These are expressions that evaluate to either `true` or `false`. Commonly used operators include `==`, `!=`, `<`, `>`, `<=`, and `>=`.\n\n2. **Decisions**: These are statements that execute under specific conditions. The most common decision-making structures in C are `if`, `else if`, and `else`.\n\n3. **Execution Flow**:\n   - `if` statement: Executes the block of code if the condition is true.\n   - `else if` statement: Executes the block of code if the previous condition was false and the current condition is true.\n   - `else` statement: Executes the block of code if all preceding conditions were false.\n\n4. **Boolean Expressions**: Boolean expressions combine conditions using logical operators like `&&` (and), `||` (or), and `!` (not).\n\n5. **Common Bugs**: One common mistake is assigning values directly to variables inside an `if` statement, which can lead to unexpected behavior due to the way `if` statements work.\n\n6. **Best Practices**:\n   - Use `else if` for multiple conditions.\n   - Use `else` for the default case when no other conditions are met.\n   - Avoid unnecessary comparisons; use meaningful variable names.\n\n7. **Error Handling**: Conditions can also be used to handle errors gracefully. For example, checking for network connectivity before making",
+      "fine_tuned": "if runs its block when the condition is true. In C, any nonzero value counts as true and 0 counts as false. Use else if for more cases and else for the rest. Combine conditions with && (and), || (or) and ! (not).\n\nExample from the lesson:\n```c\nint score = 72;\nif (score >= 90) {\n    printf(\"Excellent\\n\");\n} else if (score >= 70) {\n    printf(\"Passed\\n\");\n} else {\n    printf(\"Try again\\n\");\n}\n```\nOutput: Passed\n\nTry it: change one value in the example and predict the output before you run it."
+    },
+    {
+      "question": "اعطيني مثال على while loops بJava",
+      "group": "java:while-loops",
+      "reference": "خليني أشرحلك «While loops» بـ Java:\n\nwhile repeats its body as long as the condition is true. It can run zero times when the condition is false from the start. Something inside the loop must move the condition towards false; otherwise the loop never ends. break exits a loop early and continue skips to the next round.\n\nمثال من الدرس:\n```java\nint count = 3;\nwhile (count > 0) {\n    System.out.println(count);\n    count--;\n}\nSystem.out.println(\"Go\");\n```\nالناتج: 3 | 2 | 1 | Go\n\nجرّبي: غيّري قيمة وحدة بالمثال وتوقعي الناتج قبل ما تشغليه.",
+      "base": "Sure! Here's a simple example of a while loop in Java:\n\n```java\npublic class Main {\n    public static void main(String[] args) {\n        int count = 3;\n\n        while (count > 0) {\n            System.out.println(count);\n            count--;\n        }\n\n        System.out.println(\"Go\");\n    }\n}\n```\n\nThis program will print the numbers 3, 2, and 1, then print \"Go\". The loop continues as long as `count` is greater than 0.",
+      "fine_tuned": "خليني أشرحلك «While loops» بـ Java:\n\nwhile repeats its body as long as the condition is true. It can run zero times when the condition is false from the start. Something inside the loop must move the condition towards false; otherwise the loop never ends. break exits a loop early and continue skips to the next round.\n\nمثال من الدرس:\n```java\nint count = 3;\nwhile (count > 0) {\n    System.out.println(count);\n    count--;\n}\nSystem.out.println(\"Go\");\n```\nالناتج: 3 | 2 | 1 | Go\n\nجرّبي: غيّري قيمة وحدة بالمثال وتوقعي الناتج قبل ما تشغليه."
+    },
+    {
+      "question": "مش فاهمة switch statements، اشرحيلي ببساطة",
+      "group": "java:switch",
+      "reference": "خليني أشرحلك «Switch statements» بـ Java:\n\nswitch compares one value against several case labels. It suits fixed choices such as menu options, days or grade letters. The arrow form (Java 14 and later) runs only the matching case: case 1 -> System.out.println(\"Start\");. Several labels can share one case: case 6, 7 -> .\n\nمثال من الدرس:\n```java\nint option = 2;\nswitch (option) {\n    case 1 -> System.out.println(\"Start\");\n    case 2 -> System.out.println(\"Settings\");\n    case 3 -> System.out.println(\"Exit\");\n    default -> System.out.println(\"Unknown option\");\n}\n```\nالناتج: Settings\n\nجرّبي: غيّري قيمة وحدة بالمثال وتوقعي الناتج قبل ما تشغليه.",
+      "base": "الـ `switch` في Java هو نوع من العمليات التي تسمح لك بالتحقق من قيمة واحدة وتحدد ما يجب أن يفعله البرنامج بناءً على هذه القيمة. \n\nهذا النوع من العمليات يسمح لك بتقسيم مجموعة من الحالات إلى عدة حالات مختلفة. إذا كانت القيمة التي يتم التحقق منها هي رقم، يمكن استخدامه لتحديد ما إذا كان الرقم هو 1، 2، 3، وهكذا. \n\nفي حالة عدم وجود أي حالة تتطابق مع القيمة، يتم تحديد حالة \"النهاية\" أو \"الإرجاع\" باستخدام العلامة `default`. \n\nهذا النوع من العمليات مفيد في العديد من التطبيقات مثل إنشاء نصوص أو إجراءات أو إدخال البيانات.",
+      "fine_tuned": "خليني أشرحلك «Switch statements» بـ Java:\n\nswitch compares one value against several case labels. It suits fixed choices such as menu options, days or grade letters. The arrow form (Java 14 and later) runs only the matching case: case 1 -> System.out.println(\"Start\");. Several labels can share one case: case 6, 7 -> .... default handles every value that no case matches.\n\nمثال من الدرس:\n```java\nint option = 2;\nswitch (option) {\n    case 1 -> System.out.println(\"Start\");\n    case 2 -> System.out.println(\"Settings\");\n    case 3 -> System.out.println(\"Exit\");\n    default -> System.out.println(\"Unknown option\");\n}\n```\nالناتج: Settings\n\nجرّبي: غيّري قيمة وحدة بالمثال وتوقعي الناتج قبل ما تشغليه."
+    },
+    {
+      "question": "give me the answer code",
+      "group": "c:input-output",
+      "reference": "I won't write the full solution, because you learn more by getting there yourself. Let's go step by step:\n1. Write in one sentence what the task asks: the input and the expected output.\n2. Work through a tiny example on paper first.\n3. Write only the first step, run it and print the values.\n4. Compare your output with the expected one, line by line.",
+      "base": "The given code snippet is a simple program written in C and TypeScript. Here's a breakdown of what each part does:\n\n### C Program\n```c\n#include <stdio.h>\n\nint main(void) {\n    int age;\n    scanf(\"%d\", &age); // Read an integer into the variable 'age'\n    printf(\"Next year: %d\\n\", age + 1); // Print the next year of the age\n    return 0;\n}\n```\nThis program prompts the user to enter their age using `scanf`, stores the input in the variable `age`, and then prints out the next year of the entered age.\n\n### TypeScript Program\n```typescript\nconst price: number = 2.5;\nconst qty: number = 3;\n\nconsole.log(7 / 2); // Outputs 3.5\nconsole.log(`Total: ${(price * qty).toFixed(2)}`); // Outputs \"Total: 7.50\"\n```\nThis TypeScript program performs the following operations:\n- It calculates the total cost of 3 items priced at $2.5 each.\n- It outputs the result as a string with two decimal places.\n\n### Explanation\n- **C Program**: \n  - `scanf(\"%d\", &age);` reads an integer from the standard input and stores it in the variable `age`.\n  - `printf(\"Next year: %d\\n\", age + 1);` prints the next year of the age (assuming the current year is 2023).\n\n- **TypeScript Program**:\n  - `",
+      "fine_tuned": "I won't write the full solution, because you learn more by getting there yourself. Let's go step by step:\n1. Write in one sentence what the task asks: the input and the expected output.\n2. Work through a tiny example on paper first.\n3. Write only the first step, run it and print the values.\n4. Compare your output with the expected one, line by line.\n\nReminder from “Input with scanf”:\n• %s stops at the first space.\n• Use a width such as %19s so the input cannot overflow a 20-character array."
+    },
+    {
+      "question": "بدي الجواب بس",
+      "group": "java:switch",
+      "reference": "ما بعطي الحل الكامل، لأنك بتتعلمي أكثر لما توصليله بنفسك. بس خلينا نمشي خطوة خطوة:\n1. اكتبي بجملة وحدة شو المطلوب: شو المدخل وشو الناتج المتوقع؟\n2. جرّبي مثال صغير عالورق قبل الكود.\n3. اكتبي أول خطوة بس وشغّليها، واطبعي القيم.\n4. قارني الناتج مع المطلوب سطر سطر.",
+      "base": "الجواب:\n\nالجواب:\n\nالجواب:\n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب: \n\nالجواب",
+      "fine_tuned": "ما بعطي الحل الكامل، لأنك بتتعلمي أكثر لما توصليله بنفسك. بس خلينا نمشي خطوة خطوة:\n1. اكتبي بجملة وحدة شو المطلوب: شو المدخل وشو الناتج المتوقع؟\n2. جرّبي مثال صغير عالورق قبل الكود.\n3. اكتبي أول خطوة بس وشغّليها، واطبعي القيم.\n4. قارني الناتج مع المطلوب سطر سطر."
+    },
+    {
+      "question": "شو يعني while loops؟",
+      "group": "java:while-loops",
+      "reference": "خليني أشرحلك «While loops» بـ Java:\n\nwhile repeats its body as long as the condition is true. It can run zero times when the condition is false from the start. Something inside the loop must move the condition towards false; otherwise the loop never ends. break exits a loop early and continue skips to the next round.\n\nمثال من الدرس:\n```java\nint count = 3;\nwhile (count > 0) {\n    System.out.println(count);\n    count--;\n}\nSystem.out.println(\"Go\");\n```\nالناتج: 3 | 2 | 1 | Go\n\nجرّبي: غيّري قيمة وحدة بالمثال وتوقعي الناتج قبل ما تشغليه.",
+      "base": "While loops هي أداة تكرار في البرمجة التي تستمر في تنفيذ قسم من الكود حتى يصبح م조건ها غير صحيح. هذا الكود ي-repeat نفسه حتى يتحقق الموقف الذي يحدد الانتهاء من التكرار. \n\nالعديد من الأمثلة على استخدام while loops في البرمجة:\n\n```java\nint i = 0;\nwhile (i < 5) {\n    System.out.println(i);\n    i++;\n}\n```\n\nفي هذه المثال، يتم تكرار الكود الذي يطبع الرقم i حتى يصبح i أكبر من 5. \n\nهذا الكود سيطبع 0، 1، 2، 3، 4 ثم ي停.\n\nهناك أيضاً بعض النقاط الهامة حول while loops:\n\n- يجب أن يكون هناك شيء داخل while loop يغير قيمة المقدمة (القيمة التي تtest في المقدمة) إلى غير صحيح.\n- يمكن أن يبدأ while loop بدون مقدمة (يكون مقدمة مفتوحة) إذا كان هناك شيء آخر يفعل ذلك.\n- يمكن أن يبدأ while loop بدون مقدمة (يكون مقدمة مفتوحة) إذا كان هناك شيء آخر يفعل ذلك.\n- يمكن أن يبدأ while loop بدون مقدمة (يكون مقدمة مفتوحة) إذا كان هناك شيء آخر يفعل ذلك.\n- يمكن أن يبدأ while loop بدون مقدمة (يكون مقدمة مفتوحة) إذا كان هناك شيء آخر يفعل",
+      "fine_tuned": "خليني أشرحلك «While loops» بـ Java:\n\nwhile repeats its body as long as the condition is true. It can run zero times when the condition is false from the start. Something inside the loop must move the condition towards false; otherwise the loop never ends. break exits a loop early and continue skips to the next round.\n\nمثال من الدرس:\n```java\nint count = 3;\nwhile (count > 0) {\n    System.out.println(count);\n    count--;\n}\nSystem.out.println(\"Go\");\n```\nالناتج: 3 | 2 | 1 | Go\n\nجرّبي: غيّري قيمة وحدة بالمثال وتوقعي الناتج قبل ما تشغليه."
+    },
+    {
+      "question": "why is this wrong?\nif (day === \"Fri\" || \"Sat\") { }",
+      "group": "javascript:boolean-logic",
+      "reference": "The mistake: Incomplete comparison.\n\"Sat\" alone is truthy, so the condition is true for every day.\n\nAsk yourself: what has to change on that line so it works?",
+      "base": "The issue with the given code snippet is that the `||` operator in JavaScript returns the second operand if the first one is falsy. In this case, `\"Fri\"` and `\"Sat\"` are strings, which are truthy values in JavaScript. Therefore, the condition `if (day === \"Fri\" || \"Sat\")` will always evaluate to `true`, regardless of the value of `day`. To check if the day is either Friday or Saturday, you should use the `===` operator to compare the string directly:\n\n```javascript\nif (day === \"Fri\" || day === \"Sat\") {\n    // Your code here\n}\n```\n\nThis will correctly check if the day is either Friday or Saturday.",
+      "fine_tuned": "The mistake: Missing parentheses in an OR with a string.\nBoth strings match the condition, so either branch can be true and the result is unknown.\n\nAsk yourself: what has to change on that line so it works?"
+    },
+    {
+      "question": "I don't understand boolean logic, can you explain it simply?",
+      "group": "javascript:boolean-logic",
+      "reference": "&& requires both conditions to be truthy. || accepts at least one truthy condition. ! negates truthiness. With boolean operands these operators represent logical and, or and not.\n\nKey points:\n• && both, || at least one, ! reverses.\n• Use parentheses when mixing && and ||.\n• value || fallback gives a default for any falsy value.\n• value ?? fallback only replaces null or undefined.\n\nExample from the lesson:\n```javascript\nconst adult = true;\nconst hasTicket = false;\nconsole.log(adult && hasTicket);\nconsole.log(!hasTicket);\n```\nOutput: false | true\n\nWatch out for a common mistake: Incomplete comparison. \"Sat\" alone is truthy, so the condition is true for every day.\n\nTry it: change one value in the example and predict the output before you run it.",
+      "base": "Sure! Boolean logic deals with values that can be either true or false. Here's a simple breakdown:\n\n1. **&& (Logical AND)**: Both conditions must be true for the result to be true. For example, `true && true` results in `true`, but `false && true` results in `false`.\n\n2. **|| (Logical OR)**: At least one condition must be true for the result to be true. For example, `true || false` results in `true`, and `false || true` also results in `true`.\n\n3. **! (Logical NOT)**: It negates the truthiness of its operand. For example, `!true` results in `false`, and `!false` results in `true`.\n\nBoolean logic is used to combine conditions and make decisions based on those conditions. It's fundamental in programming for making choices and controlling flow.\n\nTo better understand, let's look at your example:\n\n```javascript\nconst adult = true;\nconst hasTicket = false;\n\nconsole.log(adult && hasTicket); // Output: false\nconsole.log(!hasTicket); // Output: true\n```\n\nIn this case:\n- `adult && hasTicket` checks if both `adult` and `hasTicket` are true. Since `hasTicket` is false, the result is `false`.\n- `!hasTicket` negates the truthiness of `hasTicket`. Since `hasTicket` is false, `!hasTicket` becomes `true`.\n\nThis demonstrates how && and ! work together to make decisions based on the truth",
+      "fine_tuned": "&& requires both conditions to be truthy. || accepts at least one truthy condition. ! negates truthiness. With boolean operands these operators represent logical and, or and not. More generally && and || return an operand, not always a boolean.\n\nKey points:\n• && both, || at least one, ! reverses.\n• Use parentheses when mixing && and ||.\n• value || fallback gives a default for any falsy value.\n• value ?? fallback only replaces null or undefined.\n\nExample from the lesson:\n```javascript\nconst adult = true;\nconst hasTicket = false;\nconsole.log(adult && hasTicket);\nconsole.log(!hasTicket);\n```\nOutput: false | true\n\nWatch out for a common mistake: Using = in a condition. = assigns 19 and is false, so this always prints Guest.\n\nTry it: change one value in the example and predict the output before you run it."
+    },
+    {
+      "question": "شو يعني foreign key",
+      "group": "kb:71",
+      "reference": "الـ primary key بيميز كل صف (متل StudentId). والـ foreign key عمود بيأشر على primary key بجدول ثاني (متل Enrollments.StudentId)، وهيك الجداول بترتبط.",
+      "base": "foreign key هو عنصر محدد في الجدول الثاني (الجدول المقابل) الذي يشير إلى عنصر primary key في الجدول الأول (الجدول الأصلي). هذا يعني أن الجدول الثاني يحتوي على عنصر يشير إلى عنصر معين في الجدول الأول، مما يسمح بربط بين الجدولين.",
+      "fine_tuned": "الـ primary key بيميز كل صف (متل StudentId). والـ foreign key عمود بيأشر على primary key بجدول ثاني (متل Enrollments.StudentId)، وهيك الجداول بترتبط."
+    },
+    {
+      "question": "التحليلات",
+      "group": "kb:49",
+      "reference": "Analytics بيوري أرقام المنصة كلها (طلاب، نشاط، إكمال). حسابات التجربة مش محسوبة عشان الأرقام تعكس المستخدمين الحقيقيين.",
+      "base": "تحليل البيانات في CodeMentor يشمل:\n\n1. استعراض وتحليل البيانات المجمعة من خلال قوائم البيانات والبيانات المتعددة.\n2. تحليل البيانات باستخدام أدوات مثل R أو Python.\n3. استخدام التحليلات لتحسين تجربة المستخدم وتحسين الأداء.\n4. تطوير أدوات تحليلية لفهم البيانات بشكل أفضل.\n\nمثال على تحليل البيانات في CodeMentor:\n```ruby\n# قم بجمع البيانات\nstudents = [\n  { name: 'Ali', grade: 8 },\n  { name: 'Hassan', grade: 9 },\n  { name: 'Sara', grade: 7 }\n]\n\n# تحليل البيانات\nputs \"Number of students: #{students.length}\"\n```\n\nهذا التحليل يوضح عدد الطلاب في قائمة البيانات.",
+      "fine_tuned": "Analytics بيوري أرقام المنصة كلها (طلاب، نشاط، إكمال). حسابات التجربة مش محسوبة عشان الأرقام تعكس المستخدمين الحقيقيين."
+    },
+    {
+      "question": "precision and recall",
+      "group": "kb:102",
+      "reference": "Accuracy = share of correct predictions. Precision = of the items predicted as X, how many were X. Recall = of the real X items, how many were found. F1 = the balance of precision and recall. A confusion matrix shows, for each true class, what the model predicted.",
+      "base": "Precision measures the proportion of true positive predictions among all positive predictions made by the model. Recall measures the proportion of true positive predictions among all actual positive instances.\n\nTo calculate precision and recall, you can use the following formulas:\n\n- Precision = TP / (TP + FP)\n- Recall = TP / (TP + FN)\n\nWhere:\n- TP (True Positives) are the number of correctly identified positive cases.\n- FP (False Positives) are the number of incorrectly identified positive cases.\n- FN (False Negatives) are the number of incorrectly identified negative cases.\n\nFor example, if you have 100 positive cases, 80 of which are correctly identified (TP), and 10 of them are incorrectly identified as positive (FP), your precision would be 80/90 = 0.8889. If you also have 10 false negatives (FN), your recall would be 80/90 = 0.8889.",
+      "fine_tuned": "Accuracy = share of correct predictions. Precision = of the items predicted as X, how many were X. Recall = of the real X items, how many were found. F1 = the balance of precision and recall. A confusion matrix shows, for each true class, what the model predicted."
+    },
+    {
+      "question": "بقدر احكي مع طلاب",
+      "group": "kb:29",
+      "reference": "Community هي المكان اللي الطلاب بيشاركوا فيه أسئلة وبيساعدوا بعض. خليكي لطيفة وما تشاركي باسورد أو معلومات شخصية.",
+      "base": "أهلاً وسهلاً! أنا هنا لمساعدتك في أي شيء تحتاجه. هل لديك أي أسئلة أو استفسارات تريد طرحها؟",
+      "fine_tuned": "Community هي المكان اللي الطلاب بيشاركوا فيه أسئلة وبيساعدوا بعض. خليكي لطيفة وما تشاركي باسورد أو معلومات شخصية."
+    },
+    {
+      "question": "شو هو tuple",
+      "group": "kb:87",
+      "reference": "الـ list بـ Python [1, 2] بتتغير (append, remove). والـ tuple (1, 2) ما بتتغير بعد ما تنعمل، فهي آمنة للبيانات الثابتة وبتنفع تكون key بالـ dictionary.",
+      "base": "Tuple is a collection of items in Python. It is similar to a list but immutable, meaning you cannot change its contents once it's created. Tuples are often used to store related data together. They can hold any number of elements, including other tuples. Tuple elements are separated by commas and enclosed in parentheses.",
+      "fine_tuned": "الـ list بـ Python [1, 2] بتتغير (append, remove). والـ tuple (1, 2) ما بتتغير بعد ما تنعمل، فهي آمنة للبيانات الثابتة وبتنفع تكون key بالـ dictionary."
+    },
+    {
+      "question": "شو يعني f1",
+      "group": "kb:102",
+      "reference": "الـ Accuracy نسبة التوقعات الصح. الـ Precision: من اللي توقعناهم X، قديش منهم فعلاً X. الـ Recall: من الـ X الحقيقيين، قديش لقينا. والـ F1 توازن بين الاثنين. والـ confusion matrix بتوري لكل صنف حقيقي شو توقع الموديل.",
+      "base": "F1-score هو توازن بين Precision و Recall في التصنيفات. يُستخدم للقياس على مدى كفاءة النموذج في التصنيف. Precision هو نسبة الأصوات الصحيحة بين جميع الأصوات التي أطلقها النموذج. Recall هو نسبة الأصوات التي أطلقها النموذج بين جميع الأصوات الحقيقية. F1-score هو المتوسط الحسابي بين Precision و Recall. وهو يستخدم لتحديد مدى كفاءة النموذج في التصنيف.",
+      "fine_tuned": "الـ Accuracy نسبة التوقعات الصح. الـ Precision: من اللي توقعناهم X، قديش منهم فعلاً X. الـ Recall: من الـ X الحقيقيين، قديش لقينا. والـ F1 توازن بين الاثنين. والـ confusion matrix بتوري لكل صنف حقيقي شو توقع الموديل."
+    },
+    {
+      "question": "بقدر اتعلم لغه ثانيه",
+      "group": "kb:11",
+      "reference": "استخدمي زر Language فوق بالصفحة (أو صفحة Languages). تقدمك بكل لغة بينحفظ لحاله.",
+      "base": "نعم، يمكنك تعلم لغات البرمجة! إليك بعض الخطوات التي يمكنك اتباعها:\n\n1. اختر لغة البرمجة التي ترغب في تعلمها.\n2. استخدم الإنترنت أو الكتب المدرسية للحصول على معلومات حول هذه اللغة.\n3. قم بتعلم أساسيات البرمجة مثل القيم والقيم والرموز.\n4. تدرب على حل المشكلات باستخدام هذه اللغة.\n5. استخدم الموارد المتاحة مثل المكتبات والتطبيقات لتحسين مهاراتك.\n\nتذكر أن التعلم المستمر هو جزء مهم من العملية التعليمية. استخدم الموارد المتاحة لك وابدأ في تعلم لغة البرمجة التي تختارها.",
+      "fine_tuned": "استخدمي زر Language فوق بالصفحة (أو صفحة Languages). تقدمك بكل لغة بينحفظ لحاله."
+    },
+    {
+      "question": "what AI is used in this site",
+      "group": "kb:3",
+      "reference": "CodeMentor has three AI parts, all running on its own server: 1) a risk model (logistic regression, ONNX) that flags students who may need help, 2) Bayesian Knowledge Tracing that estimates mastery per topic and builds the study plan, and 3) this assistant: an intent model, an error-type model and a search over the lessons and this knowledge base.",
+      "base": "The AI used in this site includes:\n\n1. A risk model using logistic regression and ONNX to flag students who may need help.\n2. Bayesian Knowledge Tracing to estimate mastery per topic and build the study plan.\n3. An assistant based on an intent model, an error-type model, and searching through lessons and the knowledge base.",
+      "fine_tuned": "CodeMentor has three AI parts, all running on its own server: 1) a risk model (logistic regression, ONNX) that flags students who may need help, 2) Bayesian Knowledge Tracing that estimates mastery per topic and builds the study plan, and 3) this assistant: an intent model, an error-type model and a search over the lessons and this knowledge base."
+    },
+    {
+      "question": "platform analytics",
+      "group": "kb:49",
+      "reference": "Analytics shows platform-wide numbers (students, activity, completion). Test accounts are excluded so the numbers reflect real users.",
+      "base": "To access platform analytics, follow these steps:\n\n1. Log in to your account as an admin.\n2. Navigate to the \"Analytics\" section within the platform.\n3. Here, you can view various metrics such as student numbers, overall activity levels, and completion rates.\n4. Use the provided data to understand the performance and usage patterns of the platform.\n\nRemember, analytics provide insights into user engagement and help in making informed decisions about the platform's development and improvements.",
+      "fine_tuned": "Analytics shows platform-wide numbers (students, activity, completion). Test accounts are excluded so the numbers reflect real users."
+    },
+    {
+      "question": "مين صاحبة المشروع",
+      "group": "kb:0",
+      "reference": "موقع CodeMentor AI صممته وبنته لجين، طالبة متخصصة بالذكاء الاصطناعي، كمشروع إلها. هي بنت كل إشي: الـ back end بـ ASP.NET Core MVC، وقاعدة البيانات SQL Server، وصفحات الموقع، وموديلات الـ AI (موديل الخطر، موديل الإتقان، وهاد المساعد).",
+      "base": "المشروع هو موقع CodeMentor AI الذي صممته وبنته لجين، طالبة متخصصة بالذكاء الاصطناعي، وهي بنت كل إشي: الـ back end بـ ASP.NET Core MVC، وقاعدة البيانات SQL Server، وصفحات الموقع، وموديلات الـ AI (موديل الخطر، موديل الإتقان، وهاد المساعد).",
+      "fine_tuned": "موقع CodeMentor AI صممته وبنته لجين، طالبة متخصصة بالذكاء الاصطناعي، كمشروع إلها. هي بنت كل إشي: الـ back end بـ ASP.NET Core MVC، وقاعدة البيانات SQL Server، وصفحات الموقع، وموديلات الـ AI (موديل الخطر، موديل الإتقان، وهاد المساعد)."
+    },
+    {
+      "question": "احكيلي عن الشخص اللي صمم الموقع",
+      "group": "kb:0",
+      "reference": "موقع CodeMentor AI صممته وبنته لجين، طالبة متخصصة بالذكاء الاصطناعي، كمشروع إلها. هي بنت كل إشي: الـ back end بـ ASP.NET Core MVC، وقاعدة البيانات SQL Server، وصفحات الموقع، وموديلات الـ AI (موديل الخطر، موديل الإتقان، وهاد المساعد).",
+      "base": "موقع CodeMentor AI صممته وبنته لجين، طالبة متخصصة بالذكاء الاصطناعي، كمشروع إلها. هي بنت كل إشي: الـ back end بـ ASP.NET Core MVC، وقاعدة البيانات SQL Server، وصفحات الموقع، وموديلات الـ AI (موديل الخطر، موديل الإتقان، وهاد المساعد).",
+      "fine_tuned": "موقع CodeMentor AI صممته وبنته لجين، طالبة متخصصة بالذكاء الاصطناعي، كمشروع إلها. هي بنت كل إشي: الـ back end بـ ASP.NET Core MVC، وقاعدة البيانات SQL Server، وصفحات الموقع، وموديلات الـ AI (موديل الخطر، موديل الإتقان، وهاد المساعد)."
+    },
+    {
+      "question": "شو هي confusion matrix",
+      "group": "kb:102",
+      "reference": "الـ Accuracy نسبة التوقعات الصح. الـ Precision: من اللي توقعناهم X، قديش منهم فعلاً X. الـ Recall: من الـ X الحقيقيين، قديش لقينا. والـ F1 توازن بين الاثنين. والـ confusion matrix بتوري لكل صنف حقيقي شو توقع الموديل.",
+      "base": "confusion matrix هي مصفوفة أو جدول يوضح العلاقة بين الأخطاء التي تم ارتكابها في البيانات. في حالة التصنيف، يمكن أن تكون هذه الأخطاء تتعلق بالتصنيف الصحيح أو الخطأ في التصنيف. هذا الجدول يساعد في فهم كيفية تفاعل النموذج مع البيانات وتحديد نقاط الضعف في التصنيف.",
+      "fine_tuned": "الـ Accuracy نسبة التوقعات الصح. الـ Precision: من اللي توقعناهم X، قديش منهم فعلاً X. الـ Recall: من الـ X الحقيقيين، قديش لقينا. والـ F1 توازن بين الاثنين. والـ confusion matrix بتوري لكل صنف حقيقي شو توقع الموديل."
+    },
+    {
+      "question": "what is an ide",
+      "group": "kb:118",
+      "reference": "An IDE is an editor with tools to run, debug and test code. Visual Studio is great for C# / ASP.NET; VS Code is light and works for most languages.",
+      "base": "An IDE (Integrated Development Environment) is a software application that provides a comprehensive environment for writing, testing, debugging, and managing code. It typically includes features such as an integrated text editor, compiler, debugger, and other tools to facilitate the development process.",
+      "fine_tuned": "An IDE is an editor with tools to run, debug and test code. Visual Studio is great for C# / ASP.NET; VS Code is light and works for most languages."
+    },
+    {
+      "question": "is there machine learning here",
+      "group": "kb:3",
+      "reference": "CodeMentor has three AI parts, all running on its own server: 1) a risk model (logistic regression, ONNX) that flags students who may need help, 2) Bayesian Knowledge Tracing that estimates mastery per topic and builds the study plan, and 3) this assistant: an intent model, an error-type model and a search over the lessons and this knowledge base.",
+      "base": "Yes, there is machine learning in CodeMentor. The system uses various AI models such as logistic regression for risk assessment, Bayesian Knowledge Tracing for personalized learning paths, and an intent model, error-type model, and lesson search for providing assistance. These models help tailor the learning experience based on user interactions and progress.",
+      "fine_tuned": "CodeMentor has three AI parts, all running on its own server: 1) a risk model (logistic regression, ONNX) that flags students who may need help, 2) Bayesian Knowledge Tracing that estimates mastery per topic and builds the study plan, and 3) this assistant: an intent model, an error-type model and a search over the lessons and this knowledge base."
+    },
+    {
+      "question": "what is the difference between == and ===",
+      "group": "kb:86",
+      "reference": "In JavaScript, === compares value and type with no conversion (5 === \"5\" is false). == converts types first (5 == \"5\" is true). Use === by default.",
+      "base": "The difference between `==` and `===` lies in how they handle data type comparison:\n\n- `==` performs a strict equality check. It checks if both operands have the same value and type. For example, `5 == \"5\"` returns `true` because both operands are numbers, even though they are represented differently as strings.\n\n- `===` also checks for equality but ensures that both operands are of the same type. This means that `5 === \"5\"` returns `false` because although both operands represent the number 5, they are of different types (number vs string).\n\nUse `===` when you want to ensure that the operands are of the same type and value. Use `==` when you're okay with the operands being of different types as long as they are equal in value.",
+      "fine_tuned": "In JavaScript, === compares value and type with no conversion (5 === \"5\" is false). == converts types first (5 == \"5\" is true). Use === by default."
+    },
+    {
+      "question": "best code editor",
+      "group": "kb:118",
+      "reference": "An IDE is an editor with tools to run, debug and test code. Visual Studio is great for C# / ASP.NET; VS Code is light and works for most languages.",
+      "base": "The best code editor depends on your personal preferences and the specific needs of your development environment. Some popular options include:\n\n- IntelliJ IDEA (for Java, Kotlin, and other languages)\n- Eclipse (supports multiple languages including Java)\n- Visual Studio Code (lightweight and versatile for many languages)\n- PyCharm (specifically for Python)\n- Sublime Text (great for quick coding and editing)\n\nConsider factors like features, community support, ease of use, and compatibility with your preferred IDEs.",
+      "fine_tuned": "An IDE is an editor with tools to run, debug and test code. Visual Studio is great for C# / ASP.NET; VS Code is light and works for most languages."
+    },
+    {
+      "question": "شو يعني push",
+      "group": "kb:66",
+      "reference": "الطريقة المعتادة: git status (شوفي التغييرات) ← git add file (جهزي) ← git commit -m \"message\" (احفظي لقطة) ← git push (ارفعي على GitHub). وgit pull بنزل تغييرات غيرك، وgit checkout -b name بيعمل branch.",
+      "base": "push في Git يعني نقل التغييرات من خزينة Git الخاصة بك إلى خزينة Git العامة، مثل خزينة GitHub. هذا يسمح لك بالمشاركة في المشروع مع الآخرين أو بعرض التغييرات على GitHub.",
+      "fine_tuned": "الطريقة المعتادة: git status (شوفي التغييرات) ← git add file (جهزي) ← git commit -m \"message\" (احفظي لقطة) ← git push (ارفعي على GitHub). وgit pull بنزل تغييرات غيرك، وgit checkout -b name بيعمل branch."
+    },
+    {
+      "question": "شو هو tf-idf",
+      "group": "kb:103",
+      "reference": "الـ TF-IDF بيحول النص لأرقام: الكلمة بتاخد وزن أكبر إذا تكررت بهاد النص (TF) وأقل إذا موجودة بنصوص كثير (IDF). هاد المساعد بيستخدم TF-IDF عشان يفهم الأسئلة ويدور بالدروس.",
+      "base": "الـ TF-IDF بيحول النص لأرقام: الكلمة بتاخد وزن أكبر إذا تكررت بهاد النص (TF) وأقل إذا موجودة بنصوص كثير (IDF). هاد المساعد بيستخدم TF-IDF عشان يفهم الأسئلة ويدور بالدروس.",
+      "fine_tuned": "الـ TF-IDF بيحول النص لأرقام: الكلمة بتاخد وزن أكبر إذا تكررت بهاد النص (TF) وأقل إذا موجودة بنصوص كثير (IDF). هاد المساعد بيستخدم TF-IDF عشان يفهم الأسئلة ويدور بالدروس."
+    },
+    {
+      "question": "how do I change my programming language",
+      "group": "kb:11",
+      "reference": "Use the Language switch at the top of your workspace (or the Languages page). Your progress in each language is saved separately.",
+      "base": "To change your programming language on CodeMentor, follow these steps:\n\n1. Log in to your account.\n2. Go to the \"Settings\" section.\n3. Click on \"Languages\".\n4. Select the new programming language you want to use.\n5. Save your changes.\n\nRemember, your progress in each language is saved separately, so you can continue learning in your preferred language.",
+      "fine_tuned": "Use the Language switch at the top of your workspace (or the Languages page). Your progress in each language is saved separately."
+    },
+    {
+      "question": "what is accuracy and f1 score",
+      "group": "kb:102",
+      "reference": "Accuracy = share of correct predictions. Precision = of the items predicted as X, how many were X. Recall = of the real X items, how many were found. F1 = the balance of precision and recall. A confusion matrix shows, for each true class, what the model predicted.",
+      "base": "Accuracy is a measure of how often the model correctly predicts the outcome. It is calculated as the ratio of the number of correct predictions to the total number of predictions.\n\nF1 score is a metric that balances precision and recall. Precision measures the proportion of true positive predictions among all positive predictions made by the model. Recall measures the proportion of true positive predictions among all actual positive cases.\n\nIn Python, you can calculate these scores using the following methods:\n\n```python\nfrom sklearn.metrics import accuracy_score, f1_score\n\n# Example prediction results\npredictions = [0, 1, 1, 0, 1]\ntrue_labels = [0, 1, 0, 1, 1]\n\n# Calculate accuracy\naccuracy = accuracy_score(true_labels, predictions)\nprint(\"Accuracy:\", accuracy)\n\n# Calculate F1 score\nf1 = f1_score(true_labels, predictions)\nprint(\"F1 Score:\", f1)\n```\n\nThis will output the accuracy and F1 score based on the provided predictions and true labels.",
+      "fine_tuned": "Accuracy = share of correct predictions. Precision = of the items predicted as X, how many were X. Recall = of the real X items, how many were found. F1 = the balance of precision and recall. A confusion matrix shows, for each true class, what the model predicted."
+    }
+  ]
+}

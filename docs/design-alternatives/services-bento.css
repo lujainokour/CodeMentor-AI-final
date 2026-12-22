@@ -1,0 +1,89 @@
+/* Home page student services: a bento grid. All four services readable at once. */
+.xp { --w: #3F0810; --ice: #BCDDF3; --gold: #F1D9A8; --paper: #FFF4F5; --ink: #2A1A1D; }
+.xp-head { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 60px; align-items: end; margin-bottom: 44px; }
+.xp-head .hc-section-label { grid-column: 1 / -1; margin-bottom: 0; }
+html body.home-page .xp .xp-title { margin: 0; font-size: clamp(40px, 5vw, 66px) !important; line-height: 1.02 !important; letter-spacing: -.03em; font-weight: 800; color: #1E0307 !important; }
+html body.home-page .xp .xp-title span { color: var(--w) !important; }
+.xp-lead { margin: 0; max-width: 40ch; font-size: 19px; line-height: 1.6; color: #3A2226; }
+
+.bento {
+    list-style: none; margin: 0; padding: 0;
+    display: grid; gap: 18px;
+    grid-template-columns: 1.15fr 1fr 1fr;
+    grid-template-areas: "community sessions sessions" "community showcase freelance";
+}
+.bn-community { grid-area: community; } .bn-sessions { grid-area: sessions; }
+.bn-showcase { grid-area: showcase; } .bn-freelance { grid-area: freelance; }
+
+html body.home-page .xp .bn-card {
+    position: relative; height: 100%; display: flex; flex-direction: column; gap: 8px;
+    padding: 28px; border-radius: 28px; overflow: hidden; text-decoration: none;
+    background: #FFFFFF; color: var(--ink) !important;
+    border: 1px solid rgba(63, 8, 16, .1);
+    box-shadow: 0 1px 0 rgba(255,255,255,.9) inset, 0 24px 50px -36px rgba(63, 8, 16, .45);
+    transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s;
+}
+html body.home-page .xp .bn-card:hover { transform: translateY(-6px); border-color: rgba(63, 8, 16, .25); box-shadow: 0 34px 60px -34px rgba(63, 8, 16, .55); }
+html body.home-page .xp .bn-card:focus-visible { outline: 3px solid var(--w); outline-offset: 4px; }
+
+.bn-tag { margin-top: auto; font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #7A2A36; }
+.bn-name { font-size: 26px; font-weight: 800; line-height: 1.15; letter-spacing: -.01em; color: #1E0307; }
+.bn-text { font-size: 16.5px; line-height: 1.55; color: #4A3337; max-width: 42ch; }
+.bn-go {
+    align-self: flex-start; margin-top: 12px; display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: 999px; background: rgba(63, 8, 16, .07); color: var(--w);
+    font-size: 13px; font-weight: 800; transition: background .25s, color .25s;
+}
+.bn-go small { font-size: 13px; font-weight: 800; }
+html body.home-page .xp .bn-card:hover .bn-go { background: var(--w); color: #fff; }
+
+/* Community: the big dark card */
+html body.home-page .xp .bn-community .bn-card {
+    background: radial-gradient(ellipse at 90% 0%, rgba(188, 221, 243, .18), transparent 55%), linear-gradient(165deg, #5A1020, #3F0810 55%, #2A0509);
+    color: var(--paper) !important; border-color: transparent; padding: 32px;
+}
+.bn-community .bn-tag { color: var(--gold); }
+.bn-community .bn-name { font-size: 38px; color: #FFFFFF; }
+.bn-community .bn-text { color: rgba(255, 244, 245, .85); font-size: 17.5px; }
+.bn-community .bn-go { background: rgba(255,255,255,.12); color: #fff; }
+html body.home-page .xp .bn-community .bn-card:hover .bn-go { background: var(--ice); color: var(--w); }
+.bn-community .bn-art { display: grid; gap: 10px; margin: 4px 0 30px; }
+.bn-msg { max-width: 82%; padding: 11px 15px; border-radius: 18px; font-size: 15px; line-height: 1.4; }
+.bn-msg b { display: block; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; margin-bottom: 2px; }
+.bn-msg.q { justify-self: start; background: rgba(255,255,255,.12); border-bottom-left-radius: 5px; }
+.bn-msg.a { justify-self: end; background: var(--ice); color: var(--w); border-bottom-right-radius: 5px; }
+.bn-msg.small { opacity: .75; }
+
+/* Sessions: wide white card */
+.bn-sessions .bn-art { display: flex; align-items: center; margin-bottom: 18px; }
+.bn-sessions .av {
+    width: 54px; height: 54px; border-radius: 50%; border: 3px solid #fff;
+    background: radial-gradient(circle at 50% 36%, #fff 0 22%, transparent 23%), radial-gradient(circle at 50% 104%, #fff 0 42%, transparent 43%), var(--w);
+}
+.bn-sessions .av.b { margin-left: -14px; background-color: #2B5276; }
+.bn-sessions .av.c { margin-left: -14px; background-color: #9E4253; }
+.bn-sessions .live { margin-left: 14px; padding: 6px 12px; border-radius: 999px; background: #FCE4E8; color: #9E1B32; font-style: normal; font-size: 13px; font-weight: 800; }
+
+/* Showcase: ice card with a little gallery */
+html body.home-page .xp .bn-showcase .bn-card { background: linear-gradient(170deg, #E4F1FB, #CFE5F6); border-color: transparent; }
+.bn-showcase .bn-art { display: grid; grid-template-columns: 1.3fr 1fr; grid-template-rows: 40px 40px; gap: 8px; margin-bottom: 18px; }
+.bn-showcase .bn-art i { border-radius: 12px; background: rgba(255,255,255,.8); }
+.bn-showcase .bn-art i:first-child { grid-row: span 2; background: var(--w); }
+.bn-showcase .bn-art i:nth-child(2) { background: var(--gold); }
+
+/* Freelance: white card with offers */
+.bn-freelance .bn-art { display: grid; gap: 8px; margin-bottom: 18px; }
+.bn-freelance .bn-art i {
+    display: flex; justify-content: space-between; padding: 10px 14px; border-radius: 12px;
+    background: #F7EFE9; font-style: normal; font-size: 14px; font-weight: 700; color: var(--w);
+}
+.bn-freelance .bn-art em { font-style: normal; font-weight: 600; color: #7A5A5F; }
+
+@media (max-width: 980px) {
+    .bento { grid-template-columns: 1fr 1fr; grid-template-areas: "community community" "sessions sessions" "showcase freelance"; }
+}
+@media (max-width: 640px) {
+    .xp-head { grid-template-columns: 1fr; }
+    .bento { grid-template-columns: 1fr; grid-template-areas: "community" "sessions" "showcase" "freelance"; }
+}
+@media (prefers-reduced-motion: reduce) { html body.home-page .xp .bn-card { transition: none; } }

@@ -1,0 +1,257 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/access-guard.js"></script>
+    <noscript><meta http-equiv="refresh" content="0;url=../auth/login.html"><style>body{display:none!important}</style></noscript>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Learning Path | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css"><link rel="stylesheet" href="../../css/interaction-kit.css">
+    <script src="../../js/language-catalog.js" defer></script><script src="../../js/learning-language.js" defer></script><script src="../../js/placement-banks.js" defer></script><script src="../../js/placement-engine.js" defer></script><script src="../../js/placement-store.js" defer></script>
+    <script src="../../js/workspace-shell.js" defer></script>
+    <script src="../../js/subscription-store.js" defer></script>
+    <script src="../../js/learning-context.js" defer></script>
+    <script src="../../js/student-workspace.js" defer></script>
+    <script src="../../js/python-lessons.js" defer></script><script src="../../js/python-extension.js" defer></script><script src="../../js/curriculum-registry.js" defer></script><script src="../../js/curricula/python.js" defer></script><script src="../../js/curricula/javascript.js" defer></script><script src="../../js/curricula/lessons-only.js" defer></script><script src="../../js/domain/learning.js" defer></script><script src="../../js/data/learning-repository.js" defer></script><script src="../../js/python-curriculum.js" defer></script>
+    <script src="../../js/placement-data.js" defer></script><script src="../../js/student-services-store.js" defer></script><script src="../../js/learning-support.js" defer></script><script src="../../js/progress-insights.js" defer></script><script src="../../js/student-overview.js" defer></script><script src="../../js/learning-path.js" defer></script>
+    <script src="../../js/interaction-kit.js" defer></script>
+    <link rel="stylesheet" href="../../css/student-redesign.css">
+    <script src="../../js/student-journey.js?v=20261204b" defer></script>
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="workspace-page student-ui glass-ui">
+    <a href="#learning-main" class="skip-link">Skip to content</a>
+
+    <aside class="workspace-sidebar" id="workspace-sidebar">
+        <a href="../../index.html" class="logo">CodeMentor AI</a>
+        <p class="sidebar-label">STUDENT WORKSPACE</p>
+
+        <nav class="workspace-navigation" aria-label="Student navigation">
+            <a href="../../pages/student/dashboard.html">Dashboard</a>
+            <a href="../../pages/student/learning-path.html" aria-current="page">Learning path</a>
+            <a href="../../pages/student/practice.html">Practice tasks</a>
+            <a href="../../pages/student/mentor.html">AI Mentor</a>
+            <a href="../../pages/student/progress.html">My progress</a>
+            <a href="../../pages/student/project.html">Projects</a>
+            <a href="../../pages/student/certificates.html">Completion badge</a>
+            <a href="../../pages/student/workspace.html">Coding workspace</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="../../pages/student/profile.html">Profile settings</a>
+            <button type="button" id="logout-button">Log out</button>
+        </div>
+    </aside>
+
+    <div class="workspace-body">
+        <header class="workspace-topbar">
+    <script src="../../js/theme.js"></script>
+            <div class="workspace-topbar-left">
+                <button
+                    type="button"
+                    class="workspace-menu-toggle"
+                    id="workspace-menu-toggle"
+                    aria-label="Open navigation"
+                    aria-controls="workspace-sidebar"
+                    aria-expanded="false"
+                >
+                    ☰
+                </button>
+
+                <span>Student workspace / Learning path</span>
+            </div>
+
+            <a href="../../pages/student/profile.html" class="account-pill">
+                <span class="account-initials" id="account-initials">S</span>
+                <span id="account-name">Student</span>
+            </a>
+        </header>
+
+        <main class="workspace-main lp-main" id="learning-main">
+            <header class="lp-head"><p class="eyebrow">YOUR PERSONAL LEARNING ROADMAP</p><div class="lp-title-row"><h1>Learning Path</h1><span class="lp-track" id="lp-track">Python track</span></div>
+            <p class="workspace-intro">Start with foundations, strengthen your logic and build toward a project of your own.</p></header>
+            <p id="workspace-message" class="form-message" role="status" aria-live="polite"></p>
+            <section class="lp-summary" aria-label="Learning path summary">
+                <article class="lp-stat"><p class="lp-stat-label">Levels completed</p><p class="lp-stat-value" id="lp-levels">—</p><p class="lp-stat-sub" id="lp-levels-sub"></p></article>
+                <article class="lp-stat"><p class="lp-stat-label">Lessons completed</p><p class="lp-stat-value" id="lp-lessons">—</p><p class="lp-stat-sub" id="lp-lessons-sub"></p></article>
+                <article class="lp-stat"><p class="lp-stat-label">Level quizzes passed</p><p class="lp-stat-value" id="lp-quizzes">—</p><p class="lp-stat-sub" id="lp-quizzes-sub"></p></article>
+                <article class="lp-stat"><p class="lp-stat-label">Current level</p><p class="lp-stat-value lp-stat-text" id="lp-current">—</p><p class="lp-stat-sub" id="lp-current-sub"></p></article>
+            </section>
+            <section class="lp-next" aria-labelledby="lp-next-title">
+                <div class="lp-next-copy"><p class="lp-next-eyebrow">YOUR NEXT STEP</p><h2 id="lp-next-title">Loading your next step…</h2><p id="lp-next-desc"></p></div>
+                <a class="button" id="lp-next-link" href="../../pages/student/module.html?level=1">Open Level 01</a>
+            </section>
+            <div class="roadmap-layout">
+                <section aria-labelledby="track-title">
+                    <div class="roadmap-track">
+                        <div><p class="eyebrow">YOUR TRACK</p><h2 id="track-title">Python · 6 levels</h2></div>
+                        <span class="track-badge">Python available now</span>
+                    </div>
+                    <div class="roadmap-list" id="roadmap-list">
+                        <article class="roadmap-card">
+                            <span class="roadmap-number" aria-hidden="true">01</span>
+
+                            <div class="roadmap-content">
+                                <p class="eyebrow">LEVEL 01 · READY TO START</p>
+                                <h2>Python Foundations</h2>
+                                <p>
+                                    Variables, data types, input and output.
+                                </p>
+
+                                <a href="../../pages/student/module.html?level=1"
+                                   class="button button-primary">
+                                    Start level →
+                                </a>
+                            </div>
+                        </article>
+
+                        <article class="roadmap-card roadmap-locked">
+                            <span class="roadmap-number" aria-hidden="true">02</span>
+
+                            <div class="roadmap-content">
+                                <p class="eyebrow">LEVEL 02 · LOCKED</p>
+                                <h2>Logic and Control Flow</h2>
+                                <p>
+                                    Conditions, loops and decision-making.
+                                </p>
+
+                                <button type="button"
+                                        class="button button-outline"
+                                        data-locked-level="2">
+                                    View unlock requirements
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="roadmap-card roadmap-locked">
+                            <span class="roadmap-number" aria-hidden="true">03</span>
+
+                            <div class="roadmap-content">
+                                <p class="eyebrow">LEVEL 03 · LOCKED</p>
+                                <h2>Functions and Collections</h2>
+                                <p>
+                                    Functions, lists and dictionaries.
+                                </p>
+
+                                <button type="button"
+                                        class="button button-outline"
+                                        data-locked-level="3">
+                                    View unlock requirements
+                                </button>
+                            </div>
+                        </article>
+
+                        <article class="roadmap-card roadmap-locked">
+                            <span class="roadmap-number" aria-hidden="true">04</span>
+
+                            <div class="roadmap-content">
+                                <p class="eyebrow">LEVEL 04 · LOCKED</p>
+                                <h2>Your Final Project</h2>
+                                <p>
+                                    Build a Python console-based Study Task Manager.
+                                </p>
+
+                                <button type="button"
+                                        class="button button-outline"
+                                        data-locked-level="4">
+                                    View unlock requirements
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+                <aside class="roadmap-aside">
+                    <section class="dashboard-card">
+                        <h2>How levels unlock.</h2>
+
+                        <p>
+                            For each learning level, complete:
+                        </p>
+
+                        <ul class="roadmap-requirements">
+                            <li>All required lessons</li>
+                            <li>Coding tasks are optional practice for unlocking. They are required for the separate Completion badge (Levels 1–3).</li>
+                            <li>The level assessment with at least 70%</li>
+                        </ul>
+
+                        <p class="dashboard-footnote" data-curriculum-summary>
+                            Levels 1-5 are available now and Level 6 is coming soon. Pass each level quiz to continue and practise in the coding workspace.
+                        </p>
+                    </section>
+
+                    <section class="dashboard-card dashboard-sage">
+                        <h2>Support along the way.</h2>
+
+                        <p>
+                            Discuss a concept or your approach
+                            when you need a little guidance.
+                        </p>
+
+                        <a href="../../pages/student/mentor.html" class="button button-outline">
+                            Open AI Mentor
+                        </a>
+                    </section>
+
+                    <section class="dashboard-card">
+                        <h2>Keep track of your growth.</h2>
+
+                        <p>
+                            Review your completed activities
+                            and what remains in your current level.
+                        </p>
+
+                        <a href="../../pages/student/progress.html" class="button button-outline">
+                            View my progress
+                        </a>
+                    </section>
+                    <section class="dashboard-card subscription-roadmap-card">
+                        <p class="eyebrow">FREE THROUGH LEVEL 5</p>
+                        <h2>Keep learning as you grow.</h2>
+                        <p data-curriculum-access>Levels 1 to 5 are available now. Level 6 continues with advanced Python and is coming soon.</p>
+                        <a href="subscription.html" class="button button-outline">Compare plans</a>
+                    </section>
+                </aside>
+            </div>
+
+            <footer class="workspace-footer">
+                CodeMentor AI · Starting learning state
+            </footer>
+        </main>
+    </div>
+
+    <dialog
+        id="unlock-dialog"
+        class="confirmation-dialog"
+        aria-labelledby="unlock-title"
+        aria-describedby="unlock-description"
+    >
+        <h2 id="unlock-title">Level locked</h2>
+        <p id="unlock-description"></p>
+
+        <div class="dialog-actions">
+            <button type="button"
+                    class="button button-outline"
+                    id="close-unlock"
+                    autofocus>
+                Close
+            </button>
+
+            <a href="../../pages/student/module.html?level=1"
+               class="button button-primary"
+               id="current-level-link">
+                Open Level 01
+            </a>
+        </div>
+    </dialog>
+</body>
+</html>
+
+

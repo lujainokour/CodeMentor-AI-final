@@ -1,0 +1,11 @@
+# kernels is uninstalled by train_llm.cmd: transformers would otherwise download Triton GPU kernels from the Hub (not available on Windows)
+# torch (CUDA build) is installed by train_llm.cmd from download.pytorch.org
+transformers>=4.45
+peft>=0.13
+accelerate>=1.0
+huggingface_hub>=0.25
+safetensors
+matplotlib
+onnx
+onnxruntime-genai
+onnx-ir

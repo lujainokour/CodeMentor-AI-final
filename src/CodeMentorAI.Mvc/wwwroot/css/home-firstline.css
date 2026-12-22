@@ -1,0 +1,59 @@
+/* Home page closing section: write your first line. */
+html body.home-page .home-content > .hc-closing.firstline { padding-top: 72px !important; padding-bottom: 64px !important; text-align: left; }
+.fl-grid { display: grid !important; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 56px; align-items: center; max-width: 1120px; }
+html body.home-page .firstline .hc-caption { margin: 0 0 14px; color: #F1D9A8 !important; letter-spacing: .16em; font-size: 12.5px; font-weight: 800; }
+html body.home-page .firstline h2 { margin: 0 0 16px; color: #FFFFFF !important; text-align: left; }
+html body.home-page .firstline h2 span { color: #BCDDF3 !important; }
+html body.home-page .firstline .fl-lead { margin: 0; max-width: 34ch; color: rgba(255, 244, 245, .85) !important; }
+
+.fl-editor { margin: 0; border-radius: 22px; overflow: hidden; background: #1E0408; border: 1px solid rgba(255, 255, 255, .12); box-shadow: 0 40px 70px -40px rgba(0, 0, 0, .7); }
+.fl-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; background: rgba(255, 255, 255, .05); border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.fl-bar i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255, 255, 255, .22); }
+.fl-bar i:first-child { background: #F1D9A8; }
+.fl-bar span { margin-left: 10px; font: 600 13px ui-monospace, "Cascadia Code", Consolas, monospace; color: rgba(255, 255, 255, .6); }
+.fl-code { display: flex; align-items: center; gap: 18px; padding: 26px 22px 18px; font: 500 19px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; color: #FFF4F5; }
+.fl-code code { font: inherit; color: inherit; background: none; padding: 0; white-space: nowrap; overflow-x: auto; }
+.fl-ln { color: rgba(255, 255, 255, .3); font-size: 15px; }
+.fl-fn { color: #BCDDF3; }
+.fl-str { color: #F1D9A8; }
+.fl-input {
+    font: inherit; color: #F1D9A8; background: rgba(241, 217, 168, .1); border: 0; border-bottom: 2px dashed rgba(241, 217, 168, .6);
+    border-radius: 4px 4px 0 0; padding: 0 2px; min-width: 6ch; outline: none; caret-color: #BCDDF3;
+}
+.fl-input::placeholder { color: rgba(241, 217, 168, .5); }
+.fl-input:focus-visible { border-bottom-style: solid; background: rgba(241, 217, 168, .16); box-shadow: 0 0 0 2px #BCDDF3; }
+.fl-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.fl-actions { padding: 0 22px 18px 58px; }
+.fl-run {
+    display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px; border: 0; border-radius: 999px; cursor: pointer;
+    background: #BCDDF3; color: #3F0810; font-family: inherit; font-size: 15px; font-weight: 800; transition: transform .2s, background .2s;
+}
+.fl-run:hover { background: #D3E9F8; transform: translateY(-1px); }
+.fl-run:focus-visible { outline: 3px solid #F1D9A8; outline-offset: 3px; }
+.fl-run:disabled { opacity: .7; cursor: progress; }
+.fl-out { margin: 0 22px 22px; padding: 14px 18px; border-radius: 14px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+html body.home-page .firstline .fl-out-label { margin: 0 0 4px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: rgba(255, 255, 255, .5) !important; }
+html body.home-page .firstline .fl-out-text { margin: 0; font-size: 17px; color: rgba(255, 244, 245, .7) !important; }
+html body.home-page .firstline .fl-out.is-done .fl-out-text { color: #BCDDF3 !important; font-weight: 700; }
+html body.home-page .firstline .fl-out.is-error .fl-out-text { color: #F1D9A8 !important; }
+.fl-welcome { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 18px 22px; background: rgba(188, 221, 243, .1); border-top: 1px solid rgba(188, 221, 243, .2); animation: fl-in .4s ease-out; }
+.fl-welcome[hidden] { display: none; }
+html body.home-page .firstline .fl-welcome-text { margin: 0; font-size: 16px; line-height: 1.5; color: #FFFFFF !important; }
+html body.home-page .firstline .fl-cta { flex-shrink: 0; margin: 0; }
+@keyframes fl-in { from { transform: translateY(8px); } to { transform: none; } }
+
+@media (max-width: 900px) {
+    .fl-grid { grid-template-columns: 1fr; gap: 30px; }
+    .fl-code { font-size: 16px; padding: 20px 16px 14px; gap: 12px; }
+    .fl-actions { padding-left: 16px; }
+    .fl-out { margin: 0 16px 16px; }
+    .fl-welcome { flex-direction: column; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .fl-welcome { animation: none; } }
+html body.home-page .firstline .fl-input {
+    height: auto !important; min-height: 0 !important; margin: 0 !important; box-shadow: none !important; backdrop-filter: none !important;
+    background: rgba(241, 217, 168, .1) !important; color: #F1D9A8 !important; border: 0 !important; border-bottom: 2px dashed rgba(241, 217, 168, .6) !important;
+    font: 500 19px/1.5 ui-monospace, "Cascadia Code", Consolas, monospace !important; padding: 0 2px !important; border-radius: 4px 4px 0 0 !important;
+}
+html body.home-page .firstline .fl-input:focus-visible { border-bottom-style: solid !important; background: rgba(241, 217, 168, .16) !important; box-shadow: 0 0 0 2px #BCDDF3 !important; }
+@media (max-width: 900px) { html body.home-page .firstline .fl-input { font-size: 16px !important; } }

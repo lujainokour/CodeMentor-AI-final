@@ -1,0 +1,238 @@
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="/js/release-mode.js"></script>
+    <script src="../../js/learning-storage.js"></script><script src="../../js/platform-store.js"></script>
+    <script src="../../js/theme.js"></script>
+    <meta charset="UTF-8"><link rel="icon" href="../../assets/images/Burgundy CMA cherry monogram logo.png" type="image/png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Company &amp; Employer Login | CodeMentor AI</title>
+
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/passkeys.css">
+    <link rel="stylesheet" href="../../css/login-redesign.css">
+    <script src="../../js/language-catalog.js" defer></script>
+    <script src="../../js/workspace-shell.js" defer></script>
+    <script src="../../js/auth-video.js" defer></script>
+    <script src="../../js/company-store.js" defer></script>
+    <script src="../../js/server-auth.js" defer></script>
+    <script src="../../js/demo-account.js" defer></script><script src="../../js/company-auth.js" defer></script>
+    <script src="../../js/login-extras.js?v=20261206l" defer></script>
+<link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
+<script src="/js/table-pager.js?v=20261208i" defer></script>
+    @await Html.PartialAsync("_Accessibility")
+</head>
+<body class="auth-page login-page login-v2 login-role-company">
+    <main class="auth-layout">
+        <!-- LEFT: brand story around the existing video -->
+        <section class="auth-story auth-visual" aria-labelledby="story-title">
+            <a href="../../index.html" class="logo">
+                <img src="../../assets/images/Burgundy CMA cherry monogram logo.png" alt="" width="46" height="46">
+                CodeMentor AI
+            </a>
+
+            <div class="lg-hero">
+                <h1 id="story-title">Hire job-ready developers <em>with AI insights</em><span class="lg-sparkle" aria-hidden="true">✦</span></h1>
+            </div>
+
+            <div class="lg-stage">
+                <div class="lg-float lg-float-cap" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v5"/></svg>
+                </div>
+
+                <div class="lg-float lg-float-code" aria-hidden="true">
+                    <span class="lg-dots"><i></i><i></i><i></i></span>
+                    <span class="lg-code-tag">&lt;/&gt;</span>
+                    <span class="lg-line w1"></span><span class="lg-line w2"></span><span class="lg-line w3"></span><span class="lg-line w4"></span>
+                </div>
+
+                <div class="auth-visual-content">
+                    <div class="auth-video-media">
+                        <video class="auth-student-video" autoplay muted loop playsinline preload="metadata" poster="../../assets/images/student-coding-poster.jpg" aria-label="An animated student learning to code on a laptop">
+                            <source src="../../assets/videos/student-coding.mp4" type="video/mp4">
+                            <img src="../../assets/images/student-coding-poster.jpg" alt="An animated student learning to code on a laptop">
+                        </video>
+                        <button class="auth-video-toggle" type="button" aria-label="Pause animation">Pause animation</button>
+                    </div>
+                </div>
+
+                <div class="lg-float lg-float-mentor" aria-hidden="true">
+                    <strong><span class="lg-spark">✦</span> Candidate match</strong>
+                    <small>Reviewing portfolios…</small>
+                    <span class="lg-bar"><span></span></span>
+                    <span class="lg-check">✓</span>
+                </div>
+
+                <div class="lg-float lg-float-progress" aria-hidden="true">
+                    <strong>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V14M9 20V10M14 20V12M19 20V5"/></svg>
+                        Hiring pipeline
+                    </strong>
+                    <span class="lg-bars"><i></i><i></i><i></i><i></i><i></i></span>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- RIGHT: sign-in card -->
+        <section class="auth-panel" aria-labelledby="login-title">
+            <div class="auth-form-container">
+                <a href="../../index.html" class="auth-back">
+                    <span aria-hidden="true">←</span> Back to home
+                </a>
+
+                <div class="lg-badge" aria-hidden="true">
+                    <img src="../../assets/images/Burgundy CMA cherry monogram logo.png" alt="" width="52" height="52">
+                </div>
+
+                <h2 id="login-title">Welcome back, <span>Company</span></h2>
+
+                <p class="auth-intro">
+                    Manage your internships, candidates and interviews in one place.
+                </p>
+
+                <div class="passkey-signin" data-passkey-signin hidden>
+                    <button type="button" class="passkey-button">
+                        <span class="passkey-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2"/><path d="M16 4h2a2 2 0 0 1 2 2v2"/><path d="M20 16v2a2 2 0 0 1-2 2h-2"/><path d="M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M9 9.5v1"/><path d="M15 9.5v1"/><path d="M12 9.5v3.5h-1"/><path d="M9.5 15.5a3.5 3.5 0 0 0 5 0"/></svg></span>
+                        <span class="passkey-text"><strong>Sign in with Face ID</strong><span class="passkey-sub">Windows Hello, Touch ID or a passkey</span></span>
+                    </button>
+                    <p class="passkey-status" role="status" aria-live="polite"></p>
+                    <p class="passkey-divider"><span>or sign in with your password</span></p>
+                </div>
+
+                <form id="company-login-form" novalidate>
+                    <div class="form-field">
+                        <label for="email">
+                            <svg class="lg-label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                            Business email
+                        </label>
+
+                        <div class="lg-input">
+                            <svg class="lg-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="company@@example.com"
+                                autocomplete="username"
+                                autocapitalize="none"
+                                spellcheck="false"
+                                aria-describedby="email-error"
+                                required
+                            >
+                        </div>
+
+                        <p class="field-error" id="email-error"></p>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="password">
+                            <svg class="lg-label-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                            Password
+                        </label>
+
+                        <div class="password-field lg-input">
+                            <svg class="lg-input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                aria-describedby="password-error"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="password-toggle"
+                                aria-controls="password"
+                                aria-label="Show password"
+                                aria-pressed="false"
+                            >
+                                Show
+                            </button>
+                        </div>
+
+                        <p class="field-error" id="password-error"></p>
+                    </div>
+
+                    <div class="login-options">
+                        <label class="lg-remember" for="remember-me">
+                            <input type="checkbox" id="remember-me" name="remember">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="../../pages/auth/forgot-password.html">Forgot password?</a>
+                    </div>
+
+                    <p
+                        class="form-message"
+                        id="login-message"
+                        role="status"
+                        aria-live="polite"
+                    ></p>
+
+                    <button
+                        type="submit"
+                        class="button button-primary auth-submit"
+                        id="login-submit"
+                    >
+                        Sign in
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    Looking to hire student talent?
+                    <a href="company-signup.html">Register a company</a>
+                </p>
+
+                <p class="lg-other-logins">
+                    <span>Here to learn? <a href="login.html">Student Login</a></span>
+                    <span>Managing CodeMentor AI? <a href="admin-login.html">Admin Login</a></span>
+                </p>
+
+                <details class="demo-account">
+                    <summary id="demo-title">Demo only · SAMPLE company · Employer preview</summary>
+
+                    <p>
+                        These details work only after an administrator selects <strong>Load sample company data</strong>
+                        on the admin Companies page. The sample company and its candidates are fictional and labelled SAMPLE.
+                    </p>
+
+                    <dl class="demo-credentials">
+                        <div>
+                            <dt>Email</dt>
+                            <dd>company@@example.com</dd>
+                        </div>
+
+                        <div>
+                            <dt>Password</dt>
+                            <dd>DemoCompany123!</dd>
+                        </div>
+
+                        <div>
+                            <dt>Company</dt>
+                            <dd>CloudPeak Innovations (SAMPLE)</dd>
+                        </div>
+                    </dl>
+
+                    <button
+                        type="button"
+                        class="button button-outline demo-fill"
+                        id="fill-company-demo"
+                    >
+                        Fill demo details
+                    </button>
+                </details>
+            </div>
+
+            <p class="auth-panel-footer">
+                © CodeMentor AI · Talent Matching &amp; Virtual Internships.
+            </p>
+        </section>
+    </main>
+</body>
+</html>

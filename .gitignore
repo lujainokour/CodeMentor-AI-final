@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+*.user
+*.log
+TestResults/
+docs/DEV-ADMIN-LOGIN.txt
+
+# CodeMentor LLM: base model, checkpoints and exported weights are large and are rebuilt by training/assistant/llm
+training/assistant/.venv/
+training/assistant/llm/.venv/
+training/assistant/llm/base/
+training/assistant/llm/out/
+src/CodeMentorAI.Mvc/AI/llm/
+
+# Local Whisper speech model (download: see docs/accessible-learning-blockers-setup.md)
+src/CodeMentorAI.Mvc/AI/whisper/
