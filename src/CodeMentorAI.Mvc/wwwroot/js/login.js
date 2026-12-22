@@ -20,9 +20,9 @@ const requestedPage = !adminLogin && window.cmAccess?.returnTarget(new URLSearch
 if (requestedPage) {
     const serviceNames = {
         "community.html": "Student Community",
-        "peer-mentoring.html": "Student-led Sessions",
+        "peer-mentoring.html": "Tutoring sessions",
         "showcase.html": "Student Showcase",
-        "freelance-services.html": "Student Freelance Services"
+        "freelance-services.html": "Student services"
     };
     const serviceName = serviceNames[new URL(requestedPage).pathname.split("/").pop()];
     showMessage(serviceName ? "Sign in to continue to " + serviceName + "." : "Sign in with a student account to continue to the requested page.");

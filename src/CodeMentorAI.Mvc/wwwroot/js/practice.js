@@ -137,7 +137,7 @@ function createTaskCard(task) {
     const mentorLink = document.createElement("a");
     mentorLink.className = "dashboard-text-link";
     mentorLink.href = `../student/mentor.html?task=${task.id}`;
-    mentorLink.textContent = "Ask mentor";
+    mentorLink.textContent = "Ask AI assistant";
 
     actions.append(startLink, mentorLink);
     article.append(top, title, description, meta, actions);

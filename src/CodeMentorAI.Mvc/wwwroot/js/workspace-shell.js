@@ -21,13 +21,15 @@ const route = value => new URL(routes[value] || value, appRoot).href;
         ["community.html", "Student Community"], ["peer-mentoring.html", "Peer Mentoring"],
         ["showcase.html", "Student Showcase"], ["freelance-services.html", "Student services"], ["requests.html", "My local requests"], ["subscription.html", "Plans & subscriptions"]
     ];
-    // Student sidebar (2026-12-04 redesign): three short sections that are always visible, plus one "More" group.
+    // Student sidebar: Dashboard, then four groups in the order a student needs them. One group is open at a time (the one holding the
+    // current page), so the whole menu fits on a laptop screen. Labels match the title of the page they open.
+    const studentTop = [["dashboard.html", "Dashboard"]];
     const studentSections = [
-        { title: "Learn", links: [["dashboard.html", "Dashboard"], ["learning-path.html", "Learning path"], ["practice.html", "Practice tasks"], ["workspace.html", "Code editor"], ["progress.html", "My progress"], ["study-plan.html", "My study plan"]] },
-        { title: "Grow", links: [["project.html", "Projects"], ["certificates.html", "Badges"], ["virtual-internship.html", "Internship"], ["career.html", "Jobs & training"]] },
-        { title: "Support", links: [["mentor.html", "AI assistant"], ["community.html", "Community"], ["peer-mentoring.html", "Tutoring sessions"]] }
+        { id: "learn", title: "Learn", icon: "learning-path.html", links: [["learning-path.html", "Learning path"], ["practice.html", "Practice tasks"], ["workspace.html", "Code editor"], ["study-plan.html", "My study plan"], ["languages.html", "Languages"]] },
+        { id: "progress", title: "My results", icon: "progress.html", links: [["progress.html", "My progress"], ["skill-analysis.html", "Skill analysis"], ["project.html", "Final project"], ["certificates.html", "Completion badge"]] },
+        { id: "help", title: "Help & community", icon: "community.html", links: [["mentor.html", "AI assistant"], ["community.html", "Community"], ["peer-mentoring.html", "Tutoring sessions"], ["requests.html", "My bookings"], ["mentor-studio.html", "Teach a session"]] },
+        { id: "career", title: "Career", icon: "group:services", links: [["local-portfolio.html", "My portfolio"], ["virtual-internship.html", "Virtual internship"], ["career.html", "Jobs & training"], ["messages.html", "Company inbox"], ["showcase.html", "Student showcase"], ["freelance-services.html", "Student services"]] }
     ];
-    const studentMore = [["skill-analysis.html", "Skill analysis"], ["local-portfolio.html", "Portfolio"], ["showcase.html", "Showcase"], ["freelance-services.html", "Student services"], ["requests.html", "My bookings"], ["mentor-studio.html", "Teach a session"], ["messages.html", "Company inbox"], ["languages.html", "Languages"], ["subscription.html", "Plans"]];
     const studentGroups = [
         { title: "YOUR LEARNING", links: [studentLinks[0], studentLinks[1], studentLinks[2], studentLinks[4]] },
         { title: "Help & community", links: [["mentor.html", "AI study assistant"], ["community.html", "Student community"], ["peer-mentoring.html", "Student-led sessions"], ["mentor-studio.html", "Offer a session / My teaching"], ["requests.html", "My bookings & requests"]] },
@@ -68,6 +70,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
             "freelance-services.html": "M20 12l-8 8-9-9V3h8z M7.5 7.5h.01",
             "career.html": "M12 21a9 9 0 100-18 9 9 0 000 18z M15.5 8.5l-2 5-5 2 2-5z",
             "messages.html": "M3 5h18v14H3z M3 7l9 6 9-6",
+            "accessibility": "M12 5.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3 M5 8.5l7 1.5 7-1.5 M12 10v5 M12 15l-3 6 M12 15l3 6",
             "group:help": "M12 21a9 9 0 100-18 9 9 0 000 18z M12 16a4 4 0 100-8 4 4 0 000 8z M5.6 5.6l3.2 3.2 M15.2 15.2l3.2 3.2 M18.4 5.6l-3.2 3.2 M8.8 15.2l-3.2 3.2",
             "group:tools": "M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.8-3.8a6 6 0 01-7.9 7.9l-6.9 6.9a2.1 2.1 0 01-3-3l6.9-6.9a6 6 0 017.9-7.9z",
             "group:projects": "M8 21h8 M12 17v4 M7 4h10v5a5 5 0 01-10 0z M17 5h3v2a3 3 0 01-3 3 M7 5H4v2a3 3 0 003 3",
@@ -189,25 +192,29 @@ const route = value => new URL(routes[value] || value, appRoot).href;
                 const item = a("", href); item.append(navIcon(href), el("span", label, "shell-label")); item.dataset.tooltip = label;
                 if (active === href) item.setAttribute("aria-current", "page"); parent.append(item);
             };
+            const top = el("div", "", "shell-nav-group sb2-section"), topLinks = el("div", "", "shell-group-links");
+            studentTop.forEach(([href, text]) => addLink(topLinks, href, text)); top.append(topLinks); nav.append(top);
+            let saved = null; try { saved = localStorage.getItem("cm-sidebar-group"); } catch {}
+            const current = studentSections.find(group => group.links.some(([href]) => href === active));
+            const openId = current?.id || (studentSections.some(group => group.id === saved) ? saved : "learn");
+            const groups = [];
+            const openGroup = id => groups.forEach(({ group, section, button }) => { const open = group.id === id; section.classList.toggle("is-open", open); button.setAttribute("aria-expanded", String(open)); });
             studentSections.forEach(group => {
-                const section = el("div", "", "shell-nav-group sb2-section");
-                const label = el("p", group.title, "shell-group-label"); label.setAttribute("aria-hidden", "true");
-                const items = el("div", "", "shell-group-links");
+                const section = el("div", "", "shell-nav-group sb2-section sb2-more sb2-group");
+                const button = el("button", "", "shell-group-toggle"); button.type = "button"; button.dataset.tooltip = group.title;
+                button.append(navIcon(group.icon), el("span", group.title, "shell-label"), navIcon("chevron")); button.lastChild.classList.add("shell-chevron");
+                const items = el("div", "", "shell-group-links"); items.id = "shell-group-" + group.id; button.setAttribute("aria-controls", items.id);
                 group.links.forEach(([href, text]) => addLink(items, href, text));
-                section.append(label, items); nav.append(section);
+                section.classList.toggle("has-active", group === current);
+                button.addEventListener("click", () => {
+                    // On the icon rail a tap first widens the menu (handled below), so the group must end up open there.
+                    const rail = matchMedia("(min-width: 901px)").matches && !sidebar.classList.contains("is-expanded");
+                    const next = section.classList.contains("is-open") && !rail ? "" : group.id;
+                    openGroup(next); try { localStorage.setItem("cm-sidebar-group", next || group.id); } catch {}
+                });
+                groups.push({ group, section, button }); section.append(button, items); nav.append(section);
             });
-            const more = el("div", "", "shell-nav-group sb2-section sb2-more");
-            const moreButton = el("button", "", "shell-group-toggle"); moreButton.type = "button"; moreButton.dataset.tooltip = "More pages";
-            moreButton.append(navIcon("group:tools"), el("span", "More", "shell-label"), navIcon("chevron")); moreButton.lastChild.classList.add("shell-chevron");
-            const moreLinks = el("div", "", "shell-group-links"); moreLinks.id = "shell-group-more"; moreButton.setAttribute("aria-controls", moreLinks.id);
-            studentMore.forEach(([href, text]) => addLink(moreLinks, href, text));
-            const moreHasActive = studentMore.some(([href]) => href === active);
-            const setMore = open => { more.classList.toggle("is-open", open); moreButton.setAttribute("aria-expanded", String(open)); try { localStorage.setItem("cm-sidebar-more", open ? "1" : "0"); } catch {} };
-            let moreSaved = null; try { moreSaved = localStorage.getItem("cm-sidebar-more"); } catch {}
-            more.classList.toggle("has-active", moreHasActive);
-            setMore(moreHasActive || moreSaved === "1");
-            moreButton.addEventListener("click", () => setMore(!more.classList.contains("is-open")));
-            more.append(moreButton, moreLinks); nav.append(more);
+            openGroup(openId);
         }
         if (false) studentGroups.forEach((group, index) => {
             const section = el("div", "", "shell-nav-group");
@@ -244,7 +251,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
         // Every workspace (student, admin, company) shares the same collapsible icon rail.
         decorateFooterAction(bottom.firstElementChild, admin ? "languages.html" : company ? "company-profile.html" : "profile.html", bottom.firstElementChild.textContent); decorateFooterAction(exit, "logout", exit.textContent);
         const accessibility = el("button"); accessibility.type = "button"; accessibility.dataset.accessibilityOpen = "";
-        decorateFooterAction(accessibility, "profile.html", "Learning & accessibility");
+        decorateFooterAction(accessibility, "accessibility", "Learning & accessibility");
         accessibility.querySelector(".shell-label").dataset.accessibilityLabel = ""; bottom.prepend(accessibility);
         // Server mode only (npm start): link to passkey / security settings for the signed-in account.
         window.cmAccess?.serverStatus?.().then(info => {
@@ -253,6 +260,10 @@ const route = value => new URL(routes[value] || value, appRoot).href;
             decorateFooterAction(security, "security.html", "Security");
             bottom.insertBefore(security, exit);
         }, () => {});
+        if (!admin && !company) {
+            const plans = a("", "subscription.html"); decorateFooterAction(plans, "subscription.html", "Plans");
+            if (active === "subscription.html") plans.setAttribute("aria-current", "page"); bottom.insertBefore(plans, exit);
+        }
         let body = document.querySelector(".workspace-body");
         if (!body) {
             body = el("div", "", "workspace-body");
@@ -280,7 +291,10 @@ const route = value => new URL(routes[value] || value, appRoot).href;
         const left = el("div", "", "workspace-topbar-left");
         const toggle = el("button", "\u2630", "workspace-menu-toggle"); toggle.type = "button"; toggle.id = "workspace-menu-toggle"; toggle.setAttribute("aria-label", "Open navigation"); toggle.setAttribute("aria-controls", sidebar.id); toggle.setAttribute("aria-expanded", "false");
         const title = document.title.split("|")[0].trim();
-        left.append(toggle, a("CodeMentor AI", "index.html", "logo shell-mobile-brand"), el("span", `${admin ? "Admin preview" : company ? "Company workspace" : "Student workspace"} / ${title}`)); topbar.append(left);
+        // Students see where the page sits in the menu: "Learn / Code editor". Sub-pages keep their own title after the group name.
+        const crumbGroup = !admin && !company && studentSections.find(group => group.links.some(([href]) => href === active));
+        const crumbLink = crumbGroup && active === filename && crumbGroup.links.find(([href]) => href === active);
+        left.append(toggle, a("CodeMentor AI", "index.html", "logo shell-mobile-brand"), el("span", `${admin ? "Admin preview" : company ? "Company workspace" : crumbGroup ? crumbGroup.title : "Student workspace"} / ${crumbLink ? crumbLink[1] : title}`)); topbar.append(left);
         if (admin) {
             const adminPill = el("span", "", "account-pill admin-account-pill"); const adminInitials = el("span", "A", "account-initials"); adminInitials.setAttribute("aria-hidden", "true");
             const adminWho = el("span", "", "admin-account-text"); adminWho.append(el("b", "Admin"), el("small", "Platform admin"));

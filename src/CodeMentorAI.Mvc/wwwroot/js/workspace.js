@@ -2,9 +2,30 @@
 if (window.learningUnavailable) return;
 const tasks = window.pythonCurriculum.tasks;
 window.pythonWorkspaceTasks = tasks;
-const taskId = new URLSearchParams(
+// "Code editor" in the menu has no ?task=: open the draft in progress, otherwise the next task the student has not passed.
+// The address is updated so every other script on the page works on the same task.
+function nextTaskId() {
+    let passed = [];
+    try { passed = JSON.parse(window.cmStorage.getItem("codementor-demo-learning"))?.tasks || []; } catch {}
+    const open = [];
+    try {
+        for (const level of window.pythonCurriculum.levels) {
+            if (!window.subscriptionStore.canAccessLevel(level.id)) continue;
+            open.push(...level.tasks.filter(id => tasks[id] && !passed.includes(id)));
+        }
+    } catch {}
+    const draft = open.find(id => { try { return Boolean(window.cmStorage.getItem(`codementor-demo-code-${id}`)); } catch { return false; } });
+    return draft || open[0] || "student-profile";
+}
+let taskId = new URLSearchParams(
     window.location.search
-).get("task") || "student-profile";
+).get("task");
+if (!taskId) {
+    taskId = nextTaskId();
+    const address = new URL(window.location.href);
+    address.searchParams.set("task", taskId);
+    window.history.replaceState(window.history.state, "", address);
+}
 
 try {
     const taskLevel = window.pythonCurriculum?.levels.find(level => level.tasks.includes(taskId));

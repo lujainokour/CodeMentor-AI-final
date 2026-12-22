@@ -303,14 +303,10 @@ html body.student-shell.shell-active .workspace-main > h1 + :is(.workspace-intro
     position: relative; margin: 0 !important; max-width: none !important; background: var(--sx-purple-100); border-inline: 1px solid var(--sx-purple-200);
 }
 html body.student-shell.shell-active .workspace-main > .eyebrow:has(+ h1) { margin-bottom: calc(-1 * var(--sx-gap)) !important; padding: 28px 36px 0; border-top: 1px solid var(--sx-purple-200); border-radius: var(--sx-r-lg) var(--sx-r-lg) 0 0; font-size: 12px; }
-html body.student-shell.shell-active .workspace-main > .eyebrow:has(+ h1) + h1 { margin-bottom: calc(-1 * var(--sx-gap)) !important; padding: 6px 36px 0; font-size: clamp(26px, 3vw, 38px); line-height: 1.2; font-weight: 800; color: var(--sx-ink); }
+html body.student-shell.shell-active .workspace-main > .eyebrow:has(+ h1) + h1 { margin-bottom: calc(-1 * var(--sx-gap)) !important; padding: 28px 36px 4px; border-top: 1px solid var(--sx-purple-200); border-radius: var(--sx-r-lg) var(--sx-r-lg) 0 0; font-size: clamp(26px, 3vw, 38px); line-height: 1.2; font-weight: 800; color: var(--sx-ink); }
 html body.student-shell.shell-active .workspace-main > h1 + :is(.workspace-intro, .services-notice) {
-    max-width: none !important; padding: 10px 36px 30px; margin: 0 0 24px !important; border-bottom: 1px solid var(--sx-purple-200); border-radius: 0 0 var(--sx-r-lg) var(--sx-r-lg);
+    max-width: none !important; padding: 6px 36px 28px; margin: 0 !important; border-top: 0 !important; border-bottom: 1px solid var(--sx-purple-200); border-radius: 0 0 var(--sx-r-lg) var(--sx-r-lg);
     color: var(--sx-ink-2); font-size: 15px; line-height: 1.65; overflow: hidden;
-}
-html body.student-shell.shell-active .workspace-main > h1 + :is(.workspace-intro, .services-notice)::after {
-    content: ""; position: absolute; right: -40px; bottom: -60px; width: 260px; height: 260px; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle at 50% 50%, rgba(38, 2, 4, .13) 0 30%, rgba(38, 2, 4, .07) 30% 55%, rgba(38, 2, 4, .04) 55% 78%, transparent 78%);
 }
 html body.student-shell.shell-active .workspace-main > h1 + :is(.workspace-intro, .services-notice) { padding-right: min(300px, 30%); }
 html body.student-shell.shell-active .workspace-main > .module-back { margin-bottom: 12px; display: inline-flex; color: var(--sx-purple-700); font-weight: 600; }
@@ -327,7 +323,7 @@ body.student-shell .services-heading h1 { margin: 6px 0 8px; font-size: clamp(26
 body.student-shell .services-heading p { color: var(--sx-ink-2); }
 @media (max-width: 700px) {
     html body.student-shell.shell-active .workspace-main > .eyebrow:has(+ h1) { padding: 22px 20px 0; }
-    html body.student-shell.shell-active .workspace-main > .eyebrow:has(+ h1) + h1 { padding: 4px 20px 0; }
+    html body.student-shell.shell-active .workspace-main > .eyebrow:has(+ h1) + h1 { padding: 22px 20px 4px; }
     html body.student-shell.shell-active .workspace-main > h1 + :is(.workspace-intro, .services-notice) { padding: 8px 20px 24px; }
     body.student-shell .services-heading { padding: 22px 20px; }
 }
@@ -1109,3 +1105,25 @@ html body.student-shell.shell-active .workspace-sidebar.sb2 .sidebar-bottom .cm-
 .dashboard-secondary summary { cursor: pointer; font-size: 19px; font-weight: 700; }
 .dashboard-secondary[open] summary { margin-bottom: 18px; }
 @media (max-width: 650px) { .student-journey { padding: 16px; } .student-journey nav { grid-template-columns: repeat(2, minmax(0, 1fr)); } .student-journey nav a { font-size: 12px; padding: 10px; } }
+
+/* Student menu groups (2026-12-22): four headings, one open at a time, no divider lines between them */
+html body.student-shell.shell-active .workspace-sidebar.sb2 .workspace-navigation { gap: 2px; }
+html body.student-shell.shell-active .workspace-sidebar.sb2 .sb2-group { margin-top: 0; padding-top: 0; border-top: 0; }
+html body.student-shell.shell-active .workspace-sidebar.sb2 .sb2-group .shell-chevron { margin-left: auto; transition: transform .2s ease; }
+html body.student-shell.shell-active .workspace-sidebar.sb2 .sb2-group.is-open > .shell-group-toggle .shell-chevron { transform: rotate(180deg); }
+html body.student-shell.shell-active .workspace-sidebar.sb2 .sb2-group.has-active:not(.is-open) > .shell-group-toggle { background: rgba(255, 255, 255, .12); }
+html body.student-shell.shell-active .workspace-sidebar.sb2 .sidebar-bottom { gap: 2px; margin-top: 8px; padding-top: 8px; }
+/* weak topics are things to practise, not finished items: no tick */
+html body.student-shell #priority-topics li::before { content: none; }
+html body.student-shell #priority-topics li { padding: 6px 12px; }
+html body.student-shell .profile-data-title { margin-top: 24px; }
+/* apply form on Jobs & training */
+html body.student-shell .career-apply { width: 100%; max-width: 640px; display: grid; gap: 8px; margin-top: 12px; }
+html body.student-shell .career-apply textarea { width: 100% !important; max-width: none !important; min-height: 96px !important; }
+html body.student-shell .career-apply .button { justify-self: start; width: auto; }
+html body.student-shell #career-content .services-card > h3 { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { html body.student-shell .sb2-group .shell-chevron { transition: none !important; } }
+/* every page banner is the same full width; the accessibility button keeps its icon on the left like the rest of the menu */
+html body.student-shell.shell-active main .services-heading { max-width: none !important; width: auto !important; }
+html body.student-shell .services-heading::after { content: none !important; }
+html body.student-shell .workspace-sidebar .sidebar-bottom [data-accessibility-open] { direction: ltr; text-align: left; }

@@ -59,6 +59,7 @@
             host.append(note(error.message), link("Sign in to the demo", "../auth/login.html")); return null;
         }
     }
+    function signedInStudent() { try { return Boolean(session().email); } catch { return false; } }
     function requireRequester(host) {
         try { return requestSession(); } catch (error) {
             host.append(note(error.message), link("Student sign in", "../auth/login.html"), link("Company sign in", "../auth/company-login.html")); return null;
@@ -194,7 +195,7 @@
         }); root.append(projects);
     }
     function freelance() {
-        root.append(note("Browse student offers, compare skills and portfolio examples, then prepare a request. Requests and provider decisions are saved to your account. No payment or delivery is arranged automatically."), link("Create my service draft", "../services/service-draft.html", "button button-primary"), link("Company sign in", "../auth/company-login.html"));
+        root.append(note("Browse student offers, compare skills and portfolio examples, then prepare a request. Requests and provider decisions are saved to your account. No payment or delivery is arranged automatically."), link("Create my service draft", "../services/service-draft.html", "button button-primary"), ...(signedInStudent() ? [] : [link("Company sign in", "../auth/company-login.html")]));
         filters(data.services, item => {
             const student = item.studentId ? person(item.studentId) : null;
             const providerName = student?.name || item.providerName || "Student provider";
