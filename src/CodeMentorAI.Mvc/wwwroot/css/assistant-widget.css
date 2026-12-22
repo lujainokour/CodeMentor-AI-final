@@ -151,6 +151,9 @@ html body.shell-active:has(.cm-assistant-launcher) .workspace-body > .workspace-
 html body.shell-active:has(.cm-robot-launcher) .workspace-body>.workspace-app-footer{padding-right:150px}
 @media(max-width:650px){html body.shell-active:has(.cm-robot-launcher) .workspace-body>.workspace-app-footer{padding-right:0;padding-bottom:150px}}
 @media(max-width:480px){.cm-assistant-launcher.cm-robot-launcher{right:10px;width:88px;min-height:116px}.cm-robot-launcher .cm-robot-art{width:88px;height:100px}.cm-robot-chooser{right:12px;bottom:146px}}
+@media(max-width:480px){.cm-assistant-launcher.cm-robot-launcher{width:64px;min-height:72px}.cm-robot-launcher .cm-robot-art{width:64px;height:72px}.cm-robot-launcher .cm-robot-caption{display:none}}
+/* Resting on a control: slide to the edge and leave a small part to tap. It comes back for hover and keyboard focus. */
+.cm-assistant-launcher.cm-robot-launcher.is-tucked:not(:hover,:focus-visible){transform:translateX(calc(100% - 14px))}
 @media(prefers-reduced-motion:reduce){.cm-assistant-launcher.cm-robot-launcher{transition:none}.cm-assistant-launcher.cm-robot-launcher:hover{transform:none}}
 @media(forced-colors:active){.cm-robot-launcher{outline:1px solid ButtonText}.cm-robot-chooser,.cm-robot-choice{border:1px solid ButtonText}}
 @media print{.cm-robot-chooser{display:none!important}}

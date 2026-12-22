@@ -249,7 +249,7 @@ public sealed partial class AssistantLiveData(ApplicationDbContext db, InsightsS
     // ------------------------------------------------------------------ student (own records only)
     private async Task<Answer> StudentProgress(int userId, bool ar, CancellationToken ct)
     {
-        await insights.EnsureFreshAsync([userId], ct);
+        await insights.EnsureCurrentAsync(userId, ct);
         var i = await db.StudentInsights.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == userId, ct);
         var week = DateOnly.FromDateTime(DateTime.UtcNow.AddDays(-6));
         var minutes = await db.StudyActivity.AsNoTracking().Where(d => d.UserId == userId && d.DayUtc >= week).SumAsync(d => d.ActiveSeconds, ct) / 60;
@@ -266,7 +266,7 @@ public sealed partial class AssistantLiveData(ApplicationDbContext db, InsightsS
             if (strong.Count > 0) lines.Add((ar ? "أقوى مواضيعك: " : "Your strongest topics: ") + string.Join(ar ? "، " : ", ", strong));
             lines.Add(focus.Count > 0 ? (ar ? "ركّزي على: " : "Focus on: ") + string.Join(ar ? "، " : ", ", focus)
                 : topics.Count > 0 ? (ar ? "ما في موضوع ضعيف هلّق: كل مواضيعك فوق 60/100." : "No weak topics right now: all your topics are above 60/100.") : (ar ? "لسا ما في إجابات كافية لتحديد نقاط الضعف." : "Not enough answers yet to find weak topics."));
-            if (i.AtRisk) lines.Add(ar ? "إيقاع دراستك خفّ شوي. جلسة قصيرة اليوم بتساعدك تكمّلي." : "Your study rhythm slowed down a little. A short session today will help you keep going.");
+            if (InsightsService.SlowedDown(i)) lines.Add(ar ? "إيقاع دراستك خفّ شوي. جلسة قصيرة اليوم بتساعدك تكمّلي." : "Your study rhythm slowed down a little. A short session today will help you keep going.");
         }
         lines.Add(ar ? $"دروس مكتملة: {lessons}. وقت الدراسة آخر 7 أيام: {minutes} دقيقة." : $"Lessons completed: {lessons}. Study time in the last 7 days: {minutes} minutes.");
         lines.Add(Now(ar));

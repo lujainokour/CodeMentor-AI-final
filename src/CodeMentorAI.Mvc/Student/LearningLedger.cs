@@ -210,8 +210,9 @@ public sealed class LearningLedger(ApplicationDbContext db, PlacementLedger plac
             if (newLessons.Count == 0 && newAttempts.Count == 0 && results1.Count == 0) continue;
 
             // 1. is the level available? (same rule as the learning path)
-            var anyNewTask = results1.Any(kv => ParseIso(((JsonObject)kv.Value!)["submittedAt"]) is { } at && !state.Submissions.Contains((graph.TasksById[kv.Key].Task.TaskId, Trim3(at))));
-            if ((newLessons.Count > 0 || newAttempts.Count > 0 || anyNewTask) && !LevelAvailable(graph, level, state, start))
+            // Coding tasks are not part of the rule: Practice offers the tasks of every level, their results are checked case by case below, and
+            // tasks never unlock a level. Refusing one here used to block every later save of the student's record.
+            if ((newLessons.Count > 0 || newAttempts.Count > 0) && !LevelAvailable(graph, level, state, start))
             { Refuse("level_locked", $"Level {level.Id} is locked. Complete the earlier levels (lessons and a quiz score of at least {PassMark}%) first."); continue; }
 
             // 2. lessons

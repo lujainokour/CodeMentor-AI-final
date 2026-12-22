@@ -161,6 +161,25 @@ public sealed class InsightsService(ApplicationDbContext db, RiskModel model, IM
         if (stale.Count > 0) await RefreshAsync(stale, ct);
     }
 
+    /// <summary>The student's own view follows what they just did, so it is not served from the six-hour snapshot.</summary>
+    public async Task EnsureCurrentAsync(int userId, CancellationToken ct)
+    {
+        var cutoff = DateTime.UtcNow.AddSeconds(-20);
+        if (!await db.StudentInsights.AnyAsync(i => i.UserId == userId && i.ComputedAtUtc >= cutoff && i.ModelVersion == RiskModel.Version, ct)) await RefreshAsync([userId], ct);
+    }
+
+    /// <summary>"Slowed down" is said only to a student who studied before and has really been away; the pilot risk model alone also flags brand-new students.</summary>
+    public static bool SlowedDown(StudentInsight i)
+    {
+        if (!i.AtRisk || i.Level == "New") return false;
+        try { return (JsonSerializer.Deserialize<Dictionary<string, double>>(i.FeaturesJson, Json) ?? []).GetValueOrDefault("days_since_last") >= 3; }
+        catch (JsonException) { return false; }
+    }
+
+    public static string RhythmMessage(StudentInsight i) => i.Level == "New" ? "Welcome! Finish your first lesson and its check to see your level here."
+        : SlowedDown(i) ? "Your study rhythm slowed down a little. A short session today will help you keep going."
+        : i.AtRisk ? "Good to see you here. A short session each day will help you keep going." : "You are keeping a good rhythm. Keep it up!";
+
     // ------------------------------------------------------------------ admin views
     public async Task<object> AdminListAsync(bool includeTest, CancellationToken ct)
     {
@@ -278,14 +297,14 @@ public sealed class InsightsService(ApplicationDbContext db, RiskModel model, IM
     // ------------------------------------------------------------------ student's own view (no risk wording)
     public async Task<object> MineAsync(int userId, CancellationToken ct)
     {
-        await EnsureFreshAsync([userId], ct);
+        await EnsureCurrentAsync(userId, ct);
         var i = await db.StudentInsights.AsNoTracking().FirstOrDefaultAsync(x => x.UserId == userId, ct) ?? throw Bad("not_found", "No learning data yet.", 404);
         var topics = JsonSerializer.Deserialize<List<TopicMastery>>(i.MasteryJson, Json) ?? [];
         return new
         {
             level = i.Level, mastery = (int?)i.OverallMastery, computedAt = Iso(i.ComputedAtUtc),
-            needsAttention = i.AtRisk,
-            message = i.AtRisk ? "Your study rhythm slowed down a little. A short session today will help you keep going." : "You are keeping a good rhythm. Keep it up!",
+            needsAttention = SlowedDown(i),
+            message = RhythmMessage(i),
             strongest = topics.Where(t => t.Answers >= 2).OrderByDescending(t => t.Mastery).Take(3).ToList(),
             focus = topics.Where(t => t.Answers >= 1 && t.Mastery < 60).Take(3).ToList(),
             topics,

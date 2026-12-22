@@ -119,7 +119,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
     const flexiblePage = document.body.classList.contains("services-page") || filename.startsWith("placement-") || filename === "onboarding.html";
     // One shared "Ask CodeMentor" launcher for every shell page. js/assistant-widget.js decides which pages get it
     // (public, student, services, admin, company; never sign-in/sign-up or assessments).
-    if (!window.cmAssistantWidget) { const widget = document.createElement("script"); widget.src = new URL("js/assistant-widget.js?v=robot-access-2", appRoot).href; widget.defer = true; document.head.append(widget); }
+    if (!window.cmAssistantWidget) { const widget = document.createElement("script"); widget.src = new URL("js/assistant-widget.js?v=robot-access-3", appRoot).href; widget.defer = true; document.head.append(widget); }
     // Notifications bell (student, company, admin). js/notifications.js does nothing when nobody is signed in.
     if (!window.cmNotifications && !document.querySelector('script[src*="notifications.js"]')) { const bell = document.createElement("script"); bell.src = new URL("js/notifications.js?v=20261207a", appRoot).href; bell.defer = true; document.head.append(bell); }
     const needsShell = admin || company || document.body.classList.contains("workspace-page") || filename === "workspace.html" || (flexiblePage && account !== null);

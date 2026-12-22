@@ -124,6 +124,23 @@ public sealed class FeatureExtractorTests
     }
 }
 
+public sealed class RhythmMessageTests
+{
+    private static StudentInsight Row(string level, bool atRisk, double daysSinceLast) =>
+        new() { Level = level, AtRisk = atRisk, FeaturesJson = $"{{\"days_since_last\":{daysSinceLast.ToString(System.Globalization.CultureInfo.InvariantCulture)}}}" };
+
+    [Fact]
+    public void New_and_active_students_are_never_told_they_slowed_down()
+    {
+        Assert.StartsWith("Welcome", InsightsService.RhythmMessage(Row("New", true, 20)));
+        Assert.DoesNotContain("slowed", InsightsService.RhythmMessage(Row("Proficient", true, 0.1)));
+        Assert.Contains("good rhythm", InsightsService.RhythmMessage(Row("Proficient", false, 0.1)));
+    }
+
+    [Fact]
+    public void A_flagged_student_who_was_away_is_told_so() => Assert.Contains("slowed down", InsightsService.RhythmMessage(Row("Developing", true, 5)));
+}
+
 public sealed class StudyPlanTests
 {
     private static PlanInput Input(int minutes, int lessons = 12, int weak = 2, int tasks = 3) => new(minutes, new DateOnly(2026, 12, 5),

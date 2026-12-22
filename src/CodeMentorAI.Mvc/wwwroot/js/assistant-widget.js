@@ -28,7 +28,7 @@
     function loadStyles() {
         if (document.querySelector("link[data-cm-assistant]")) return;
         const link = document.createElement("link");
-        link.rel = "stylesheet"; link.href = new URL("css/assistant-widget.css?v=robot-access-2", root).href; link.dataset.cmAssistant = "";
+        link.rel = "stylesheet"; link.href = new URL("css/assistant-widget.css?v=robot-access-3", root).href; link.dataset.cmAssistant = "";
         document.head.append(link);
     }
     function loadClient() {
@@ -518,6 +518,26 @@
     }
     function closePanel() { els.panel.hidden = true; els.launcher.setAttribute("aria-expanded", "false"); els.launcher.setAttribute("aria-controls", els.chooser.id); els.launcher.focus(); }
 
-    const start = () => { if (!document.getElementById("cm-assistant-launcher")) build(); };
+    // The robot floats over the page. When it would sit on a button, link or field, it slides to the edge so the control stays readable and clickable.
+    function keepClear() {
+        const main = document.querySelector("main"), launcher = els.launcher; if (!main || !launcher) return;
+        const controls = "a[href],button,input,textarea,select,summary,[role=button]"; let timer = 0;
+        const check = () => {
+            timer = 0;
+            const left = launcher.offsetLeft, top = launcher.offsetTop, right = left + launcher.offsetWidth, bottom = top + launcher.offsetHeight;   // where it rests, ignoring the slide
+            if (!launcher.offsetWidth) return;
+            const covers = [...main.querySelectorAll(controls)].some(node => {
+                const r = node.getBoundingClientRect();
+                return r.width > 0 && r.height > 0 && r.left < right && r.right > left && r.top < bottom && r.bottom > top && getComputedStyle(node).visibility !== "hidden";
+            });
+            launcher.classList.toggle("is-tucked", covers);
+        };
+        const later = () => { if (!timer) timer = setTimeout(check, 100); };
+        addEventListener("scroll", later, { passive: true, capture: true }); addEventListener("resize", later);
+        if (window.ResizeObserver) new ResizeObserver(later).observe(main);
+        later();
+    }
+
+    const start = () => { if (!document.getElementById("cm-assistant-launcher")) { build(); keepClear(); } };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();

@@ -748,6 +748,11 @@ body.student-ui .workspace-body > main.container:is(.onboarding-layout, .assessm
         background: var(--glass-bg-strong); border: 1px solid var(--glass-border);
         -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%); backdrop-filter: blur(var(--glass-blur)) saturate(140%);
     }
+    /* The toast's own white text is made for its dark default background; on light glass it needs dark text. */
+    body.glass-ui .ik-toast { color: var(--color-action); }
+    body.glass-ui .ik-toast button { color: var(--color-action); border-color: var(--color-action); }
+    body.glass-ui .ik-toast button:hover { background: color-mix(in srgb, var(--color-action) 10%, transparent); }
+    body.glass-ui .ik-toast button:focus-visible { outline-color: var(--color-action); }
     /* Never translucent: code, the editor, tables, long reading text and form fields stay opaque. */
     body.glass-ui :is(pre, code, .community-code, .question-code, .code-editor, .program-input, table, #learning-report, #lesson-explanation, input, textarea, select) { -webkit-backdrop-filter: none; backdrop-filter: none; }
     body.glass-ui :is(.community-code, .community-code pre, .coding-output-panel pre, #learning-report, table) { background: #fff; }
