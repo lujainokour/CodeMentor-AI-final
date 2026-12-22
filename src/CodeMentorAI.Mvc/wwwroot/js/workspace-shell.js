@@ -13,14 +13,6 @@ const route = value => new URL(routes[value] || value, appRoot).href;
     const admin = filename.startsWith("admin-") && filename !== "admin-login.html";
     const company = filename.startsWith("company-") && filename !== "company-login.html" && filename !== "company-signup.html";
     const logoPath = "assets/images/Burgundy CMA cherry monogram logo.png";
-    const studentLinks = [
-        ["dashboard.html", "Dashboard"], ["learning-path.html", "Learning path"], ["practice.html", "Practice tasks"],
-        ["workspace.html", "Coding workspace"], ["progress.html", "My progress"], ["project.html", "Projects"],
-        ["skill-analysis.html", "Skill analysis"], ["mentor.html", "AI Mentor demo"], ["languages.html", "Language catalogue"],
-        ["local-portfolio.html", "My local portfolio"], ["certificates.html", "Completion badge"], ["virtual-internship.html", "Virtual Internship"],
-        ["community.html", "Student Community"], ["peer-mentoring.html", "Peer Mentoring"],
-        ["showcase.html", "Student Showcase"], ["freelance-services.html", "Student services"], ["requests.html", "My local requests"], ["subscription.html", "Plans & subscriptions"]
-    ];
     // Student sidebar: Dashboard, then four groups in the order a student needs them. One group is open at a time (the one holding the
     // current page), so the whole menu fits on a laptop screen. Labels match the title of the page they open.
     const studentTop = [["dashboard.html", "Dashboard"]];
@@ -29,13 +21,6 @@ const route = value => new URL(routes[value] || value, appRoot).href;
         { id: "progress", title: "My results", icon: "progress.html", links: [["progress.html", "My progress"], ["skill-analysis.html", "Skill analysis"], ["project.html", "Final project"], ["certificates.html", "Completion badge"]] },
         { id: "help", title: "Help & community", icon: "community.html", links: [["mentor.html", "AI assistant"], ["community.html", "Community"], ["peer-mentoring.html", "Tutoring sessions"], ["requests.html", "My bookings"], ["mentor-studio.html", "Teach a session"]] },
         { id: "career", title: "Career", icon: "group:services", links: [["local-portfolio.html", "My portfolio"], ["virtual-internship.html", "Virtual internship"], ["career.html", "Jobs & training"], ["messages.html", "Company inbox"], ["showcase.html", "Student showcase"], ["freelance-services.html", "Student services"]] }
-    ];
-    const studentGroups = [
-        { title: "YOUR LEARNING", links: [studentLinks[0], studentLinks[1], studentLinks[2], studentLinks[4]] },
-        { title: "Help & community", links: [["mentor.html", "AI study assistant"], ["community.html", "Student community"], ["peer-mentoring.html", "Student-led sessions"], ["mentor-studio.html", "Offer a session / My teaching"], ["requests.html", "My bookings & requests"]] },
-        { title: "Learning tools", links: [studentLinks[3], studentLinks[6], studentLinks[8], studentLinks[17]] },
-        { title: "Projects & achievements", links: [studentLinks[5], studentLinks[9], studentLinks[10], studentLinks[11], studentLinks[14]] },
-        { title: "Services & opportunities", links: [studentLinks[15], ["career.html", "Opportunities & training"], ["messages.html", "Company inbox"]] }
     ];
     function navIcon(href) {
         const paths = {
@@ -216,30 +201,6 @@ const route = value => new URL(routes[value] || value, appRoot).href;
             });
             openGroup(openId);
         }
-        if (false) studentGroups.forEach((group, index) => {
-            const section = el("div", "", "shell-nav-group");
-            const items = el("div", "", "shell-group-links");
-            if (index) {
-                // Collapsible group: a button toggles the links (same submenu behaviour as the old <details>).
-                const groupIcon = ["group:help", "group:tools", "group:projects", "group:services"][index - 1];
-                const hasActive = group.links.some(([href]) => href === active);
-                section.classList.add("shell-group-collapsible"); if (hasActive) section.classList.add("has-active");
-                const toggleBtn = el("button", "", "shell-group-toggle"); toggleBtn.type = "button";
-                toggleBtn.append(navIcon(groupIcon), el("span", group.title, "shell-label"), navIcon("chevron"));
-                toggleBtn.lastChild.classList.add("shell-chevron");
-                toggleBtn.dataset.tooltip = group.title;
-                items.id = `shell-group-${index}`; toggleBtn.setAttribute("aria-controls", items.id);
-                const setOpen = open => { section.classList.toggle("is-open", open); toggleBtn.setAttribute("aria-expanded", String(open)); };
-                setOpen(hasActive);
-                toggleBtn.addEventListener("click", () => setOpen(!section.classList.contains("is-open")));
-                section.append(toggleBtn);
-            } else section.append(el("p", group.title, "shell-group-label"));
-            group.links.forEach(([href, label]) => {
-                const item = a("", href); item.append(navIcon(href), el("span", label, "shell-label")); item.dataset.tooltip = label;
-                if (active === href) item.setAttribute("aria-current", "page"); items.append(item);
-            });
-            section.append(items); nav.append(section);
-        });
         sidebar.append(nav);
         const bottom = el("div", "", "sidebar-bottom");
         bottom.append(a(admin ? "View website" : company ? "Company Profile" : "Profile", admin ? "index.html" : company ? "company-profile.html" : "profile.html"));

@@ -34,7 +34,7 @@ The original project (`..\CodeMentor-AI`) and its databases are read-only inputs
 | Entities | Reverse-engineered once from the 23-table reference schema (`CodeMentorAI_SchemaRef`, a scratch LocalDB copy of `database/schema.sql`), 20 table entities + 3 keyless view entities |
 | Migrations | `InitialCreate` (tables, PKs, uniques, FKs, indexes, defaults) and `BusinessRules` (51 CHECK constraints, 3 views, 2 functions, 3 procedures, 20 triggers, taken unchanged from the schema via `tools/extract-business-rules.cjs`) |
 | Dev database | NEW `CodeMentorAI_Mvc_Dev` on `(localdb)\MSSQLLocalDB`. Verified: 23 tables, 37 FKs, 51 checks, 3 views, 2 functions, 3 procs, 20 triggers (same counts as the reference). EF adds extra FK indexes, so total index count is higher than the reference |
-| Static assets | `css`, `js`, `assets`, `vendor`, `manifest.json` copied unchanged into `wwwroot` |
+| Static assets | `css`, `js`, `assets`, `vendor` copied unchanged into `wwwroot` |
 | Pages | 84 of 84 original pages (80 under `pages/`, 4 root) are Razor views behind 8 controllers at the SAME URLs. Verified byte-identical output with `tools/verify-pages.sh` (only `@` is escaped for Razor); Razor tag helpers are removed so markup is not rewritten |
 | Visual check | Login page rendered at desktop width in the in-app browser, all assets 200. Full desktop + mobile comparison of every page is NOT yet done |
 
