@@ -209,6 +209,7 @@
         });
         setStatus('working', 'Connecting…', 'جارٍ الاتصال…'); keepFocus();
     }
+    const BARGE_IN_RMS = 0.045;
     async function startMic() {
         micStream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true, autoGainControl: true } });
         micCtx = new (root.AudioContext || root.webkitAudioContext)({ sampleRate: 16000 });
@@ -218,8 +219,9 @@
         node.port.onmessage = e => {
             pending.push(e.data); count += e.data.length; if (count < 1600) return;   // send 100 ms chunks
             const chunk = new Float32Array(count); let at = 0; for (const p of pending) { chunk.set(p, at); at += p.length; } pending = []; count = 0;
-            // Half-duplex: while the assistant speaks, the microphone sends silence so it never hears and answers itself.
-            if (speaking || performance.now() < muteUntil) chunk.fill(0);
+            // While the assistant speaks, quiet sound (its own voice leaking back, room noise) is sent as silence so it never answers itself,
+            // but a clearly louder voice goes through so the student can interrupt it, like a phone call.
+            if (speaking || performance.now() < muteUntil) { let sum = 0; for (const v of chunk) sum += v * v; if (Math.sqrt(sum / chunk.length) < BARGE_IN_RMS) chunk.fill(0); }
             if (ws?.readyState === 1 && ws.ready) ws.send(JSON.stringify({ realtimeInput: { audio: { data: floatToPcm16Base64(chunk), mimeType: 'audio/pcm;rate=16000' } } }));
         };
         source.connect(node).connect(mute).connect(micCtx.destination);
@@ -240,6 +242,8 @@
             systemInstruction: { parts: [{ text: s.instructions }] },
             tools: [{ functionDeclarations: tools }],
             inputAudioTranscription: {}, outputAudioTranscription: {},
+            // Wait for a real pause (1.5 s; measured: 1.2 s still split a sentence with a 0.7 s breath, 1.5 s kept it whole) before answering, so a short breath in the middle of a sentence does not end the student's turn.
+            realtimeInputConfig: { automaticActivityDetection: { startOfSpeechSensitivity: 'START_SENSITIVITY_LOW', endOfSpeechSensitivity: 'END_SENSITIVITY_LOW', prefixPaddingMs: 300, silenceDurationMs: 1500 } },
             contextWindowCompression: { slidingWindow: {} },
             sessionResumption: handle ? { handle } : {}
         } }));
