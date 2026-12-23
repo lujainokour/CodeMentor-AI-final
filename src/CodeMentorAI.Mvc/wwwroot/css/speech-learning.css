@@ -102,3 +102,6 @@
 .cm-voice-cam-icon{display:inline-flex;width:1.8rem;height:1.8rem;align-items:center;justify-content:center}
 .cm-voice-cam-preview{width:1.8rem;height:1.8rem;border-radius:50%;object-fit:cover;transform:scaleX(-1);border:2px solid #fff}
 .cm-voice-cam:disabled{opacity:.6;cursor:progress}
+
+/* the page behind an open call: hidden so it never shows under the page opened inside the call */
+[data-cm-behind-call]{display:none!important}

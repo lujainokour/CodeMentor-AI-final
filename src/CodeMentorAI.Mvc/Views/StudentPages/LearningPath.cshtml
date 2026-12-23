@@ -22,7 +22,6 @@
     <script src="../../js/placement-data.js" defer></script><script src="../../js/student-services-store.js" defer></script><script src="../../js/learning-support.js" defer></script><script src="../../js/progress-insights.js" defer></script><script src="../../js/student-overview.js" defer></script><script src="../../js/learning-path.js" defer></script>
     <script src="../../js/interaction-kit.js" defer></script>
     <link rel="stylesheet" href="../../css/student-redesign.css">
-    <script src="../../js/student-journey.js?v=20261204b" defer></script>
 <link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
 <script src="/js/table-pager.js?v=20261208i" defer></script>
     @await Html.PartialAsync("_Accessibility")
@@ -79,12 +78,6 @@
             <header class="lp-head"><p class="eyebrow">YOUR PERSONAL LEARNING ROADMAP</p><div class="lp-title-row"><h1>Learning path</h1><span class="lp-track" id="lp-track">Python track</span></div>
             <p class="workspace-intro">Start with foundations, strengthen your logic and build toward a project of your own.</p></header>
             <p id="workspace-message" class="form-message" role="status" aria-live="polite"></p>
-            <section class="lp-summary" aria-label="Learning path summary">
-                <article class="lp-stat"><p class="lp-stat-label">Levels completed</p><p class="lp-stat-value" id="lp-levels">—</p><p class="lp-stat-sub" id="lp-levels-sub"></p></article>
-                <article class="lp-stat"><p class="lp-stat-label">Lessons completed</p><p class="lp-stat-value" id="lp-lessons">—</p><p class="lp-stat-sub" id="lp-lessons-sub"></p></article>
-                <article class="lp-stat"><p class="lp-stat-label">Level quizzes passed</p><p class="lp-stat-value" id="lp-quizzes">—</p><p class="lp-stat-sub" id="lp-quizzes-sub"></p></article>
-                <article class="lp-stat"><p class="lp-stat-label">Current level</p><p class="lp-stat-value lp-stat-text" id="lp-current">—</p><p class="lp-stat-sub" id="lp-current-sub"></p></article>
-            </section>
             <section class="lp-next" aria-labelledby="lp-next-title">
                 <div class="lp-next-copy"><p class="lp-next-eyebrow">YOUR NEXT STEP</p><h2 id="lp-next-title">Loading your next step…</h2><p id="lp-next-desc"></p></div>
                 <a class="button" id="lp-next-link" href="../../pages/student/module.html?level=1">Open Level 01</a>
@@ -187,31 +180,6 @@
                         </p>
                     </section>
 
-                    <section class="dashboard-card dashboard-sage">
-                        <h2>Support along the way.</h2>
-
-                        <p>
-                            Discuss a concept or your approach
-                            when you need a little guidance.
-                        </p>
-
-                        <a href="../../pages/student/mentor.html" class="button button-outline">
-                            Open AI assistant
-                        </a>
-                    </section>
-
-                    <section class="dashboard-card">
-                        <h2>Keep track of your growth.</h2>
-
-                        <p>
-                            Review your completed activities
-                            and what remains in your current level.
-                        </p>
-
-                        <a href="../../pages/student/progress.html" class="button button-outline">
-                            View my progress
-                        </a>
-                    </section>
                     <section class="dashboard-card subscription-roadmap-card">
                         <p class="eyebrow">FREE THROUGH LEVEL 5</p>
                         <h2>Keep learning as you grow.</h2>

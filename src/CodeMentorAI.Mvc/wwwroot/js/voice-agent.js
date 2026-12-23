@@ -286,7 +286,7 @@
         ended = true; try { ws?.close(); } catch { } ws = null; stopPlayback();
         micStream?.getTracks().forEach(x => x.stop()); micCtx?.close?.(); micStream = micCtx = null;
         clearInterval(dialogWatch); root.cmFaceHints?.stop(); camButton = camRender = null; pendingHints.length = 0;
-        if (close && shell) { shell.remove(); shell = null; for (const el of document.body.children) el.inert = false; voiceTrigger?.focus(); }
+        if (close && shell) { shell.remove(); shell = null; for (const el of document.body.children) { el.inert = false; el.removeAttribute('data-cm-behind-call'); } root.scrollTo?.(0, behindScroll); voiceTrigger?.focus(); }
     }
 
     // Usage counts for the admin overview: the kind of action and an error type only, never audio, images, transcripts or code.
@@ -384,6 +384,7 @@
     }    function setStatusNote(text) { if (statusEl) { statusEl.textContent = text; } log('Notice', text); }
 
     /* ----- Call screen ----- */
+    let behindScroll = 0;
     async function startCall() {
         if (shell) return;
         ended = false; handle = null;
@@ -400,7 +401,9 @@
         const bar = node('div', '', 'cm-voice-bar'), info = node('div', '', 'cm-voice-info');
         info.append(title, statusEl, hint); bar.append(orb, info, cameraButton(), hang, logEl);
         shell.append(bar, frame);
-        for (const el of document.body.children) el.inert = true;
+        // The page behind the call is hidden, not only covered: otherwise its content and scrollbar show under the page the call has opened.
+        behindScroll = root.scrollY || 0;
+        for (const el of document.body.children) { el.inert = true; el.setAttribute('data-cm-behind-call', ''); }
         // Guides and pop-ups (top-layer dialogs) would cover the call and the site: close them here and inside the site frame.
         const closeDialogs = d => d?.querySelectorAll('dialog[open]').forEach(x => x.close());
         closeDialogs(document); dialogWatch = setInterval(() => { closeDialogs(document); try { closeDialogs(frame.contentDocument); } catch { } }, 700);

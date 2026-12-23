@@ -31,7 +31,8 @@ public class StudentPagesController : Controller
     [HttpGet("pages/student/project-evaluation.html")] public IActionResult ProjectEvaluation() => View();
     [HttpGet("pages/student/project.html")] public IActionResult Project() => View();
     [HttpGet("pages/student/requests.html")] [CodeMentorAI.Mvc.Auth.PreviewOnly] public IActionResult Requests() => View();
-    [HttpGet("pages/student/skill-analysis.html")] public IActionResult SkillAnalysis() => View();
+    // The old Skill analysis page repeated the placement result, so its address opens that section of My progress.
+    [HttpGet("pages/student/skill-analysis.html")] public IActionResult SkillAnalysis() => Redirect("/pages/student/progress.html#placement");
     [HttpGet("pages/student/checkout.html")] public IActionResult Checkout() => View();
     [HttpGet("pages/student/subscription.html")] [CodeMentorAI.Mvc.Auth.PreviewOnly] public IActionResult Subscription() => View();
     [HttpGet("pages/student/virtual-internship.html")] [CodeMentorAI.Mvc.Auth.PreviewOnly] public IActionResult VirtualInternship() => View();

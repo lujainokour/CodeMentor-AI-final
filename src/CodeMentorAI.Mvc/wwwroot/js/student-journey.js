@@ -3,9 +3,10 @@
     "use strict";
     const root = new URL("../", document.currentScript.src);
     const filename = location.pathname.split("/").pop();
+    // Only inside a lesson, level, task or quiz. The path, practice and progress pages are already in the menu, so they do not repeat this bar.
     const stages = {
-        "learning-path.html": 0, "module.html": 1, "lesson.html": 1,
-        "practice.html": 2, "workspace.html": 2, "level-assessment.html": 3, "progress.html": 3
+        "module.html": 1, "lesson.html": 1,
+        "workspace.html": 2, "level-assessment.html": 3
     };
     if (!(filename in stages) || new URLSearchParams(location.search).has("course")) return;
     function render() {

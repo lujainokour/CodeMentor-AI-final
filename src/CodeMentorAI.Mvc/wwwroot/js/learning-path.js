@@ -83,17 +83,7 @@
                 window.learningPathProject = Object.freeze({ id: projectId, state, eligible });
             }
 
-            // ---- compact summary (real records) ----
-            const done = rows.filter(row => row.done).length;
-            const lessonsDone = course.allLessons.filter(lesson => progress.lessons.includes(lesson.id)).length;
-            const quizzes = course.levels.filter(level => typeof progress.assessments?.[level.id]?.score === 'number' && progress.assessments[level.id].score >= PASS_MARK).length;
-            const set = (id, value, sub) => { if ($(id)) $(id).textContent = value; if ($(id + '-sub')) $(id + '-sub').textContent = sub || ''; };
-            set('lp-levels', `${done} / ${course.levels.length}`, 'Lessons done and quiz passed');
-            set('lp-lessons', `${lessonsDone} / ${course.allLessons.length}`, 'Required lessons');
-            set('lp-quizzes', `${quizzes} / ${course.levels.length}`, `Level quizzes at ${PASS_MARK}%+`);
-            set('lp-current', done === course.levels.length ? 'All done' : current ? `Level ${current.id}` : '—', current ? current.title : '');
-
-            // ---- one useful next action: the same recommendation My Progress and the Dashboard use ----
+            // ---- one useful next action: the same recommendation the Dashboard uses ----
             let next = null; try { const model = window.studentOverview.build(); if (model.ready && !model.learningError) next = model.next; } catch { next = null; }
             if (!next && current) next = { title: `Level ${current.id}: ${current.title}`, description: 'Continue where you left off.', label: 'Continue level', href: `module.html?level=${current.id}` };
             if (next) { $('lp-next-title').textContent = next.title; $('lp-next-desc').textContent = next.description; const link = $('lp-next-link'); link.textContent = next.label; link.href = next.href; }

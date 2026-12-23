@@ -652,7 +652,7 @@ body.student-shell .pg-stat-label { font-size: 12px; font-weight: 800; letter-sp
 body.student-shell .pg-stat-value { font-size: 28px; font-weight: 800; line-height: 1.15; color: var(--sx-ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 body.student-shell .pg-stat-text { font-size: 20px; }
 body.student-shell .pg-stat-sub { font-size: 13px; color: var(--sx-muted); overflow-wrap: anywhere; }
-body.student-shell .pg-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 18px; align-items: start; }
+body.student-shell .pg-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: start; }
 body.student-shell .pg-side { display: grid; gap: 18px; min-width: 0; }
 body.student-shell .pg-main .sp-card { padding: 18px 20px; display: grid; gap: 10px; align-content: start; }
 body.student-shell .pg-main .sp-card > * { margin-block: 0; }
@@ -1116,7 +1116,6 @@ html body.student-shell.shell-active .workspace-sidebar.sb2 .sidebar-bottom { ga
 /* weak topics are things to practise, not finished items: no tick */
 html body.student-shell #priority-topics li::before { content: none; }
 html body.student-shell #priority-topics li { padding: 6px 12px; }
-html body.student-shell .profile-data-title { margin-top: 24px; }
 /* apply form on Jobs & training */
 html body.student-shell .career-apply { width: 100%; max-width: 640px; display: grid; gap: 8px; margin-top: 12px; }
 html body.student-shell .career-apply textarea { width: 100% !important; max-width: none !important; min-height: 96px !important; }

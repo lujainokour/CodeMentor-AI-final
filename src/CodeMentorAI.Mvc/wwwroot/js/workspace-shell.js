@@ -17,8 +17,8 @@ const route = value => new URL(routes[value] || value, appRoot).href;
     // current page), so the whole menu fits on a laptop screen. Labels match the title of the page they open.
     const studentTop = [["dashboard.html", "Dashboard"]];
     const studentSections = [
-        { id: "learn", title: "Learn", icon: "learning-path.html", links: [["learning-path.html", "Learning path"], ["practice.html", "Practice tasks"], ["workspace.html", "Code editor"], ["study-plan.html", "My study plan"], ["languages.html", "Languages"]] },
-        { id: "progress", title: "My results", icon: "progress.html", links: [["progress.html", "My progress"], ["skill-analysis.html", "Skill analysis"], ["project.html", "Final project"], ["certificates.html", "Completion badge"]] },
+        { id: "learn", title: "Learn", icon: "learning-path.html", links: [["learning-path.html", "Learning path"], ["practice.html", "Practice tasks"], ["study-plan.html", "My study plan"], ["languages.html", "Languages"]] },
+        { id: "progress", title: "My results", icon: "progress.html", links: [["progress.html", "My progress"], ["project.html", "Final project"], ["certificates.html", "Completion badge"]] },
         { id: "help", title: "Help & community", icon: "community.html", links: [["mentor.html", "AI assistant"], ["community.html", "Community"], ["peer-mentoring.html", "Tutoring sessions"], ["requests.html", "My bookings"], ["mentor-studio.html", "Teach a session"]] },
         { id: "career", title: "Career", icon: "group:services", links: [["local-portfolio.html", "My portfolio"], ["virtual-internship.html", "Virtual internship"], ["career.html", "Jobs & training"], ["messages.html", "Company inbox"], ["showcase.html", "Student showcase"], ["freelance-services.html", "Student services"]] }
     ];
@@ -82,7 +82,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
         ["company-messages.html", "Messages & Interviews"],
         ["company-profile.html", "Company Profile"]
     ];
-    const activeMap = { "lesson.html": "learning-path.html", "module.html": "learning-path.html", "level-assessment.html": "learning-path.html", "learning-report.html": "progress.html", "student-public-profile.html": "showcase.html", "mentoring-details.html": "peer-mentoring.html", "service-details.html": "freelance-services.html", "service-draft.html": "freelance-services.html", "course.html": "languages.html", "admin-course-create.html": "admin-courses.html", "admin-course-content.html": "admin-courses.html", "admin-level-create.html": "admin-courses.html", "admin-level-content.html": "admin-courses.html", "admin-student-details.html": "admin-students.html", "admin-account-access.html": "admin-students.html" };
+    const activeMap = { "workspace.html": "practice.html", "code-review.html": "practice.html", "project-evaluation.html": "project.html", "lesson.html": "learning-path.html", "module.html": "learning-path.html", "level-assessment.html": "learning-path.html", "learning-report.html": "progress.html", "student-public-profile.html": "showcase.html", "mentoring-details.html": "peer-mentoring.html", "service-details.html": "freelance-services.html", "service-draft.html": "freelance-services.html", "course.html": "languages.html", "admin-course-create.html": "admin-courses.html", "admin-course-content.html": "admin-courses.html", "admin-level-create.html": "admin-courses.html", "admin-level-content.html": "admin-courses.html", "admin-student-details.html": "admin-students.html", "admin-account-access.html": "admin-students.html" };
     function el(tag, text, cls) { const node = document.createElement(tag); if (text) node.textContent = text; if (cls) node.className = cls; return node; }
     function a(text, href, cls) { const node = el("a", text, cls); node.href = route(href); return node; }
     Object.assign(activeMap, { "onboarding.html": "learning-path.html", "placement-intro.html": "learning-path.html", "placement-question.html": "learning-path.html", "placement-results.html": "learning-path.html", "placement-review.html": "learning-path.html", "change-password.html": "profile.html" });
@@ -204,7 +204,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
         sidebar.append(nav);
         const bottom = el("div", "", "sidebar-bottom");
         bottom.append(a(admin ? "View website" : company ? "Company Profile" : "Profile", admin ? "index.html" : company ? "company-profile.html" : "profile.html"));
-        if (!admin && !company && (filename === "profile.html" || filename === "change-password.html")) bottom.firstElementChild.setAttribute("aria-current", "page");
+        if (!admin && !company && ["profile.html", "change-password.html", "security.html"].includes(filename)) bottom.firstElementChild.setAttribute("aria-current", "page");
         if (company && filename === "company-profile.html") bottom.firstElementChild.setAttribute("aria-current", "page");
         const exit = el("button", admin ? "Exit admin preview" : company ? "Log out (Company)" : "Log out"); exit.type = "button"; exit.id = admin ? "admin-exit-button" : company ? "company-exit-button" : "logout-button"; bottom.append(exit); sidebar.append(bottom);
         // Student footer actions: icon + label (the label is hidden while the sidebar is collapsed to icons).
@@ -214,8 +214,8 @@ const route = value => new URL(routes[value] || value, appRoot).href;
         const accessibility = el("button"); accessibility.type = "button"; accessibility.dataset.accessibilityOpen = "";
         decorateFooterAction(accessibility, "accessibility", "Learning & accessibility");
         accessibility.querySelector(".shell-label").dataset.accessibilityLabel = ""; bottom.prepend(accessibility);
-        // Server mode only (npm start): link to passkey / security settings for the signed-in account.
-        window.cmAccess?.serverStatus?.().then(info => {
+        // Admin and company accounts reach password / passkey settings here; students find them in Profile.
+        if (admin || company) window.cmAccess?.serverStatus?.().then(info => {
             if (!info?.server || !info.user || bottom.querySelector(".shell-security-link")) return;
             const security = a("Security", "security.html", "shell-security-link");
             decorateFooterAction(security, "security.html", "Security");
