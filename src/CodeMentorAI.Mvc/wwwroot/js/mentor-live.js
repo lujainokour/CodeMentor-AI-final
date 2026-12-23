@@ -83,7 +83,7 @@
     function pageContext() {
         const text = node => (node?.value ?? node?.innerText ?? node?.textContent ?? "").trim();
         const visible = node => !!node && node.offsetParent !== null && !node.closest("[hidden], .cm-assistant-panel, #task-solution-code, [data-solution]");
-        const path = location.pathname, params = new URLSearchParams(location.search), file = path.split("/").pop() || "index.html";
+        const path = window.cmPath(), params = new URLSearchParams(location.search), file = path.split("/").pop() || "index.html";
         const kind = /lesson\.html|module\.html/.test(file) ? "lesson" : /workspace\.html/.test(file) ? (params.get("task") ? "task" : "editor")
             : /level-assessment|placement-question|placement-review/.test(file) ? "assessment" : /progress\.html/.test(file) ? "progress" : /study-plan\.html/.test(file) ? "plan" : "page";
         let language = null; try { language = window.cmStorage?.activeLanguage?.() || null; } catch { /* no active language */ }

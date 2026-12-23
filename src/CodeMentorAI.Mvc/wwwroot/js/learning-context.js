@@ -1,7 +1,7 @@
 /* Gate the original Python-only activities before their scripts can read/write progress. */
 (() => {
     const params = new URLSearchParams(location.search);
-    if (params.has("course") && location.pathname.endsWith("/lesson.html")) return; // Namespaced local lessons have their own validation.
+    if (params.has("course") && window.cmPath().endsWith("/lesson.html")) return; // Namespaced local lessons have their own validation.
     function verify() {
     try {
         const raw = window.cmStorage.getItem("codementor-demo-onboarding");
@@ -17,7 +17,7 @@
         if (!window.languageCatalog.get(id)?.builtInContent) {
             window.learningUnavailable = true;
             window.showLanguageUnavailable();
-        } else if (!window.placementBanks?.get(id) && /\/(placement-(intro|question|review|results))\.html$/.test(location.pathname)) {
+        } else if (!window.placementBanks?.get(id) && /\/(placement-(intro|question|review|results))\.html$/.test(window.cmPath())) {
             window.learningUnavailable = true;
             const main = document.querySelector("main");
             const heading = document.createElement("h1"); heading.textContent = "Placement is not available for this language";

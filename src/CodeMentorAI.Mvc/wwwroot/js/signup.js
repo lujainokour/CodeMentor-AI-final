@@ -1,9 +1,9 @@
-const requestedServicePage = window.cmAccess?.returnTarget(new URLSearchParams(location.search).get("next"));
+const requestedServicePage = window.cmAccess?.returnTarget(window.cmNext());
 if (requestedServicePage) {
     const login = document.querySelector('a[href$="/login.html"]');
     if (login) {
         const url = new URL(login.href);
-        url.searchParams.set("next", requestedServicePage);
+        url.searchParams.set("next", window.cmCleanUrl(requestedServicePage));
         login.href = url.href;
     }
 }

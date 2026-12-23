@@ -134,7 +134,7 @@ function renderAnswer(text){
 async function send(){
  if(asking)return;
  if(!aiConsent.checked||!question.value.trim()){report('Enter a question and consent to sharing AI context.','اكتب سؤالاً ووافق على مشاركة السياق مع المعلّم.');return;}
- asking=true;try{const token=await capture();if(!aiConsent.checked)return;const context=makeContext(token.language,token.interaction,{path:location.pathname,title:document.title,kind:document.querySelector('#code-editor')?'workspace':'lesson',excerpt:lessonText(),code:codeText(),error:outputText()});
+ asking=true;try{const token=await capture();if(!aiConsent.checked)return;const context=makeContext(token.language,token.interaction,{path:window.cmPath(),title:document.title,kind:document.querySelector('#code-editor')?'workspace':'lesson',excerpt:lessonText(),code:codeText(),error:outputText()});
  abort=new AbortController();report('Asking the tutor…','جارٍ سؤال المعلّم…');const result=await json('/api/assistant/chat',{method:'POST',signal:abort.signal,headers:{'Content-Type':'application/json','X-CSRF-Token':token.csrf},body:JSON.stringify({question:question.value.slice(0,2000),consent:true,conversationId,lang:token.interaction,page:context})});
  if(await current(token)){renderAnswer(result.text||'');conversationId=result.conversationId||null;report('Tutor explanation ready.','شرح المعلّم جاهز.');}
  }catch(error){report('Tutor unavailable. Your question remains editable.','المعلّم غير متاح. يمكنك تعديل سؤالك.');}finally{asking=false;}

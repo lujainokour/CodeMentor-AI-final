@@ -164,7 +164,7 @@
         const inline = switcher(main, "inline"); if (inline) main.append(inline);
     }
     function invalidate() {
-        const preferencesPage = /\/(onboarding|profile)\.html$/.test(location.pathname);
+        const preferencesPage = /\/(onboarding|profile)\.html$/.test(window.cmPath());
         try { if (storage.captureOwner() === ownerAtLoad && (preferencesPage || storage.activeLanguage() === selectedAtLoad)) return; } catch { /* Fail closed. */ }
         window.pythonRunner?.stop(); window.javascriptRunner?.stop();
         window.learningUnavailable = true;
@@ -181,14 +181,14 @@
     window.learningLanguage = Object.freeze({ select, selector: mount, switcher, selectionState, availabilityDialog, id: () => storage.activeLanguage(), ownerAtLoad });
     window.showLanguageUnavailable = unavailable;
     const requestedChoice = new URLSearchParams(location.search).get("chooseLanguage");
-    if (requestedChoice && location.pathname.endsWith("/dashboard.html")) {
+    if (requestedChoice && window.cmPath().endsWith("/dashboard.html")) {
         try { select(requestedChoice, ownerAtLoad); location.replace("dashboard.html"); return; }
         catch { /* Invalid choices never overwrite stored language; the switcher reports availability. */ }
     }
     // Defer scripts run after parsing but before page renderers insert private/user content.
     // Translate only static Python labels; code samples come from the selected schema.
     const relabel = selectedAtLoad !== "python" && window.languageCatalog.get(selectedAtLoad)?.builtInContent ? window.languageCatalog.get(selectedAtLoad).name : null;
-    if (relabel && /\/(dashboard|learning-path|module|lesson|level-assessment|workspace|code-review|practice|progress|learning-report|certificates|project|mentor)\.html$/.test(location.pathname)) {
+    if (relabel && /\/(dashboard|learning-path|module|lesson|level-assessment|workspace|code-review|practice|progress|learning-report|certificates|project|mentor)\.html$/.test(window.cmPath())) {
         document.title = document.title.replaceAll("Python", relabel);
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
         const labels = [];
@@ -196,7 +196,7 @@
         labels.forEach(text => { text.textContent = text.textContent.replaceAll("Python", relabel).replaceAll("PYTHON", relabel.toUpperCase()); });
     }
     // The shell rebuilds the top bar and sidebar after this script, so mount once parsing has finished.
-    if (/\/(dashboard|learning-path|progress)\.html$/.test(location.pathname)) {
+    if (/\/(dashboard|learning-path|progress)\.html$/.test(window.cmPath())) {
         // Deferred scripts run while readyState is "interactive"; DOMContentLoaded follows the shell script.
         if (document.readyState !== "complete") document.addEventListener("DOMContentLoaded", () => { mount(); toast(); }, { once: true });
         else { mount(); toast(); }

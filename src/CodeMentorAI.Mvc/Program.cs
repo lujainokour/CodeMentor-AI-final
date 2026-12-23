@@ -108,6 +108,7 @@ if (!app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+app.UseMiddleware<LegacyHtmlUrls>();   // /x.html -> /x
 app.UseRouting();
 app.UseMiddleware<ApiSecurityMiddleware>();
 app.UseMiddleware<SessionMiddleware>();

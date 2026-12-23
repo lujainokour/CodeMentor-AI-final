@@ -244,7 +244,7 @@
         const command = matchCommand(text), p = page();
         if (command) return execute(command, run);
         setState('thinking', 'The tutor is thinking…', 'المعلّم يفكّر…');
-        const data = { path: location.pathname, title: document.title, kind: document.querySelector('#code-editor') ? 'workspace' : 'lesson', excerpt: p.lessonText(), code: p.codeText(), error: p.outputText() };
+        const data = { path: window.cmPath(), title: document.title, kind: document.querySelector('#code-editor') ? 'workspace' : 'lesson', excerpt: p.lessonText(), code: p.codeText(), error: p.outputText() };
         const result = await post('/api/assistant/chat', { question: text.slice(0, 2000), consent: true, conversationId, lang: prefs().interactionLanguage, voice: true, page: root.cmSpeechApi.makeContext(p.lang(), prefs().interactionLanguage, data) }, abort.signal);
         if (run !== generation) return;
         conversationId = result?.conversationId || conversationId; lastReply = result?.text || '';

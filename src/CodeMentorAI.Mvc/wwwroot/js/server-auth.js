@@ -140,7 +140,7 @@
     }
 
     // Role-based destination. `next` is honoured only when it is a page that role may open.
-    function destinationFor(user, next = new URLSearchParams(location.search).get("next")) {
+    function destinationFor(user, next = window.cmNext()) {
         const page = path => new URL(path, root).href;
         if (user.role === "admin") {
             return /^pages\/admin\/admin-[a-z0-9-]+\.html$/.test(next || "") ? page(next) : page("pages/admin/admin-dashboard.html");

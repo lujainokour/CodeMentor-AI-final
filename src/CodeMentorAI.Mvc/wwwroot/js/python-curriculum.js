@@ -29,12 +29,12 @@ window.pythonLessonSources = schema.sources;
     const params = new URLSearchParams(location.search);
     const requestedLesson = params.get("lesson");
     let selected = levels.find(level => level.lessons.some(item => item.id === requestedLesson)) || levels.find(level => level.id === Number(params.get("level"))) || levels[0];
-    if (location.pathname.endsWith("/dashboard.html")) { try { selected = current(read()); } catch { /* Dashboard reports unreadable data. */ } }
+    if (window.cmPath().endsWith("/dashboard.html")) { try { selected = current(read()); } catch { /* Dashboard reports unreadable data. */ } }
     window.pythonLessons = selected.lessons;
     window.pythonCurriculum = Object.freeze({ ...schema, levels, allLessons, selected, read, completed, available, current, placedOut, placementChoice, summarize, taskTopics });
     window.activeCurriculum = window.pythonCurriculum;
     window.learningRunner = schema.runner === "javascript" ? window.javascriptRunner : schema.runner === "csharp" ? window.csharpRunner : schema.runner === "none" ? null : window.pythonRunner;
-    const protectedView = /\/(lesson|module|level-assessment)\.html$/.test(location.pathname);
+    const protectedView = /\/(lesson|module|level-assessment)\.html$/.test(window.cmPath());
     if (protectedView && selected.id > 5 && (!window.subscriptionStore || !window.subscriptionStore.canAccessLevel(selected.id))) {
         window.learningUnavailable = true;
         const main = document.querySelector("main");
@@ -46,7 +46,7 @@ window.pythonLessonSources = schema.sources;
         }
         return;
     }
-    if (!params.has("course") && params.has("level") && !levels.some(level => String(level.id) === params.get("level")) && /\/(lesson|module|level-assessment)\.html$/.test(location.pathname)) {
+    if (!params.has("course") && params.has("level") && !levels.some(level => String(level.id) === params.get("level")) && /\/(lesson|module|level-assessment)\.html$/.test(window.cmPath())) {
         window.learningUnavailable = true;
         const main = document.querySelector("main");
         const title = document.createElement("h1"); title.textContent = "Level not available yet";
@@ -71,7 +71,7 @@ window.pythonLessonSources = schema.sources;
     };
     for (const [id, url] of Object.entries(videos)) window.pythonLessonSources[id].unshift({ title: id === "problem-solving" ? "Elzero: Functions refresher for your project" : `Elzero: ${allLessons.find(lesson => lesson.id === id).title}`, url, type: "Video", language: "Arabic" });
     }
-    if (selected.id > 1 && !params.has("course") && /\/(lesson|module|level-assessment)\.html$/.test(location.pathname)) {
+    if (selected.id > 1 && !params.has("course") && /\/(lesson|module|level-assessment)\.html$/.test(window.cmPath())) {
         try {
             if (available(selected, read())) return;
             throw new Error("Complete the earlier level's lessons and pass its quiz with at least 70% first.");

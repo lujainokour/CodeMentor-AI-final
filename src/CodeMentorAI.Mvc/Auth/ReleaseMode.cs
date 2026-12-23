@@ -32,6 +32,24 @@ public sealed class PreviewOnlyAttribute : Attribute, IResourceFilter
 [ApiExplorerSettings(IgnoreApi = true)]
 public sealed class ReleaseModeController(IOptions<FeatureOptions> features) : Controller
 {
+    // Page addresses have no extension. The scripts name pages by their file name ("login.html"), so cmPath() gives them that form.
+    private const string UrlScript = """
+(() => {
+    const page = /^([^?#]*\/[a-z0-9-]+)(?=[?#]|$)/i, old = /\.html(?=[?#]|$)/;
+    window.cmPath = () => location.pathname.endsWith("/") ? location.pathname + "index.html" : location.pathname.replace(page, "$1.html");
+    window.cmCleanUrl = url => String(url).replace(old, "");
+    window.cmNext = () => { const next = new URLSearchParams(location.search).get("next"); return next && next.replace(page, "$1.html"); };
+    // Links show and open the clean address directly instead of going through the redirect.
+    const clean = event => {
+        const a = event.target.closest?.("a[href]"), raw = a?.getAttribute("href");
+        if (!raw || !old.test(raw) || a.origin !== location.origin) return;
+        const target = new URL(cmCleanUrl(a.href)); if (target.pathname === "/index") target.pathname = "/";
+        a.href = target.href;
+    };
+    ["pointerover", "focusin", "click"].forEach(type => document.addEventListener(type, clean, true));
+})();
+""";
+
     private const string HideScript = """
 (() => {
     if (window.cmRelease.preview) return;
@@ -63,6 +81,6 @@ public sealed class ReleaseModeController(IOptions<FeatureOptions> features) : C
     public IActionResult Script()
     {
         Response.Headers.CacheControl = "no-cache";
-        return Content($"window.cmRelease = {{ preview: {(features.Value.Preview ? "true" : "false")} }};\n{HideScript}", "text/javascript");
+        return Content($"window.cmRelease = {{ preview: {(features.Value.Preview ? "true" : "false")} }};\n{UrlScript}\n{HideScript}", "text/javascript");
     }
 }

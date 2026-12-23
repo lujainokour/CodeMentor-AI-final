@@ -963,7 +963,7 @@
 
     // Router on DOMContentLoaded
     listen(document, "DOMContentLoaded", () => {
-        const filename = location.pathname.split("/").pop();
+        const filename = window.cmPath().split("/").pop();
         if (filename === "company-dashboard.html") initDashboard();
         else if (filename === "company-jobs.html") initJobs();
         else if (filename === "company-talent.html") initTalent();

@@ -49,11 +49,11 @@
     }
     window.subscriptionStore = Object.freeze({ read, hasPremium, canAccessLevel, activateDemoPremium, returnToFree });
     function refreshProtectedAccess() {
-        if (!/\/(lesson|module|level-assessment|workspace)\.html$/.test(location.pathname)) return;
+        if (!/\/(lesson|module|level-assessment|workspace)\.html$/.test(window.cmPath())) return;
         const course = window.pythonCurriculum;
         if (!course) return;
         const task = new URLSearchParams(location.search).get("task");
-        const level = location.pathname.endsWith("/workspace.html") ? course.levels.find(level => level.tasks.includes(task)) : course.selected;
+        const level = window.cmPath().endsWith("/workspace.html") ? course.levels.find(level => level.tasks.includes(task)) : course.selected;
         if (!level || level.id <= 5) return;
         try { if (hasPremium()) return; } catch { /* Unreadable entitlements fail closed. */ }
         window.learningUnavailable = true;

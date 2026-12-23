@@ -8,7 +8,7 @@
     if (window.cmAssistantWidget) return;
     const script = document.currentScript;
     const root = new URL("../", script.src);
-    const relative = decodeURIComponent(location.pathname.slice(root.pathname.length));
+    const relative = decodeURIComponent(window.cmPath().slice(root.pathname.length));
     // Public, student, services, admin and company pages. Never sign-in/sign-up, assessments, onboarding, or the
     // AI Mentor pages (they have their own chat).
     const inScope = relative === "" || relative === "index.html" || /^pages\/(public|student|services|admin|company)\//.test(relative);
@@ -438,7 +438,7 @@
     });
 
     // ---------- state ----------
-    function loginLink() { const login = new URL("pages/auth/login.html", root); login.searchParams.set("next", relative); return login.href; }
+    function loginLink() { const login = new URL("pages/auth/login.html", root); login.searchParams.set("next", window.cmCleanUrl(relative)); return login.href; }
     function setNotice(text, link) {
         els.notice.replaceChildren(); els.notice.hidden = !text;
         if (!text) return;

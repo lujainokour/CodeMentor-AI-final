@@ -85,7 +85,7 @@ async function browserHarness({ authGate, failAuthAfterAcquire = false, lessonEd
   abort(){this.onend?.();}
  }
  const window = { SpeechRecognition:Recognition, document, MediaRecorder: Recorder, addEventListener() {}, cmStorage: { activeLanguage: () => 'python' }, cmAccessibility: { ready: Promise.resolve(), confirmed: () => true, preferences: () => ({ learningMode: 'accessible', interactionLanguage }) } };
- const context = { location:{pathname:'/lesson'}, window, document, MediaRecorder: Recorder, console, AbortController, Event:class {constructor(type){this.type=type;}}, setInterval: () => 1, setTimeout: () => 1, clearTimeout() {}, navigator: { mediaDevices: { getUserMedia: async () => { microphoneCalls++; acquired = true; return media; } } }, fetch: async (url, options) => {
+ window.cmPath = () => '/pages/student/lesson.html'; const context = { location:{pathname:'/lesson'}, window, document, MediaRecorder: Recorder, console, AbortController, Event:class {constructor(type){this.type=type;}}, setInterval: () => 1, setTimeout: () => 1, clearTimeout() {}, navigator: { mediaDevices: { getUserMedia: async () => { microphoneCalls++; acquired = true; return media; } } }, fetch: async (url, options) => {
   if(url==='/api/assistant/chat'){ requests.push(JSON.parse(options.body)); return {ok:true,json:async()=>({text:tutorText})}; }
   if (url === '/api/auth/status') {
    authCalls++;

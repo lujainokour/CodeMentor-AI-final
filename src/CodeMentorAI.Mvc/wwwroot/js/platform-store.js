@@ -77,7 +77,7 @@
         if (raw) { const account = JSON.parse(raw); if (account?.role === "student" && account.isDemo === true && account.name?.trim() && account.email?.trim()) registerStudent(account); }
     } catch { /* Consumers show storage errors; never replace a damaged record. */ }
     function guard() {
-        if (!/\/pages\/student\//.test(location.pathname)) return;
+        if (!/\/pages\/student\//.test(window.cmPath())) return;
         let error = "";
         try { const raw = localStorage.getItem("codementor-profile-v1"); if (raw) assertAccess(JSON.parse(raw).email); }
         catch (cause) { error = cause.message; }

@@ -2,7 +2,7 @@
 (() => {
     "use strict";
     const root = new URL("../", document.currentScript.src);
-    const filename = location.pathname.split("/").pop();
+    const filename = window.cmPath().split("/").pop();
     // Only inside a lesson, level, task or quiz. The path, practice and progress pages are already in the menu, so they do not repeat this bar.
     const stages = {
         "module.html": 1, "lesson.html": 1,

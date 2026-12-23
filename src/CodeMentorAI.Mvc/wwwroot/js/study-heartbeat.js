@@ -24,7 +24,7 @@
             const response = await fetch("/api/study/heartbeat", {
                 method: "POST", credentials: "same-origin", cache: "no-store", keepalive: true,
                 headers: { accept: "application/json", "content-type": "application/json", "x-csrf-token": t },
-                body: JSON.stringify({ page: location.pathname })
+                body: JSON.stringify({ page: window.cmPath() })
             });
             if (response.status === 401 || response.status === 403) { csrf = null; if (++failures > 3) stopped = true; return; }
             if (response.ok) { failures = 0; const d = await response.json(); window.dispatchEvent(new CustomEvent("cm-study-time", { detail: d })); }

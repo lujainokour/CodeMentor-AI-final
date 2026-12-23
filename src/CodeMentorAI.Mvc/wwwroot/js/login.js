@@ -16,7 +16,7 @@ const fillDemoButton = document.getElementById("fill-demo");
 const adminLogin = document.body.dataset.loginRole === "admin";
 const demoEmail = adminLogin ? "admin@example.com" : "student@example.com";
 const demoPassword = adminLogin ? "DemoAdmin123!" : "DemoStudent123!";
-const requestedPage = !adminLogin && window.cmAccess?.returnTarget(new URLSearchParams(location.search).get("next"));
+const requestedPage = !adminLogin && window.cmAccess?.returnTarget(window.cmNext());
 if (requestedPage) {
     const serviceNames = {
         "community.html": "Student Community",
@@ -29,7 +29,7 @@ if (requestedPage) {
     const signup = document.querySelector('a[href$="/signup.html"]');
     if (signup) {
         const url = new URL(signup.href);
-        url.searchParams.set("next", requestedPage);
+        url.searchParams.set("next", window.cmCleanUrl(requestedPage));
         signup.href = url.href;
     }
 }
@@ -160,7 +160,7 @@ loginForm.addEventListener("submit", async function (event) {
         catch { showMessage("Admin preview session could not be saved. Check browser storage.", true); return; }
         submitButton.disabled = true;
         submitButton.textContent = "Opening admin preview…";
-        const requestedAdmin = new URLSearchParams(location.search).get("next");
+        const requestedAdmin = window.cmNext();
         window.location.href = /^pages\/admin\/admin-[a-z0-9-]+\.html$/.test(requestedAdmin || "") ? "../admin/" + requestedAdmin.split("/").pop() : "../admin/admin-dashboard.html";
         return;
     }

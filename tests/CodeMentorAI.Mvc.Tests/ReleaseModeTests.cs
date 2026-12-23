@@ -14,21 +14,21 @@ public sealed class ReleaseModeTests(AppFactory app)
     }
 
     [Theory]
-    [InlineData("/pages/admin/admin-dashboard.html")]
-    [InlineData("/pages/teacher/teacher-students.html")]
-    [InlineData("/pages/company/company-jobs.html")]
-    [InlineData("/pages/services/showcase.html")]
-    [InlineData("/pages/services/peer-mentoring.html")]
-    [InlineData("/pages/student/virtual-internship.html")]
-    [InlineData("/pages/student/local-portfolio.html")]
-    [InlineData("/pages/student/messages.html")]
-    [InlineData("/pages/public/demo.html")]
-    [InlineData("/company-dashboard.html")]
-    [InlineData("/teacher-dashboard.html")]
-    [InlineData("/pages/auth/admin-login.html")]
-    [InlineData("/pages/auth/company-login.html")]
-    [InlineData("/pages/auth/company-signup.html")]
-    [InlineData("/pages/auth/teacher-login.html")]
+    [InlineData("/pages/admin/admin-dashboard")]
+    [InlineData("/pages/teacher/teacher-students")]
+    [InlineData("/pages/company/company-jobs")]
+    [InlineData("/pages/services/showcase")]
+    [InlineData("/pages/services/peer-mentoring")]
+    [InlineData("/pages/student/virtual-internship")]
+    [InlineData("/pages/student/local-portfolio")]
+    [InlineData("/pages/student/messages")]
+    [InlineData("/pages/public/demo")]
+    [InlineData("/company-dashboard")]
+    [InlineData("/teacher-dashboard")]
+    [InlineData("/pages/auth/admin-login")]
+    [InlineData("/pages/auth/company-login")]
+    [InlineData("/pages/auth/company-signup")]
+    [InlineData("/pages/auth/teacher-login")]
     public async Task Preview_pages_do_not_exist(string page)
     {
         var r = await Closed(follow: false).GetAsync(page);
@@ -51,7 +51,7 @@ public sealed class ReleaseModeTests(AppFactory app)
     public async Task Core_pages_stay_available()
     {
         var c = Closed(follow: false);
-        foreach (var p in new[] { "/", "/pages/auth/login.html", "/pages/auth/signup.html", "/pages/auth/forgot-password.html", "/pages/student/dashboard.html", "/pages/student/workspace.html", "/pages/public/languages.html" })
+        foreach (var p in new[] { "/", "/pages/auth/login", "/pages/auth/signup", "/pages/auth/forgot-password", "/pages/student/dashboard", "/pages/student/workspace", "/pages/public/languages" })
             Assert.Equal(HttpStatusCode.OK, (await c.GetAsync(p)).Status);
     }
 

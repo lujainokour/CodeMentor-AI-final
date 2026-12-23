@@ -552,7 +552,7 @@
 
     // Router on DOMContentLoaded
     listen(document, "DOMContentLoaded", () => {
-        const filename = location.pathname.split("/").pop();
+        const filename = window.cmPath().split("/").pop();
         if (filename === "admin-sessions.html") initSessions();
         else if (filename === "admin-schedule.html") initSchedule();
         else if (filename === "admin-bookings.html") initBookings();

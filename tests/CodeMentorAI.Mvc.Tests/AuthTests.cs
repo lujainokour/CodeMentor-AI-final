@@ -436,9 +436,9 @@ public sealed class RoleAccessTests(AppFactory app)
     }
 
     [Theory]
-    [InlineData("/pages/admin/admin-dashboard.html", "admin-login.html")]
-    [InlineData("/pages/teacher/teacher-students.html", "teacher-login.html")]
-    [InlineData("/pages/company/company-jobs.html", "company-login.html")]
+    [InlineData("/pages/admin/admin-dashboard", "admin-login")]
+    [InlineData("/pages/teacher/teacher-students", "teacher-login")]
+    [InlineData("/pages/company/company-jobs", "company-login")]
     public async Task Role_pages_redirect_visitors_to_their_login(string page, string login)
     {
         var r = await app.NewClient(follow: false).GetAsync(page);
@@ -452,7 +452,7 @@ public sealed class RoleAccessTests(AppFactory app)
         var email = await app.RegisterConfirmedStudentAsync();
         var c = app.NewClient(follow: false);
         await c.LoginAsync(email);
-        var r = await c.GetAsync("/pages/admin/admin-dashboard.html");
+        var r = await c.GetAsync("/pages/admin/admin-dashboard");
         Assert.Equal(HttpStatusCode.Redirect, r.Status);
     }
 
@@ -463,13 +463,24 @@ public sealed class RoleAccessTests(AppFactory app)
         await app.CreateAccountAsync(email, "Admin");
         var c = app.NewClient(follow: false);
         await c.LoginAsync(email, role: "admin");
-        Assert.Equal(HttpStatusCode.OK, (await c.GetAsync("/pages/admin/admin-dashboard.html")).Status);
+        Assert.Equal(HttpStatusCode.OK, (await c.GetAsync("/pages/admin/admin-dashboard")).Status);
     }
 
     [Fact]
     public async Task Public_pages_stay_public()
     {
-        foreach (var p in new[] { "/", "/index.html", "/pages/auth/login.html", "/pages/auth/forgot-password.html" })
+        foreach (var p in new[] { "/", "/pages/auth/login", "/pages/auth/forgot-password" })
             Assert.Equal(HttpStatusCode.OK, (await app.NewClient(follow: false).GetAsync(p)).Status);
+    }
+
+    [Theory]
+    [InlineData("/pages/auth/login.html", "/pages/auth/login")]
+    [InlineData("/pages/student/lesson.html?lesson=a-1&x=%26", "/pages/student/lesson?lesson=a-1&x=%26")]
+    [InlineData("/index.html", "/")]
+    public async Task Old_html_addresses_redirect_to_the_clean_page(string old, string clean)
+    {
+        var r = await app.NewClient(follow: false).GetAsync(old);
+        Assert.Equal(HttpStatusCode.Redirect, r.Status);
+        Assert.Equal(clean, r.Raw.Headers.Location!.OriginalString);
     }
 }

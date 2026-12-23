@@ -14,7 +14,7 @@ function harness({signedIn=true,configured=true}={}){
  const document={body,head,readyState:'complete',currentScript:{src:'http://localhost/js/assistant-widget.js'},createElement:tag=>new E(tag),createElementNS:(ns,tag)=>new E(tag),getElementById:id=>nodes.find(n=>n.id===id),querySelector:s=>s==='dialog[open]'?nodes.find(n=>n.tagName==='dialog'&&n.open):null,addEventListener(){}};
  const available=()=>configured&&preferences.learningMode==='accessible'&&preferences.narrationEnabled;
  const window={addEventListener:(name,fn)=>events[name]=fn,dispatchEvent:()=>true,cmAccessibility:{confirmed:()=>signedIn,preferences:()=>preferences,update:async change=>{updates++;preferences={...preferences,...change};events['cm-accessibility-change']?.();}},cmVoiceAgent:{available,prepare:async()=>available(),openChooser:()=>{voiceOpened++;return true;}}};
- vm.runInNewContext(source,{window,document,location:{pathname:'/',origin:'http://localhost'},URL,decodeURIComponent,navigator:{mediaDevices:{}},CustomEvent:class{constructor(type){this.type=type;}},console});
+ window.cmPath = () => '/index.html'; vm.runInNewContext(source,{window,document,location:{pathname:'/',origin:'http://localhost'},URL,decodeURIComponent,navigator:{mediaDevices:{}},CustomEvent:class{constructor(type){this.type=type;}},console});
  return {body,nodes,get:id=>nodes.find(n=>n.id===id),get focused(){return focused;},get updates(){return updates;},get voiceOpened(){return voiceOpened;},preferences:()=>preferences};
 }
 test('voice access is first in keyboard order without stealing initial focus',()=>{

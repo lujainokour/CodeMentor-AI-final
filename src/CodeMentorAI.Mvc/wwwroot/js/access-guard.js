@@ -31,13 +31,13 @@
         } catch { return null; }
     }
     function check() {
-        const current = new URL(location.href);
+        const current = new URL(location.href); current.pathname = window.cmPath();   // clean address -> page file name
         const adminPath = current.pathname.slice(root.pathname.length);
         const adminPage = current.origin === root.origin && current.pathname.startsWith(root.pathname) && /^pages\/admin\/admin-[a-z0-9-]+\.html$/.test(adminPath) ? adminPath : null;
         if (adminPage) {
             let allowed = false;
             try { const account = JSON.parse(sessionStorage.getItem("codementor-admin-session") || "null"); allowed = account?.role === "admin" && account.isDemo === true && Number.isFinite(account.signedInAt) && account.signedInAt <= Date.now() && Date.now() - account.signedInAt < 8 * 3600000; } catch { /* Fail closed. */ }
-            if (!allowed) { document.documentElement.style.visibility = "hidden"; const login = new URL("pages/auth/admin-login.html", root); login.searchParams.set("next", adminPage); location.replace(login.href); return false; }
+            if (!allowed) { document.documentElement.style.visibility = "hidden"; const login = new URL("pages/auth/admin-login.html", root); login.searchParams.set("next", window.cmCleanUrl(adminPage)); location.replace(login.href); return false; }
             document.documentElement.style.removeProperty("visibility");
             verifyServer("admin", "pages/auth/admin-login.html", adminPage);
             return true;
@@ -45,7 +45,7 @@
         // Company workspace pages: same pattern as the admin branch, with the company session.
         const companyPage = current.origin === root.origin && current.pathname.startsWith(root.pathname) && /^pages\/company\/company-[a-z0-9-]+\.html$/.test(adminPath) ? adminPath : null;
         if (companyPage) {
-            if (!company()) { document.documentElement.style.visibility = "hidden"; const login = new URL("pages/auth/company-login.html", root); login.searchParams.set("next", companyPage + current.search + current.hash); location.replace(login.href); return false; }
+            if (!company()) { document.documentElement.style.visibility = "hidden"; const login = new URL("pages/auth/company-login.html", root); login.searchParams.set("next", window.cmCleanUrl(companyPage + current.search + current.hash)); location.replace(login.href); return false; }
             document.documentElement.style.removeProperty("visibility");
             verifyServer("company", "pages/auth/company-login.html", companyPage + current.search + current.hash);
             return true;
@@ -62,7 +62,7 @@
         // Also hide cached content when Back or another tab invalidates the account.
         document.documentElement.style.visibility = "hidden";
         const login = new URL("pages/auth/login.html", root);
-        login.searchParams.set("next", path + current.search + current.hash);
+        login.searchParams.set("next", window.cmCleanUrl(path + current.search + current.hash));
         location.replace(login.href);
         return false;
     }
@@ -102,7 +102,7 @@
         html.style.visibility = "hidden";
         const toLogin = () => {
             const login = new URL(loginPath, root);
-            if (next) login.searchParams.set("next", next);
+            if (next) login.searchParams.set("next", window.cmCleanUrl(next));
             location.replace(login.href);
         };
         // Only a confirmed server answer ("not signed in" / another account) signs the visitor out.
@@ -151,7 +151,7 @@
             if (info.server && info.user && !hasLocalIdentity(info.user.role)) serverLogout();
         }, () => {});
     }
-    if (new URL(location.href).pathname.slice(root.pathname.length) === "pages/auth/login.html") endOrphanedServerSession();
+    if (window.cmPath().slice(root.pathname.length) === "pages/auth/login.html") endOrphanedServerSession();
     window.cmAccess = Object.freeze({ student, company, returnTarget, check, serverStatus, serverLogout, hasLocalIdentity });
     check();
     window.addEventListener("pageshow", check);

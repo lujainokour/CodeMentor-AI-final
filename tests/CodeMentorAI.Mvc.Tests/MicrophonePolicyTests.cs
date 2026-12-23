@@ -5,8 +5,8 @@ public sealed class MicrophonePolicyTests(AppFactory app)
 {
     [Theory]
     [InlineData("/")]
-    [InlineData("/pages/student/dashboard.html")]
-    [InlineData("/pages/student/onboarding.html")]
+    [InlineData("/pages/student/dashboard")]
+    [InlineData("/pages/student/onboarding")]
     public async Task Shared_assistant_can_request_same_origin_microphone_permission(string path)
     {
         using var client = app.CreateClient(new() { AllowAutoRedirect = false });

@@ -9,7 +9,7 @@
     routes["admin-peer-mentoring.html#sessions"] = "pages/admin/admin-peer-mentoring.html#sessions";    routes["admin-companies.html"] = "pages/admin/admin-companies.html";
     routes["security.html"] = "pages/auth/security.html";
 const route = value => new URL(routes[value] || value, appRoot).href;
-    const filename = location.pathname.split("/").pop() || "index.html";
+    const filename = window.cmPath().split("/").pop() || "index.html";
     const admin = filename.startsWith("admin-") && filename !== "admin-login.html";
     const company = filename.startsWith("company-") && filename !== "company-login.html" && filename !== "company-signup.html";
     const logoPath = "assets/images/Burgundy CMA cherry monogram logo.png";
