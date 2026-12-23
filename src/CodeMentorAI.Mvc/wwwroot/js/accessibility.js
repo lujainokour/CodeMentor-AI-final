@@ -4,11 +4,10 @@
     if (window.cmAccessibility) return;
     const defaults = Object.freeze({ learningMode: "standard", interactionLanguage: "en", narrationEnabled: false, speechRate: 1, symbolVerbosity: "detailed", revision: 0 });
     const messages = {
-        en: { title: "Learning & accessibility", intro: "Choose how you interact with CodeMentor AI. Your progress, account, projects and achievements stay together.", mode: "Learning mode", standard: "Standard Learning Mode", accessible: "Accessible AI Learning Mode", language: "Interaction language", symbols: "Programming symbol detail", detailed: "Detailed", brief: "Brief", save: "Save preferences", close: "Close", reload: "Reload saved preferences", saved: "Preferences saved. Your learning progress has not changed.", failed: "Preferences could not be loaded or saved. Try again.", account: "Your account changed. Reload this page before continuing.", conflict: "Preferences changed in another tab. Reload saved preferences before saving again.", draft: "Save your code draft before changing preferences.", loading: "Loading saved preferences…", live: "Live voice conversation (Accessible mode): listen continuously, transcribe my voice on the CodeMentor server without saving it, and answer by voice", note: "Use the keyboard or a screen reader in either mode. Your interaction language applies to these controls and code-navigation guidance. Code stays left to right." },
-        ar: { title: "التعلّم وإمكانية الوصول", intro: "اختر طريقة تفاعلك مع CodeMentor AI. يبقى تقدّمك وحسابك ومشاريعك وإنجازاتك محفوظاً في الحساب نفسه.", mode: "وضع التعلّم", standard: "وضع التعلّم القياسي", accessible: "وضع التعلّم الميسّر بالذكاء الاصطناعي", language: "لغة التفاعل", symbols: "تفاصيل رموز البرمجة", detailed: "تفصيلي", brief: "مختصر", save: "حفظ التفضيلات", close: "إغلاق", reload: "إعادة تحميل التفضيلات المحفوظة", saved: "حُفظت التفضيلات دون تغيير تقدّمك في التعلّم.", failed: "تعذّر تحميل التفضيلات أو حفظها. حاول مجدداً.", account: "تغيّر الحساب. أعد تحميل الصفحة قبل المتابعة.", conflict: "تغيّرت التفضيلات في علامة تبويب أخرى. أعد تحميل التفضيلات المحفوظة قبل الحفظ.", draft: "احفظ مسودة الكود قبل تغيير التفضيلات.", loading: "جارٍ تحميل التفضيلات المحفوظة…", live: "المحادثة الصوتية المباشرة (الوضع الميسّر): استماع متواصل، ويُحوَّل صوتي إلى نص على خادم CodeMentor دون حفظه، والرد يكون بالصوت", note: "استخدم لوحة المفاتيح أو قارئ الشاشة في الوضعين. تُطبّق لغة التفاعل على هذه الأدوات وإرشادات التنقّل في الكود. يبقى الكود من اليسار إلى اليمين." }
+        en: { title: "Learning & accessibility", intro: "Choose how you interact with CodeMentor AI. Your progress, account, projects and achievements stay together.", mode: "Learning mode", standard: "Standard Learning Mode", accessible: "Accessible AI Learning Mode", language: "Interaction language", symbols: "Programming symbol detail", detailed: "Detailed", brief: "Brief", save: "Save preferences", close: "Close", reload: "Reload saved preferences", saved: "Preferences saved. Your learning progress has not changed.", failed: "Preferences could not be loaded or saved. Try again.", account: "Your account changed. Reload this page before continuing.", conflict: "Preferences changed in another tab. Reload saved preferences before saving again.", draft: "Save your code draft before changing preferences.", loading: "Loading saved preferences…", live: "Live voice conversation (Accessible mode): listen continuously, transcribe my voice on the CodeMentor server without saving it, and answer by voice", note: "Use the keyboard or a screen reader in either mode. Your interaction language applies to the voice assistant and code-navigation guidance. Code stays left to right." }
     };
     let state = defaults, identity = null, role = null, csrf = null, dialog, form, status, opener, busy = false, accountValid = true, confirmed = false;
-    const text = key => messages[state.interactionLanguage]?.[key] || messages.en[key];
+    const text = key => messages.en[key];   // the site interface is English; the interaction language only drives the voice assistant
     const el = (tag, content, cls) => { const node = document.createElement(tag); if (content) node.textContent = content; if (cls) node.className = cls; return node; };
     const identityOf = user => user ? `${user.id}:${user.email}` : null;
     function apply(value) {
@@ -19,7 +18,7 @@
         if (changed) window.dispatchEvent(new CustomEvent("cm-accessibility-change", { detail: state }));
         document.querySelectorAll("[data-accessibility-open]").forEach(button => {
             (button.querySelector("[data-accessibility-label]") || button).textContent = text("title");
-            button.setAttribute("aria-label", text("title")); button.dataset.tooltip = text("title"); button.lang = state.interactionLanguage; button.dir = "auto";
+            button.setAttribute("aria-label", text("title")); button.dataset.tooltip = text("title"); button.lang = "en"; button.dir = "auto";
         });
     }
     async function json(path, options = {}) {
@@ -52,7 +51,7 @@
         select.value = value; wrapper.append(caption, select); return wrapper;
     }
     function renderForm() {
-        dialog.lang = state.interactionLanguage; dialog.dir = state.interactionLanguage === "ar" ? "rtl" : "ltr";
+        dialog.lang = "en"; dialog.dir = "ltr";
         dialog.querySelector("h2").textContent = text("title");
         dialog.querySelector(".cm-accessibility-intro").textContent = text("intro");
         form.replaceChildren();
@@ -66,7 +65,7 @@
             const live = el("label", "", "cm-accessibility-live"), box = el("input"); box.type = "checkbox"; box.name = "narrationEnabled"; box.checked = state.narrationEnabled;
             live.append(box, document.createTextNode(" " + text("live"))); form.append(live);
         }
-        form.append(field(text("language"), "interactionLanguage", [["en", "English", "en"], ["ar", "العربية", "ar"]], state.interactionLanguage));
+        form.append(field(text("language"), "interactionLanguage", [["en", "English", "en"], ["ar", "Arabic", "en"]], state.interactionLanguage));
         form.append(field(text("symbols"), "symbolVerbosity", [["detailed", text("detailed")], ["brief", text("brief")]], state.symbolVerbosity));
         form.append(el("p", text("note"), "cm-accessibility-note"));
         status = el("p", "", "form-message"); status.setAttribute("role", "status"); status.setAttribute("aria-live", "polite"); form.append(status);

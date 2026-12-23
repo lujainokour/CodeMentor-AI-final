@@ -3,7 +3,6 @@
     "use strict";
     let pending;
     const ar = () => window.cmAccessibility?.preferences()?.interactionLanguage === "ar";
-    const t = (english, arabic) => ar() ? arabic : english;
 
     const task = () => new URLSearchParams(location.search).get("task") || window.pythonCurriculum?.selected?.tasks?.[0] || "student-profile";
     async function execute(code, input = "", onStatus = () => {}, submit = false) {
@@ -34,8 +33,8 @@
             const unavailable = state?.available !== true;
             for (const id of ["run-code","submit-code"]) { const button=document.getElementById(id); if(button){if(unavailable)button.disabled=true;else if(blocked&&!pending)button.disabled=false;} }
             blocked=unavailable;
-            message.lang=ar()?"ar":"en"; message.dir=ar()?"rtl":"ltr";
-            message.textContent=state?.available ? t("C# runtime: ","بيئة تشغيل C#: ")+state.runtime : state?.failed ? t("C# execution status could not be checked. Your code is kept.","تعذّر التحقق من خدمة تشغيل C#. الكود محفوظ.") : t("C# execution requires a configured, verified isolated runtime. You can keep editing and saving your code.","تشغيل C# يحتاج إلى بيئة تنفيذ معزولة ومهيّأة. يمكنك متابعة كتابة الكود وحفظه.");
+            message.lang="en"; message.dir="ltr";
+            message.textContent=state?.available ? "C# runtime: "+state.runtime : state?.failed ? "C# execution status could not be checked. Your code is kept." : "C# execution requires a configured, verified isolated runtime. You can keep editing and saving your code.";
         }
         window.addEventListener("cm-accessibility-change", updateStatus);
         window.addEventListener("cm-accessibility-ready", updateStatus);

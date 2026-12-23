@@ -42,7 +42,7 @@
                 const card = document.createElement("div"); card.className = "lesson-topic-video";
                 card.append(node("h4", resource.title));
                 card.append(node("p", resource.language || "Language not specified"));
-                const watch = node("a", "Watch explanation / شاهد الشرح");
+                const watch = node("a", "Watch explanation");
                 watch.className = "button button-outline";
                 watch.href = resource.url; watch.target = "_blank"; watch.rel = "noopener noreferrer";
                 watch.setAttribute("aria-label", `Watch ${resource.title} (opens in a new tab)`);

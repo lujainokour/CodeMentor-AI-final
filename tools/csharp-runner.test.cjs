@@ -11,8 +11,8 @@ async function harness(failStatus=false, readyBeforeAvailable=false){
  }});
  await new Promise(resolve=>setImmediate(resolve));return {window,message,buttons,english:()=>{language='en';events['cm-accessibility-change']?.();}};
 }
-test('C# unavailable state follows Arabic/English preference without exposing untranslated status text',async()=>{
- const h=await harness();assert.match(h.message.textContent,/تشغيل/);assert.doesNotMatch(h.message.textContent,/execution requires/);h.english();assert.match(h.message.textContent,/execution requires/);
+test('C# unavailable notice is English for either interaction language',async()=>{
+ const h=await harness();assert.match(h.message.textContent,/execution requires/);h.english();assert.match(h.message.textContent,/execution requires/);
 });
 test('C# status failure leaves execution disabled',async()=>{const h=await harness(true);assert.equal(h.buttons['run-code'].disabled,true);assert.equal(h.buttons['submit-code'].disabled,true);});
 test('C# service unavailable error is explained in Arabic',async()=>{const h=await harness();await assert.rejects(h.window.csharpRunner.execute('code'),/غير متاح/);});

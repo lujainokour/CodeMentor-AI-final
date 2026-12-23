@@ -4,7 +4,7 @@
     const form = document.getElementById("learning-style-form");
     if (!form) return;
     const message = document.getElementById("learning-style-message");
-    const say = (en, ar, error = false) => { message.textContent = ""; const a = document.createElement("span"); a.textContent = en; const b = document.createElement("span"); b.lang = "ar"; b.dir = "rtl"; b.textContent = " · " + ar; message.append(a, b); message.classList.toggle("is-error", error); };
+    const say = (en, ar, error = false) => { message.textContent = ""; const a = document.createElement("span"); a.textContent = en; const b = document.createElement("span"); b.className = "cm-ar-reader"; b.lang = "ar"; b.dir = "rtl"; b.textContent = " · " + ar; message.append(a, b); message.classList.toggle("is-error", error); };
     function show(prefs) {
         const voice = prefs.learningMode === "accessible" && prefs.narrationEnabled;
         form.elements.learningStyle.value = prefs.revision > 0 ? (voice ? "voice" : prefs.learningMode === "accessible" ? "special" : "standard") : "";

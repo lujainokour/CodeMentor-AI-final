@@ -128,7 +128,7 @@
         els.consent.addEventListener("change", () => { window.mentorLive?.consent.set(els.consent.checked); sync(); });
         const arabic = el("label", "cm-assistant-consent");
         els.arabic = el("input"); els.arabic.type = "checkbox";
-        arabic.append(els.arabic, el("span", "", "Reply in Arabic · الرد بالعربية"));
+        arabic.append(els.arabic, el("span", "", "Reply in Arabic"));
         els.options.append(consent, arabic);
 
         els.panel.addEventListener("keydown", event => { if (event.key === "Escape") { event.stopPropagation(); closePanel(); } });
@@ -164,7 +164,7 @@
         els.voiceChoice.onclick = enableVoice;
         els.voiceHint = el("p", "cm-robot-voice-hint"); els.voiceHint.id = "cm-robot-voice-hint"; els.voiceChoice.setAttribute("aria-describedby", els.voiceHint.id);
         els.entryStatus = el("p"); els.entryStatus.id = "cm-robot-entry-status"; els.entryStatus.setAttribute("role", "status");
-        els.signin = el("a", "", "Sign in / تسجيل الدخول"); els.signin.id = "cm-robot-signin"; els.signin.href = new URL("pages/auth/login.html", root).href; els.signin.hidden = true;
+        els.signin = el("a", "", "Sign in"); els.signin.id = "cm-robot-signin"; els.signin.href = new URL("pages/auth/login.html", root).href; els.signin.hidden = true;
         els.chooser.append(head, els.chooserHint, els.textChoice, els.voiceChoice, els.voiceHint, els.entryStatus, els.signin);
         els.chooser.addEventListener("close", () => {
             if (!els.panel.hidden || document.querySelector("dialog[open]")) return;
