@@ -7,7 +7,7 @@
         try {
             const r = await fetch("/api/payments", { credentials: "same-origin", cache: "no-store", headers: { accept: "application/json" } });
             if (!r.ok) return;
-            const data = await r.json(); if (!data.enabled) return;
+            const data = await r.json(); if (!data.enabled && !data.paypalEnabled) return;
             document.body.classList.add("cm-pay-enabled");   // real payment replaces the old local "Preview Premium access" button
             const box = document.createElement("div"); box.className = "pay-inline";
             if (data.premium.active) {
@@ -16,7 +16,7 @@
                 box.append(badge);
             } else {
                 const pay = document.createElement("a"); pay.className = "button button-primary"; pay.href = "checkout.html?plan=premium";
-                pay.textContent = `Pay with CliQ · ${Number(data.premium.price).toFixed(3)} JOD`;
+                pay.textContent = `${!data.paypalEnabled ? "Pay with CliQ" : data.enabled ? "Pay with CliQ or PayPal" : "Pay with PayPal"} · ${Number(data.premium.price).toFixed(3)} JOD`;
                 const note = document.createElement("span"); note.className = "pay-sandbox"; note.textContent = "Sandbox · no real money";
                 box.append(pay, note);
             }

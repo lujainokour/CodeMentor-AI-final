@@ -5,9 +5,9 @@ using Microsoft.AspNetCore.Mvc.Filters;
 
 namespace CodeMentorAI.Mvc.Controllers;
 
-/// <summary>/api/payments: CliQ payments (JoPACC sandbox) for the signed-in student. The amount is never taken from the browser.</summary>
+/// <summary>/api/payments: CliQ (JoPACC sandbox) and PayPal (Sandbox) payments for the signed-in student. The amount is never taken from the browser.</summary>
 [Route("api/payments"), RequireSession("student"), PaymentsTableCheck]
-public class ApiPaymentsController(PaymentService payments, CurrentSession current) : ControllerBase
+public class ApiPaymentsController(PaymentService payments, PayPalPayments paypalPayments, IPayPalGateway paypal, CurrentSession current) : ControllerBase
 {
     /// <summary>Is paying switched on, the Premium price and state, and the student's recent payments.</summary>
     [HttpGet("")]
@@ -25,8 +25,36 @@ public class ApiPaymentsController(PaymentService payments, CurrentSession curre
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> Get(Guid id, [FromQuery] bool refresh, [FromServices] RateLimiter limiter, CancellationToken ct)
     {
-        if (refresh) limiter.Hit("payment-status:user:" + current.User!.UserId, 30, TimeSpan.FromMinutes(5));
+        if (refresh)
+        {
+            limiter.Hit("payment-status:user:" + current.User!.UserId, 30, TimeSpan.FromMinutes(5));
+            await paypalPayments.RefreshOwnAsync(current.User.UserId, id, ct);
+        }
         return Ok(await payments.GetAsync(current.User!.UserId, isAdmin: false, id, refresh, ct));
+    }
+
+    /// <summary>What the PayPal buttons need: the public client id and the rate used to show the price in US dollars.</summary>
+    [HttpGet("paypal")]
+    public IActionResult PayPal([FromQuery] decimal? jod) => Ok(new
+    {
+        enabled = paypal.Configured, clientId = paypal.Configured ? paypal.ClientId : null, currency = PayPalGateway.Currency,
+        usd = jod is > 0 and < 100000 ? PayPalGateway.ToUsd(jod.Value) : null
+    });
+
+    /// <summary>Creates the PayPal order. Same body as initiate: the browser says what is paid, never how much.</summary>
+    [HttpPost("paypal/create"), RequireCsrf]
+    public async Task<IActionResult> PayPalCreate([FromBody] InitiateRequest? body, [FromServices] RateLimiter limiter, CancellationToken ct)
+    {
+        limiter.Hit("paypal-start:user:" + current.User!.UserId, 20, TimeSpan.FromMinutes(10));
+        return Ok(await paypalPayments.StartAsync(current.User.UserId, body?.Purpose, body?.Reference, ct));
+    }
+
+    /// <summary>Takes the money after the student approved the order at PayPal.</summary>
+    [HttpPost("paypal/{id:guid}/capture"), RequireCsrf]
+    public async Task<IActionResult> PayPalCapture(Guid id, [FromServices] RateLimiter limiter, CancellationToken ct)
+    {
+        limiter.Hit("paypal-capture:user:" + current.User!.UserId, 20, TimeSpan.FromMinutes(10));
+        return Ok(await paypalPayments.CaptureAsync(current.User.UserId, id, ct));
     }
 
     public sealed record InitiateRequest(string? Purpose, string? Reference);

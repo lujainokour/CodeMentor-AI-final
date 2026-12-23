@@ -31,12 +31,13 @@ builder.Services.AddSingleton<CodeMentorAI.Mvc.Coding.RemoteCodeRunner>();
 builder.Services.AddScoped<CodeMentorAI.Mvc.Coding.CSharpExecutionService>();
 builder.Services.AddHttpClient("code-execution", client => client.Timeout = TimeSpan.FromSeconds(10))
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
-// The mailbox of the site is set up with setup-email.cmd, which saves it outside the project. Picked up without a restart.
+// The mailbox and the PayPal Sandbox keys are set up with setup-email.cmd and setup-paypal.cmd, which save them outside the project. Picked up without a restart.
 if (builder.Environment.IsDevelopment())
 {
-    var mailbox = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".codementor");
-    Directory.CreateDirectory(mailbox);
-    builder.Configuration.AddJsonFile(new Microsoft.Extensions.FileProviders.PhysicalFileProvider(mailbox), "email.json", optional: true, reloadOnChange: true);
+    var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".codementor");
+    Directory.CreateDirectory(folder);
+    var files = new Microsoft.Extensions.FileProviders.PhysicalFileProvider(folder);
+    builder.Configuration.AddJsonFile(files, "email.json", optional: true, reloadOnChange: true).AddJsonFile(files, "paypal.json", optional: true, reloadOnChange: true);
 }
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
 builder.Services.AddSingleton<IEmailSender, SmtpEmailSender>();
@@ -86,6 +87,14 @@ builder.Services.AddHttpClient<CodeMentorAI.Mvc.Payments.IPaymentGateway, CodeMe
     client.Timeout = TimeSpan.FromSeconds(Math.Clamp(o.TimeoutSeconds, 5, 120));
 }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
 builder.Services.AddScoped<CodeMentorAI.Mvc.Payments.PaymentService>();
+// PayPal Sandbox. Off until PayPal:ClientId and PayPal:Secret are set.
+builder.Services.Configure<CodeMentorAI.Mvc.Payments.PayPalOptions>(builder.Configuration.GetSection("PayPal"));
+builder.Services.AddHttpClient<CodeMentorAI.Mvc.Payments.IPayPalGateway, CodeMentorAI.Mvc.Payments.PayPalGateway>(client =>
+{
+    client.BaseAddress = new Uri(CodeMentorAI.Mvc.Payments.PayPalGateway.SandboxUrl);
+    client.Timeout = TimeSpan.FromSeconds(30);
+});
+builder.Services.AddScoped<CodeMentorAI.Mvc.Payments.PayPalPayments>();
 builder.Services.AddScoped<CodeMentorAI.Mvc.Notifications.NotificationService>();
 builder.Services.AddHostedService<CodeMentorAI.Mvc.Insights.InsightsRefresher>();
 

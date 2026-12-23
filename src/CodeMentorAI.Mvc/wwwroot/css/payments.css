@@ -49,3 +49,6 @@
 
 /* 2026-12-06: when real CliQ payment is on, the old local preview button is not shown. */
 body.cm-pay-enabled #subscription-upgrade { display: none !important; }
+.pay-paypal { margin: 20px 0; padding-top: 18px; border-top: 1px solid rgba(127, 127, 127, .3); }
+.pay-paypal[hidden], #pay-cliq[hidden], #pay-gateway[hidden] { display: none; }
+#paypal-buttons { min-height: 50px; max-width: 420px; color-scheme: light; }

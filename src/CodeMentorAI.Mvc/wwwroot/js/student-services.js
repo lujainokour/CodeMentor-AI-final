@@ -14,8 +14,9 @@
             if (!r.ok) throw new Error(String(r.status));
             const data = await r.json();
             slots.forEach(slot => {
-                if (!data.enabled) { slot.remove(); return; }
-                if ((data.paidBookings || []).includes(slot.dataset.bookingId)) { const badge = document.createElement("span"); badge.className = "pay-badge is-paid"; badge.textContent = "Paid with CliQ"; slot.replaceChildren(badge); }
+                if (!data.enabled && !data.paypalEnabled) { slot.remove(); return; }
+                if (data.paypalEnabled) slot.querySelector("a")?.replaceChildren(data.enabled ? "Pay with CliQ or PayPal" : "Pay with PayPal");
+                if ((data.paidBookings || []).includes(slot.dataset.bookingId)) { const badge = document.createElement("span"); badge.className = "pay-badge is-paid"; badge.textContent = "Paid"; slot.replaceChildren(badge); }
             });
         } catch { slots.forEach(slot => slot.remove()); }
     }

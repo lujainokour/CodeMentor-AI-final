@@ -11,7 +11,7 @@ namespace CodeMentorAI.Mvc.Payments;
 /// access is granted only when the gateway says the payment is accepted; gateway errors are logged, never shown to students.
 /// When "JoPacc:Enabled" is false the rest of the site works exactly as before.
 /// </summary>
-public sealed class PaymentService(ApplicationDbContext db, IPaymentGateway gateway, IOptions<JoPaccOptions> options, ILogger<PaymentService> log)
+public sealed class PaymentService(ApplicationDbContext db, IPaymentGateway gateway, IPayPalGateway paypal, IOptions<JoPaccOptions> options, ILogger<PaymentService> log)
 {
     private readonly JoPaccOptions _o = options.Value;
     public const string PremiumPlan = "premium";
@@ -63,6 +63,14 @@ public sealed class PaymentService(ApplicationDbContext db, IPaymentGateway gate
         }
     }
 
+    public async Task EnsureNotPaidAsync(int userId, Item item, CancellationToken ct)
+    {
+        if (item.Purpose == "Plan" && await PremiumUntilAsync(userId, ct) is { } until && until > DateTime.UtcNow)
+            throw new ApiException(409, "already_active", $"Premium is already active until {until:d MMM yyyy}.");
+        if (item.Purpose == "SessionBooking" && await db.Payments.AnyAsync(p => p.UserId == userId && p.Purpose == item.Purpose && p.ReferenceId == item.ReferenceId && (p.Status == "Accepted" || p.Status == "Confirmed"), ct))
+            throw new ApiException(409, "already_paid", "This booking is already paid.");
+    }
+
     // ---------- start a payment ----------
     public async Task<object> StartAsync(int userId, string? purpose, string? reference, CancellationToken ct)
     {
@@ -70,14 +78,11 @@ public sealed class PaymentService(ApplicationDbContext db, IPaymentGateway gate
         var item = await ResolveAsync(userId, purpose, reference, ct);
         var mine = db.Payments.Where(p => p.UserId == userId && p.Purpose == item.Purpose && p.ReferenceId == item.ReferenceId);
 
-        if (item.Purpose == "Plan" && await PremiumUntilAsync(userId, ct) is { } until && until > DateTime.UtcNow)
-            throw new ApiException(409, "already_active", $"Premium is already active until {until:d MMM yyyy}.");
-        if (item.Purpose == "SessionBooking" && await mine.AnyAsync(p => p.Status == "Accepted" || p.Status == "Confirmed", ct))
-            throw new ApiException(409, "already_paid", "This booking is already paid.");
+        await EnsureNotPaidAsync(userId, item, ct);
 
         // one open payment per item: a double click or a second tab gets the same payment, not a second charge
         var since = DateTime.UtcNow - ReuseWindow;
-        var open = await mine.Where(p => p.Status == "Pending" && p.MessageId != null && p.CreatedAtUtc >= since && p.Amount == item.Amount)
+        var open = await mine.Where(p => p.Provider == "JoPACC" && p.Status == "Pending" && p.MessageId != null && p.CreatedAtUtc >= since && p.Amount == item.Amount)
             .OrderByDescending(p => p.CreatedAtUtc).FirstOrDefaultAsync(ct);
         if (open is not null) return View(open, reused: true);
 
@@ -113,7 +118,7 @@ public sealed class PaymentService(ApplicationDbContext db, IPaymentGateway gate
     {
         var payment = await db.Payments.FirstOrDefaultAsync(p => p.PublicId == id, ct);
         if (payment is null || (payment.UserId != userId && !isAdmin)) throw new ApiException(404, "not_found", "Payment not found.");
-        if (refresh && _o.Enabled && payment.Status == "Pending" && payment.MessageId is { } messageId)
+        if (refresh && _o.Enabled && payment.Provider == "JoPACC" && payment.Status == "Pending" && payment.MessageId is { } messageId)
         {
             try
             {
@@ -141,7 +146,7 @@ public sealed class PaymentService(ApplicationDbContext db, IPaymentGateway gate
         var paidBookings = list.Where(p => p.Purpose == "SessionBooking" && PaymentsModel.IsPaid(p.Status)).Select(p => p.ReferenceId).Distinct().ToArray();
         return new
         {
-            enabled = _o.Enabled, environment = _o.Environment, method = "CliQ", currency = "JOD",
+            enabled = _o.Enabled, paypalEnabled = paypal.Configured, environment = _o.Environment, method = "CliQ", currency = "JOD",
             premium = new { price = _o.PremiumMonthlyPrice, days = _o.PremiumDays, active = until > DateTime.UtcNow, until },
             paidBookings,
             payments = list.Select(p => View(p, reused: false))
@@ -167,33 +172,35 @@ public sealed class PaymentService(ApplicationDbContext db, IPaymentGateway gate
         var all = await db.Payments.AsNoTracking().GroupBy(p => p.Status).Select(g => new { status = g.Key, count = g.Count(), amount = g.Sum(p => p.Amount) }).ToListAsync(ct);
         return new
         {
-            enabled = _o.Enabled, environment = _o.Environment,
+            enabled = _o.Enabled || paypal.Configured, environment = _o.Environment,
             totals = new { count = all.Sum(x => x.count), paid = all.Where(x => PaymentsModel.IsPaid(x.status)).Sum(x => x.amount), byStatus = all },
             payments = rows.Select(x => new { payment = View(x.p, reused: false, admin: true), student = new { name = x.FullName, email = x.Email } })
         };
     }
 
     // ---------- helpers ----------
-    private static void Move(Payment p, string to)
+    internal static void Move(Payment p, string to)
     {
         if (!CanMove(p.Status, to)) return;
         p.Status = to;
         if (PaymentsModel.IsPaid(to)) p.PaidAtUtc ??= DateTime.UtcNow;
     }
 
-    private static void Fail(Payment p, string reason)
+    internal static void Fail(Payment p, string reason)
     {
         if (CanMove(p.Status, "Failed")) p.Status = "Failed";
         p.LastError = JoPaccGateway.Trim(reason, 300);
     }
 
-    private static object View(Payment p, bool reused, bool admin = false) => new
+    internal static object View(Payment p, bool reused, bool admin = false) => new
     {
         id = p.PublicId, purpose = p.Purpose, reference = p.ReferenceId, description = p.Description,
         amount = p.Amount, currency = p.Currency, method = p.Method, provider = p.Provider, environment = p.Environment,
         status = p.Status, paid = PaymentsModel.IsPaid(p.Status), reused,
         message = p.Status switch
         {
+            "Pending" when p.Provider == PayPalPayments.Provider => p.InstructionId is null ? "This PayPal payment is not finished yet." : "PayPal is still checking this payment. Check the status again in a moment.",
+            "Rejected" when p.Provider == PayPalPayments.Provider => "PayPal did not accept this payment. No money was taken.",
             "Pending" => "Waiting for your bank. Approve the CliQ request in your bank app, then check the status.",
             "Accepted" or "Confirmed" => "Payment received. Thank you!",
             "Rejected" => "The bank did not accept this payment. No money was taken.",

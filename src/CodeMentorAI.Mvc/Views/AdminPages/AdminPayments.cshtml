@@ -11,9 +11,9 @@
     <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css">
     <script src="../../js/language-catalog.js" defer></script>
     <script src="../../js/workspace-shell.js?v=20261205pay" defer></script>
-    <script src="../../js/admin-payments.js?v=20261205a" defer></script>
+    <script src="../../js/admin-payments.js?v=20261223pp" defer></script>
     <link rel="stylesheet" href="../../css/admin-redesign.css?v=20261204bars">
-    <link rel="stylesheet" href="../../css/payments.css?v=20261205a">
+    <link rel="stylesheet" href="../../css/payments.css?v=20261223pp">
 <link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
 <script src="/js/table-pager.js?v=20261208i" defer></script>
     @await Html.PartialAsync("_Accessibility")
@@ -24,10 +24,10 @@
     <div class="workspace-body">
         <header class="workspace-topbar"></header>
         <main class="workspace-main" id="payments-main">
-            <p class="services-notice">CliQ payments through the JoPACC Open Banking sandbox: test payments only, no real money. Amounts come from the server (Premium price and booking prices). Access is given only when the bank accepts a payment.</p>
+            <p class="services-notice">CliQ payments (JoPACC sandbox) and PayPal payments (Sandbox): test payments only, no real money. Amounts come from the server (Premium price and booking prices). Access is given only when the bank or PayPal accepts a payment.</p>
             <p class="eyebrow">ADMIN / PAYMENTS</p>
             <h1>Payments</h1>
-            <p class="workspace-intro">Every CliQ payment: Premium plans and paid session bookings.</p>
+            <p class="workspace-intro">Every CliQ and PayPal payment: Premium plans and paid session bookings.</p>
 
             <div class="apay-stats" id="apay-stats" aria-live="polite"></div>
             <div class="apay-filters">

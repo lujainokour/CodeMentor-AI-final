@@ -15,6 +15,12 @@ public sealed class ApiSecurityMiddleware(RequestDelegate next, IOptions<AuthOpt
         + (env.IsDevelopment() ? "connect-src 'self' wss://generativelanguage.googleapis.com ws://localhost:* wss://localhost:*; " : "connect-src 'self' wss://generativelanguage.googleapis.com; ")
         + "worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'";
 
+    // The checkout page alone may load PayPal's buttons and open PayPal's window.
+    private const string PayPalHosts = "https://*.paypal.com https://*.paypalobjects.com";
+    private static bool IsCheckout(PathString path) => path.StartsWithSegments("/pages/student/checkout") || path.StartsWithSegments("/pages/student/checkout.html");
+    private static string WithPayPal(string csp) => csp.Replace("script-src 'self'", "script-src 'self' " + PayPalHosts).Replace("connect-src 'self'", "connect-src 'self' " + PayPalHosts)
+        .Replace("img-src 'self'", "img-src 'self' " + PayPalHosts) + "; frame-src 'self' " + PayPalHosts;
+
     // Expected API errors (wrong password, validation, 403/404/409...) are thrown as ApiException and turned into JSON here.
     // This attribute tells the Visual Studio debugger (F5) that they are handled, so it no longer pauses the whole site on them.
     // Real bugs still break in the debugger: the catch-all below calls Debugger.BreakForUserUnhandledException.
@@ -22,11 +28,12 @@ public sealed class ApiSecurityMiddleware(RequestDelegate next, IOptions<AuthOpt
     public async Task InvokeAsync(HttpContext http)
     {
         var h = http.Response.Headers;
-        h["Content-Security-Policy"] = _csp;
+        var checkout = IsCheckout(http.Request.Path);
+        h["Content-Security-Policy"] = checkout ? WithPayPal(_csp) : _csp;
         h["X-Content-Type-Options"] = "nosniff";
         h["Referrer-Policy"] = "same-origin";
         h["X-Frame-Options"] = "SAMEORIGIN";   // the voice agent shows the site in a same-origin frame under the call screen
-        h["Cross-Origin-Opener-Policy"] = "same-origin";
+        h["Cross-Origin-Opener-Policy"] = checkout ? "same-origin-allow-popups" : "same-origin";
         // Only public runtime assets are readable by the opaque-origin Python sandbox; APIs retain origin and CSRF protection.
         if (http.Request.Path.StartsWithSegments("/vendor/pyodide"))
         {

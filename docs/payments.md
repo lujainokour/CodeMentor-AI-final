@@ -84,3 +84,17 @@ Apply it with `dotnet ef database update --project src/CodeMentorAI.Mvc`, or wit
 - payments being switched off;
 - CSRF being required;
 - status mapping and forward-only moves.
+
+## PayPal (Sandbox)
+
+Works like the PayPal plugin of the OKAZ nopCommerce store: PayPal's own buttons (PayPal, or a debit or credit card) on the checkout page, Orders v2 on the server.
+
+1. `POST /api/payments/paypal/create` creates the order at the server's price. PayPal does not support JOD, so 3 JOD is charged as 4.23 USD (fixed rate 0.709). The payment is stored in JOD.
+2. The student approves it in PayPal's window.
+3. `POST /api/payments/paypal/{id}/capture` takes the payment. It counts as paid only when PayPal reports a completed capture with the same order, reference and amount.
+
+- **Keys:** run `setup-paypal.cmd`. It checks the Sandbox Client ID and Secret and saves them in `%USERPROFILE%\.codementor\paypal.json`, outside the project. Without keys PayPal stays hidden and CliQ works as before. On a server use `PayPal__ClientId` and `PayPal__Secret`.
+- **Sandbox only:** the address of PayPal's test server is fixed in `Payments/PayPalGateway.cs`.
+- **No double payment:** an item that is already paid, or has a CliQ request waiting, cannot be captured.
+- **Headers:** only the checkout page allows PayPal's scripts and window (`Auth/AuthMiddleware.cs`).
+- **Tests:** `PayPalTests.cs`.

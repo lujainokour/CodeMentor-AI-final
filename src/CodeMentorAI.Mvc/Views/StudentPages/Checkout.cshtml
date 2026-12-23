@@ -13,9 +13,9 @@
     <link rel="stylesheet" href="../../css/style.css"><link rel="stylesheet" href="../../css/student-premium.css">
     <script src="../../js/language-catalog.js" defer></script>
     <script src="../../js/workspace-shell.js?v=20261205pay" defer></script>
-    <script src="../../js/payments-checkout.js?v=20261206t" defer></script>
+    <script src="../../js/payments-checkout.js?v=20261223pp" defer></script>
     <link rel="stylesheet" href="../../css/student-redesign.css">
-    <link rel="stylesheet" href="../../css/payments.css?v=20261205a">
+    <link rel="stylesheet" href="../../css/payments.css?v=20261223pp">
 <link rel="stylesheet" href="/css/brand-glass.css?v=20261208k">
 <script src="/js/table-pager.js?v=20261208i" defer></script>
     @await Html.PartialAsync("_Accessibility")
@@ -28,7 +28,7 @@
         <main class="workspace-main" id="checkout-main">
             <header class="pay-head">
                 <h1>Checkout</h1>
-                <span class="pay-sandbox" title="JoPACC Open Banking sandbox: test payments only">Sandbox · no real money</span>
+                <span class="pay-sandbox" title="Test payments only">Sandbox · no real money</span>
             </header>
 
             <div class="pay-layout is-loading" id="pay-layout" aria-busy="true">
@@ -38,13 +38,14 @@
                     <p class="pay-item-sub" id="pay-item-sub"></p>
                     <dl class="pay-lines">
                         <div><dt>Amount</dt><dd id="pay-amount">–</dd></div>
-                        <div><dt>Pay with</dt><dd>CliQ (instant bank transfer)</dd></div>
-                        <div><dt>Gateway</dt><dd>JoPACC Open Banking</dd></div>
+                        <div><dt>Pay with</dt><dd id="pay-method">CliQ (instant bank transfer)</dd></div>
+                        <div id="pay-gateway"><dt>Gateway</dt><dd>JoPACC Open Banking</dd></div>
                     </dl>
                     <p class="pay-fineprint">The amount is set by CodeMentor AI. You approve the CliQ request in your own bank app; CodeMentor never sees your bank details.</p>
                 </section>
 
                 <section class="pay-card pay-action" aria-labelledby="pay-action-title">
+                    <div id="pay-cliq">
                     <h2 id="pay-action-title">Pay with CliQ</h2>
                     <ol class="pay-steps">
                         <li>Press <strong>Pay with CliQ</strong>. We send the payment request to your bank.</li>
@@ -53,6 +54,14 @@
                     </ol>
                     <div class="pay-buttons">
                         <button type="button" class="button button-primary" id="pay-start" disabled>Pay with CliQ</button>
+                    </div>
+                    </div>
+                    <div class="pay-paypal" id="pay-paypal" hidden>
+                        <h2>Pay with PayPal</h2>
+                        <p>PayPal charges in US dollars: <strong id="pay-usd"></strong></p>
+                        <div id="paypal-buttons"></div>
+                    </div>
+                    <div class="pay-buttons">
                         <button type="button" class="button button-outline" id="pay-check" hidden>Check status</button>
                     </div>
                     <div class="pay-status" id="pay-status" role="status" aria-live="polite" hidden>
