@@ -31,6 +31,13 @@ builder.Services.AddSingleton<CodeMentorAI.Mvc.Coding.RemoteCodeRunner>();
 builder.Services.AddScoped<CodeMentorAI.Mvc.Coding.CSharpExecutionService>();
 builder.Services.AddHttpClient("code-execution", client => client.Timeout = TimeSpan.FromSeconds(10))
     .ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+// The mailbox of the site is set up with setup-email.cmd, which saves it outside the project. Picked up without a restart.
+if (builder.Environment.IsDevelopment())
+{
+    var mailbox = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".codementor");
+    Directory.CreateDirectory(mailbox);
+    builder.Configuration.AddJsonFile(new Microsoft.Extensions.FileProviders.PhysicalFileProvider(mailbox), "email.json", optional: true, reloadOnChange: true);
+}
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection("Email"));
 builder.Services.AddSingleton<IEmailSender, SmtpEmailSender>();
 builder.Services.AddScoped<PasswordResetService>();

@@ -36,12 +36,12 @@ public interface IEmailSender
     bool Configured => true;
 }
 
-public sealed class SmtpEmailSender(IOptions<EmailOptions> options, ILogger<SmtpEmailSender> log) : IEmailSender
+public sealed class SmtpEmailSender(IOptionsMonitor<EmailOptions> options, ILogger<SmtpEmailSender> log) : IEmailSender
 {
-    public bool Configured => !string.IsNullOrWhiteSpace(options.Value.Host) && !string.IsNullOrWhiteSpace(options.Value.From);
+    public bool Configured => !string.IsNullOrWhiteSpace(options.CurrentValue.Host) && !string.IsNullOrWhiteSpace(options.CurrentValue.From);
     public async Task SendAsync(string to, string subject, string textBody, CancellationToken ct = default)
     {
-        var o = options.Value;
+        var o = options.CurrentValue;
         if (string.IsNullOrWhiteSpace(o.Host) || string.IsNullOrWhiteSpace(o.From))
         {
             // The body is never logged here: it holds a live reset link.
@@ -74,7 +74,7 @@ public sealed class PasswordResetService(ApplicationDbContext db, AuthService au
         await db.SaveChangesAsync();
         await auth.AuditAsync(http, "password.forgot", "success", user.UserId);
 
-        var link = BaseUrl(http) + "/pages/auth/reset-password.html#token=" + token;
+        var link = BaseUrl(http) + "/pages/auth/reset-password#token=" + token;
         var body = $"Hello {user.FullName},\n\nUse this link to choose a new CodeMentor AI password. It works once and expires in {(int)Lifetime.TotalMinutes} minutes:\n\n{link}\n\nIf you did not ask for this, ignore this email: your password stays the same.";
         if (env.IsDevelopment()) log.LogInformation("DEV password reset link for {Email}: {Link}", email, link);
         var to = user.Email;

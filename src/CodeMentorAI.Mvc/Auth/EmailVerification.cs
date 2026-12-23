@@ -39,7 +39,7 @@ public sealed partial class AuthService
         await db.EmailVerificationTokens.Where(t => t.UserId == user.UserId && t.UsedAtUtc == null).ExecuteDeleteAsync();
         db.EmailVerificationTokens.Add(new EmailVerificationToken { UserId = user.UserId, TokenHash = Tokens.Sha256(token), CreatedAtUtc = now, ExpiresAtUtc = now + VerifyLifetime });
         await db.SaveChangesAsync();
-        var link = AuthLinks.BaseUrl(_o, env, http) + "/pages/auth/verify-email.html#token=" + token;
+        var link = AuthLinks.BaseUrl(_o, env, http) + "/pages/auth/verify-email#token=" + token;
         var body = $"Hello {user.FullName},\n\nConfirm your email to finish creating your CodeMentor AI account. The link works once and expires in {(int)VerifyLifetime.TotalHours} hours:\n\n{link}\n\nIf you did not create this account, ignore this email.";
         if (env.IsDevelopment()) log.LogInformation("DEV email confirmation link for {Email}: {Link}", user.Email, link);
         // Local development without a mail server: the email cannot arrive, so the same one-time link is shown on the sign-up screen instead.
