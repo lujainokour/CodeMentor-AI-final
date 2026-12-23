@@ -45,7 +45,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
             "peer-mentoring.html": "M12 3l9 4.5-9 4.5-9-4.5z M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5",
             "mentor-studio.html": "M3 4h18v11H3z M12 15v5 M8 20h8",
             "requests.html": "M9 4h6a1 1 0 011 1v1H8V5a1 1 0 011-1z M6 6h12v15H6z M9 12h6 M9 16h4",
-            "skill-analysis.html": "M3 12h4l3-8 4 16 3-8h4",
+            "admin:follow-up": "M3 12h4l3-8 4 16 3-8h4",
             "languages.html": "M12 21a9 9 0 100-18 9 9 0 000 18z M3 12h18 M12 3a14 14 0 010 18 M12 3a14 14 0 000 18",
             "subscription.html": "M3 6h18v12H3z M3 10h18 M7 15h3",
             "local-portfolio.html": "M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16",
@@ -72,8 +72,15 @@ const route = value => new URL(routes[value] || value, appRoot).href;
     }
     Object.assign(routes, {"admin-sessions.html":"pages/admin/admin-sessions.html", "admin-schedule.html":"pages/admin/admin-schedule.html", "admin-bookings.html":"pages/admin/admin-bookings.html","admin-payments.html":"pages/admin/admin-payments.html","checkout.html":"pages/student/checkout.html", "admin-session-students.html":"pages/admin/admin-session-students.html"});
     // Icons for the admin sidebar (presentation only): admin page -> existing icon key.
-    const adminIconKey = { "admin-dashboard.html": "dashboard.html", "admin-students.html": "community.html", "admin-insights.html": "admin:insights", "admin-companies.html": "company-profile.html", "admin-community.html": "mentor.html", "admin-courses.html": "learning-path.html", "admin-peer-mentoring.html": "peer-mentoring.html", "admin-peer-mentoring.html#sessions": "security.html", "admin-sessions.html": "mentor-studio.html", "admin-schedule.html": "admin:calendar", "admin-bookings.html": "requests.html", "admin-payments.html": "subscription.html", "admin-session-students.html": "skill-analysis.html", "admin-analytics.html": "progress.html" };
-    const adminLinks = [["admin-dashboard.html", "Dashboard"], ["admin-students.html", "Students"], ["admin-insights.html", "Student insights"], ["admin-companies.html", "Companies"], ["admin-courses.html", "Learning paths"], ["admin-sessions.html", "Platform sessions"], ["admin-schedule.html", "Availability & pricing"], ["admin-bookings.html", "Platform bookings"], ["admin-payments.html", "Payments"], ["admin-session-students.html", "Session follow-up"], ["admin-peer-mentoring.html", "Tutors"], ["admin-peer-mentoring.html#sessions", "Tutor oversight"], ["admin-community.html", "Community requests"], ["admin-analytics.html", "Analytics"]];
+    const adminIconKey = { "admin-dashboard.html": "dashboard.html", "admin-students.html": "community.html", "admin-insights.html": "admin:insights", "admin-companies.html": "company-profile.html", "admin-community.html": "mentor.html", "admin-courses.html": "learning-path.html", "admin-peer-mentoring.html": "peer-mentoring.html", "admin-sessions.html": "mentor-studio.html", "admin-schedule.html": "admin:calendar", "admin-bookings.html": "requests.html", "admin-payments.html": "subscription.html", "admin-session-students.html": "admin:follow-up", "admin-analytics.html": "progress.html" };
+    // Admin sidebar: same pattern as the student one. Labels match the title of the page they open.
+    const adminTop = [["admin-dashboard.html", "Dashboard"], ["admin-analytics.html", "Analytics"]];
+    const adminSections = [
+        { id: "people", title: "People", icon: "community.html", links: [["admin-students.html", "Students"], ["admin-insights.html", "Student insights"], ["admin-companies.html", "Companies"], ["admin-community.html", "Community"]] },
+        { id: "learning", title: "Learning", icon: "learning-path.html", links: [["admin-courses.html", "Learning paths"], ["admin-peer-mentoring.html", "Student tutors"]] },
+        { id: "sessions", title: "Sessions & payments", icon: "mentor-studio.html", links: [["admin-sessions.html", "Platform sessions"], ["admin-schedule.html", "Availability & pricing"], ["admin-bookings.html", "Platform bookings"], ["admin-session-students.html", "Session follow-up"], ["admin-payments.html", "Payments"]] }
+    ];
+    const adminLinks = [...adminTop, ...adminSections.flatMap(group => group.links)];   // also used by the page search
     const companyLinks = [
         ["company-dashboard.html", "Dashboard"],
         ["company-jobs.html", "Opportunities & Jobs"],
@@ -137,25 +144,10 @@ const route = value => new URL(routes[value] || value, appRoot).href;
         let sidebar = document.getElementById("workspace-sidebar");
         if (!sidebar) { sidebar = el("aside", "", "workspace-sidebar"); sidebar.id = "workspace-sidebar"; document.body.prepend(sidebar); }
         sidebar.replaceChildren();
-        sidebar.append(a("CodeMentor AI", "index.html", "logo"), el("p", admin ? "ADMIN PREVIEW" : company ? "COMPANY WORKSPACE" : account ? "STUDENT WORKSPACE" : "STUDENT DEMO PREVIEW", "sidebar-label"));
+        sidebar.append(a("CodeMentor AI", "index.html", "logo"), el("p", admin ? "ADMIN WORKSPACE" : company ? "COMPANY WORKSPACE" : account ? "STUDENT WORKSPACE" : "STUDENT DEMO PREVIEW", "sidebar-label"));
         const nav = el("nav", "", "workspace-navigation"); nav.setAttribute("aria-label", admin ? "Admin navigation" : company ? "Company navigation" : "Student navigation");
         const active = activeMap[filename] || filename;
-        if (admin) {
-            // Grouped admin sections (same links and order as before), each with a visible label.
-            sidebar.classList.add("sb2");
-            const lookup = Object.fromEntries(adminLinks);
-            const groups = [["Overview", ["admin-dashboard.html", "admin-analytics.html"]], ["People", ["admin-students.html", "admin-insights.html", "admin-peer-mentoring.html", "admin-companies.html", "admin-community.html"]], ["Learning", ["admin-courses.html", "admin-peer-mentoring.html#sessions"]], ["Platform sessions", ["admin-sessions.html", "admin-schedule.html", "admin-bookings.html", "admin-payments.html", "admin-session-students.html"]]];
-            const grouped = new Set(groups.flatMap(([, hrefs]) => hrefs));
-            const leftovers = adminLinks.map(([href]) => href).filter(href => !grouped.has(href));
-            if (leftovers.length) groups.push(["More", leftovers]);
-            groups.forEach(([title, hrefs]) => {
-                const section = el("div", "", "shell-nav-group admin-nav-group sb2-section"); const heading = el("p", title, "shell-group-label"); heading.setAttribute("aria-hidden", "true"); section.append(heading);
-                const items = el("div", "", "shell-group-links");
-                hrefs.filter(href => lookup[href]).forEach(href => { const item = a("", href); item.append(navIcon(adminIconKey[href] || href), el("span", lookup[href], "shell-label")); item.dataset.tooltip = lookup[href]; if (active === href) item.setAttribute("aria-current", "page"); items.append(item); });
-                section.append(items); nav.append(section);
-            });
-        }
-        else if (company) {
+        if (company) {
             sidebar.classList.add("sb2");
             const lookup = Object.fromEntries(companyLinks);
             const groups = [["Hiring", ["company-dashboard.html", "company-jobs.html", "company-applications.html", "company-talent.html"]], ["Talk", ["company-messages.html"]], ["Account", ["company-profile.html"]]];
@@ -172,19 +164,20 @@ const route = value => new URL(routes[value] || value, appRoot).href;
         else {
             sidebar.classList.add("sb2");
             // Study time for "My study plan" and the admin insights (only while the page is visible and in use).
-            if (location.protocol !== "file:" && !document.querySelector('script[src*="study-heartbeat.js"]')) { const beat = document.createElement("script"); beat.src = "/js/study-heartbeat.js?v=20261204a"; beat.defer = true; document.head.append(beat); }
+            if (!admin && location.protocol !== "file:" && !document.querySelector('script[src*="study-heartbeat.js"]')) { const beat = document.createElement("script"); beat.src = "/js/study-heartbeat.js?v=20261204a"; beat.defer = true; document.head.append(beat); }
+            const menuTop = admin ? adminTop : studentTop, menuSections = admin ? adminSections : studentSections, menuKey = admin ? "cm-admin-sidebar-group" : "cm-sidebar-group";
             const addLink = (parent, href, label) => {
-                const item = a("", href); item.append(navIcon(href), el("span", label, "shell-label")); item.dataset.tooltip = label;
+                const item = a("", href); item.append(navIcon(admin ? adminIconKey[href] || href : href), el("span", label, "shell-label")); item.dataset.tooltip = label;
                 if (active === href) item.setAttribute("aria-current", "page"); parent.append(item);
             };
             const top = el("div", "", "shell-nav-group sb2-section"), topLinks = el("div", "", "shell-group-links");
-            studentTop.forEach(([href, text]) => addLink(topLinks, href, text)); top.append(topLinks); nav.append(top);
-            let saved = null; try { saved = localStorage.getItem("cm-sidebar-group"); } catch {}
-            const current = studentSections.find(group => group.links.some(([href]) => href === active));
-            const openId = current?.id || (studentSections.some(group => group.id === saved) ? saved : "learn");
+            menuTop.forEach(([href, text]) => addLink(topLinks, href, text)); top.append(topLinks); nav.append(top);
+            let saved = null; try { saved = localStorage.getItem(menuKey); } catch {}
+            const current = menuSections.find(group => group.links.some(([href]) => href === active));
+            const openId = current?.id || (menuSections.some(group => group.id === saved) ? saved : menuSections[0].id);
             const groups = [];
             const openGroup = id => groups.forEach(({ group, section, button }) => { const open = group.id === id; section.classList.toggle("is-open", open); button.setAttribute("aria-expanded", String(open)); });
-            studentSections.forEach(group => {
+            menuSections.forEach(group => {
                 const section = el("div", "", "shell-nav-group sb2-section sb2-more sb2-group");
                 const button = el("button", "", "shell-group-toggle"); button.type = "button"; button.dataset.tooltip = group.title;
                 button.append(navIcon(group.icon), el("span", group.title, "shell-label"), navIcon("chevron")); button.lastChild.classList.add("shell-chevron");
@@ -195,7 +188,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
                     // On the icon rail a tap first widens the menu (handled below), so the group must end up open there.
                     const rail = matchMedia("(min-width: 901px)").matches && !sidebar.classList.contains("is-expanded");
                     const next = section.classList.contains("is-open") && !rail ? "" : group.id;
-                    openGroup(next); try { localStorage.setItem("cm-sidebar-group", next || group.id); } catch {}
+                    openGroup(next); try { localStorage.setItem(menuKey, next || group.id); } catch {}
                 });
                 groups.push({ group, section, button }); section.append(button, items); nav.append(section);
             });
@@ -206,7 +199,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
         bottom.append(a(admin ? "View website" : company ? "Company Profile" : "Profile", admin ? "index.html" : company ? "company-profile.html" : "profile.html"));
         if (!admin && !company && ["profile.html", "change-password.html", "security.html"].includes(filename)) bottom.firstElementChild.setAttribute("aria-current", "page");
         if (company && filename === "company-profile.html") bottom.firstElementChild.setAttribute("aria-current", "page");
-        const exit = el("button", admin ? "Exit admin preview" : company ? "Log out (Company)" : "Log out"); exit.type = "button"; exit.id = admin ? "admin-exit-button" : company ? "company-exit-button" : "logout-button"; bottom.append(exit); sidebar.append(bottom);
+        const exit = el("button", admin ? "Log out" : company ? "Log out (Company)" : "Log out"); exit.type = "button"; exit.id = admin ? "admin-exit-button" : company ? "company-exit-button" : "logout-button"; bottom.append(exit); sidebar.append(bottom);
         // Student footer actions: icon + label (the label is hidden while the sidebar is collapsed to icons).
         const decorateFooterAction = (node, iconKey, text) => { node.textContent = ""; node.append(navIcon(iconKey), el("span", text, "shell-label")); node.dataset.tooltip = text; };
         // Every workspace (student, admin, company) shares the same collapsible icon rail.
@@ -252,24 +245,22 @@ const route = value => new URL(routes[value] || value, appRoot).href;
         const left = el("div", "", "workspace-topbar-left");
         const toggle = el("button", "\u2630", "workspace-menu-toggle"); toggle.type = "button"; toggle.id = "workspace-menu-toggle"; toggle.setAttribute("aria-label", "Open navigation"); toggle.setAttribute("aria-controls", sidebar.id); toggle.setAttribute("aria-expanded", "false");
         const title = document.title.split("|")[0].trim();
-        // Students see where the page sits in the menu: "Learn / Code editor". Sub-pages keep their own title after the group name.
-        const crumbGroup = !admin && !company && studentSections.find(group => group.links.some(([href]) => href === active));
-        const crumbLink = crumbGroup && active === filename && crumbGroup.links.find(([href]) => href === active);
-        left.append(toggle, a("CodeMentor AI", "index.html", "logo shell-mobile-brand"), el("span", `${admin ? "Admin preview" : company ? "Company workspace" : crumbGroup ? crumbGroup.title : "Student workspace"} / ${crumbLink ? crumbLink[1] : title}`)); topbar.append(left);
+        // Students and admins see where the page sits in the menu: "Learn / Code editor". Sub-pages keep their own title after the group name.
+        const crumbGroup = !company && (admin ? adminSections : studentSections).find(group => group.links.some(([href]) => href === active));
+        const crumbLink = active === filename && (crumbGroup ? crumbGroup.links : admin ? adminTop : []).find(([href]) => href === active);
+        left.append(toggle, a("CodeMentor AI", "index.html", "logo shell-mobile-brand"), el("span", `${company ? "Company workspace" : crumbGroup ? crumbGroup.title : admin ? "Admin workspace" : "Student workspace"} / ${crumbLink ? crumbLink[1] : title}`)); topbar.append(left);
         if (admin) {
             const adminPill = el("span", "", "account-pill admin-account-pill"); const adminInitials = el("span", "A", "account-initials"); adminInitials.setAttribute("aria-hidden", "true");
             const adminWho = el("span", "", "admin-account-text"); adminWho.append(el("b", "Admin"), el("small", "Platform admin"));
             adminPill.append(adminInitials, adminWho);
-            // Account menu (chevron): the same actions as the sidebar footer, one click away.
+            // Account menu (chevron): log out, one click away.
             const adminMenuWrap = el("div", "", "admin-account-menu");
             const adminToggle = el("button", "", "account-pill admin-account-pill admin-account-toggle"); adminToggle.type = "button";
             adminToggle.setAttribute("aria-haspopup", "true"); adminToggle.setAttribute("aria-expanded", "false"); adminToggle.setAttribute("aria-label", "Admin account menu");
             adminToggle.append(...adminPill.childNodes, navIcon("chevron")); adminToggle.lastChild.classList.add("admin-account-chevron");
             const adminMenu = el("div", "", "admin-account-dropdown"); adminMenu.hidden = true;
-            adminMenu.append(a("Dashboard", "admin-dashboard.html"), a("View website", "index.html"));
-            const adminGuide = el("button", "User guide"); adminGuide.type = "button"; adminGuide.addEventListener("click", () => { adminMenu.hidden = true; document.querySelector(".cm-guide-launcher")?.click(); });
-            const adminExit = el("button", "Exit admin preview"); adminExit.type = "button"; adminExit.addEventListener("click", () => document.getElementById("admin-exit-button")?.click());
-            adminMenu.append(adminGuide, adminExit);
+            const adminExit = el("button", "Log out"); adminExit.type = "button"; adminExit.addEventListener("click", () => document.getElementById("admin-exit-button")?.click());
+            adminMenu.append(adminExit);
             const setMenu = open => { adminMenu.hidden = !open; adminToggle.setAttribute("aria-expanded", String(open)); };
             adminToggle.addEventListener("click", event => { event.stopPropagation(); setMenu(adminMenu.hidden); });
             document.addEventListener("click", event => { if (!adminMenuWrap.contains(event.target)) setMenu(false); });
@@ -277,7 +268,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
             adminMenuWrap.append(adminToggle, adminMenu);
             // Page search: jumps to an admin page (links only; nothing is searched in saved data). Ctrl/Cmd+K focuses it.
             const searchBox = el("form", "", "admin-topsearch"); searchBox.setAttribute("role", "search");
-            const searchInput = el("input"); searchInput.type = "search"; searchInput.placeholder = "Search admin pages, students, sessions…"; searchInput.setAttribute("aria-label", "Search admin pages"); searchInput.autocomplete = "off";
+            const searchInput = el("input"); searchInput.type = "search"; searchInput.placeholder = "Search admin pages…"; searchInput.setAttribute("aria-label", "Search admin pages"); searchInput.autocomplete = "off";
             const searchIcon = document.createElementNS("http://www.w3.org/2000/svg", "svg"); searchIcon.setAttribute("viewBox", "0 0 24 24"); searchIcon.setAttribute("class", "admin-topsearch-icon"); searchIcon.setAttribute("aria-hidden", "true");
             const searchPath = document.createElementNS(searchIcon.namespaceURI, "path"); searchPath.setAttribute("d", "M11 19a8 8 0 100-16 8 8 0 000 16z M21 21l-4.3-4.3"); searchIcon.append(searchPath);
             const searchResults = el("ul"); searchResults.hidden = true;
@@ -292,14 +283,12 @@ const route = value => new URL(routes[value] || value, appRoot).href;
             searchBox.addEventListener("submit", event => { event.preventDefault(); const first = searchResults.querySelector("a"); if (first) location.href = first.href; });
             document.addEventListener("keydown", event => { if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") { event.preventDefault(); searchInput.focus(); } else if (event.key === "Escape" && document.activeElement === searchInput) { searchInput.value = ""; showMatches(); searchInput.blur(); } });
             document.addEventListener("click", event => { if (!searchBox.contains(event.target)) searchResults.hidden = true; });
-            const helpButton = el("button", "?", "admin-help-button"); helpButton.type = "button"; helpButton.setAttribute("aria-label", "Open the user guide");
-            helpButton.addEventListener("click", () => document.querySelector(".cm-guide-launcher")?.click());
             // Desktop menu button: collapses or expands the sidebar rail (the mobile drawer keeps its own button).
             const railBurger = el("button", "", "admin-rail-burger"); railBurger.type = "button"; railBurger.setAttribute("aria-label", "Collapse or expand the sidebar");
             railBurger.append(el("span"), el("span"), el("span"));
             railBurger.addEventListener("click", () => sidebar.querySelector(".shell-rail-toggle")?.click());
             topbar.prepend(railBurger);
-            topbar.append(searchBox, helpButton, el("span", "", "admin-topbar-divider"), adminMenuWrap);   // the account pill already says "Platform admin"
+            topbar.append(searchBox, el("span", "", "admin-topbar-divider"), adminMenuWrap);   // the account pill already says "Platform admin"
         }
         else if (company) {
             const pill = a("", "company-profile.html", "account-pill"); const initials = el("span", "CP", "account-initials"); initials.id = "account-initials";

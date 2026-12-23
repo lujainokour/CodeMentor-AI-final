@@ -202,18 +202,11 @@
     attention.append(attentionTitle, element("p", "Accounts that may need your review.", "student-lower-sub"));
     const attentionRow = element("div", undefined, "student-attention-row");
     attentionRow.append(icon("suspended"), element("span", `${suspendedCount} suspended ${suspendedCount === 1 ? "account" : "accounts"}`));
-    const reviewLink = element("a", "Review account →", "dashboard-text-link"); reviewLink.href = "admin-account-access.html";
+    const reviewLink = element("button", "Show suspended accounts →", "dashboard-text-link student-review-link"); reviewLink.type = "button";
+    reviewLink.addEventListener("click", () => { statusFilter.value = "suspended"; renderStudents(); statusFilter.scrollIntoView({ block: "center" }); statusFilter.focus(); });
     attentionRow.append(reviewLink); attention.append(attentionRow);
 
-    const quick = element("section", undefined, "dashboard-card student-quick");
-    const quickTitle = element("h2"); quickTitle.append(icon("bolt", "student-ico student-ico-title"), document.createTextNode("Quick actions"));
-    quick.append(quickTitle, element("p", "Common student management tasks.", "student-lower-sub"));
-    const quickRow = element("div", undefined, "student-quick-row");
-    [["access", "Manage access", "admin-account-access.html", "button button-primary"], ["paths", "View learning paths", "admin-courses.html", "button button-outline"]].forEach(([key, label, href, cls]) => {
-        const link = element("a", undefined, cls); link.href = href; link.append(icon(key, "student-ico student-ico-inline"), document.createTextNode(label)); quickRow.append(link);
-    });
-    quick.append(quickRow);
-    lowerRoot.append(attention, quick);
+    if (suspendedCount) lowerRoot.append(attention);
 
     form.addEventListener("submit", event => {
         event.preventDefault();

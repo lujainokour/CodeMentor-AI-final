@@ -1042,3 +1042,17 @@ body.admin-page .admin-rail-burger span { display: block; height: 2px; border-ra
 body.admin-page .admin-rail-burger:hover { background: var(--ax-tint-100); }
 body.admin-page .admin-rail-burger:focus-visible { outline: none; box-shadow: var(--ax-focus); }
 @media (max-width: 900px) { body.admin-page .admin-rail-burger { display: none; } }
+
+/* Admin menu groups (2026-12-23): same behaviour as the student menu, one open at a time */
+html body.admin-page.shell-active .workspace-sidebar.sb2 .workspace-navigation { gap: 2px; }
+html body.admin-page.shell-active .workspace-sidebar.sb2 .sb2-group { margin-top: 0; padding-top: 0; border-top: 0; }
+html body.admin-page.shell-active .workspace-sidebar.sb2 .sb2-group .shell-chevron { margin-left: auto; transition: transform .2s ease; }
+html body.admin-page.shell-active .workspace-sidebar.sb2 .sb2-group.is-open > .shell-group-toggle .shell-chevron { transform: rotate(180deg); }
+html body.admin-page.shell-active .workspace-sidebar.sb2 .sb2-group.has-active:not(.is-open) > .shell-group-toggle { background: rgba(255, 255, 255, .12); }
+/* one card per row now that the repeated shortcut cards are gone */
+.admin-dash .adash-middle { grid-template-columns: minmax(0, 1fr) !important; }
+body.admin-page .student-lower { grid-template-columns: minmax(0, 1fr); }
+body.admin-page .student-review-link { border: 0; background: none; cursor: pointer; font: inherit; font-weight: 700; min-height: 44px; }
+html body.admin-page #teacher-main:has(.session-list-card) { grid-template-columns: minmax(0, 1fr) !important; }
+html body.admin-page #teacher-main:has(.session-list-card) > .session-list-card { grid-column: 1 !important; }
+@media (prefers-reduced-motion: reduce) { html body.admin-page .sb2-group .shell-chevron { transition: none !important; } }

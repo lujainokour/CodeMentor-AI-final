@@ -130,7 +130,7 @@
         ].forEach(card => stats.append(card));
         root.append(stats);
 
-        // 2. Needs your attention + Quick actions.
+        // 2. Needs your attention.
         const middle = node("div", undefined, "adash-middle");
         const total = pendingApps.length + pendingBookings.length;
         const count = node("span", `${total} pending`, "adash-pill adash-pill--solid");
@@ -162,17 +162,7 @@
         else if (!pendingBookings.length && !allClear) lines.append(statusLine("check", "No bookings awaiting review"));
         if (lines.childElementCount) attention.append(lines);
 
-        const quick = panel("Quick actions", "bolt");
-        quick.classList.add("adash-quick");
-        const qList = node("ul", undefined, "adash-quick-list adash-quick-grid");
-        [["play", "Manage sessions", "admin-sessions.html"], ["calendar", "Availability", "admin-schedule.html"], ["bookings", "Bookings", "admin-bookings.html"], ["map", "Learning paths", "admin-courses.html"]].forEach(([key, label, href]) => {
-            const li = node("li"); const a = link("", href, "adash-quick-link");
-            const tile = node("span", undefined, "adash-quick-tile"); tile.append(icon(key, "adash-icon"));
-            a.append(tile, node("span", label), icon("arrow", "adash-icon adash-icon--go"));
-            li.append(a); qList.append(li);
-        });
-        quick.append(qList);
-        middle.append(attention, quick);
+        middle.append(attention);
         root.append(middle);
 
         // 3. Recent registrations (at most five).
@@ -209,30 +199,6 @@
             table.append(tbody); wrap.append(table); regs.append(wrap);
         }
         root.append(regs);
-
-        if (overview.ok) {
-            const o = overview.value, live = panel("Platform activity", "layers");
-            live.classList.add("adash-regs");
-            live.classList.add("adash-activity");
-            const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-            const facts = [
-                ["students", "Students", o.students.total, [`${o.students.enabled} enabled, ${o.students.suspended} suspended`, `${o.students.newThisWeek} new and ${o.students.activeThisWeek} active in the last 7 days`]],
-                ["building", "Companies", o.companies.total, [plural(o.companies.activeOpportunities, "active opportunity", "active opportunities"), `${plural(o.companies.applicationsThisWeek, "application", "applications")} in the last 7 days`]],
-                ["book", "Learning", o.learning.enrollments, ["language enrolments", `${plural(o.learning.lessonCompletions, "lesson", "lessons")} completed`, `${o.learning.quizzesPassed} of ${o.learning.quizAttempts} quizzes passed`]],
-                ["flask", "Test accounts", o.students.testAccounts, [`student and ${o.companies.testAccounts} company test accounts (@example.test) are not counted`]]
-            ];
-            const list = node("dl", undefined, "adash-facts adash-facts--cols");
-            facts.forEach(([key, title, value, details]) => {
-                const col = node("div", undefined, "adash-fact");
-                const tile = node("span", undefined, "adash-stat-icon adash-fact-icon"); tile.append(icon(key));
-                const dt = node("dt"); dt.append(tile, node("span", title, "adash-fact-title"));
-                const dd = node("dd"); dd.append(node("strong", String(value), "adash-fact-value"));
-                details.forEach(d => dd.append(node("span", d, "adash-fact-detail")));
-                col.append(dt, dd); list.append(col);
-            });
-            live.append(list);
-            root.append(live);
-        }
 
         // Accessible learning: Voice mode, voice calls, camera hints and the errors students asked the mentor about.
         const access = server ? read(() => server.get("accessibility")) : { ok: false };

@@ -142,19 +142,6 @@
                 const enrolled = sessions.reduce((n, s) => n + (Number(s.enrolledCount) || 0), 0);
                 const stats = document.getElementById("session-stats");
                 if (stats) stats.replaceChildren(...[["calendar", "Total sessions", sessions.length], ["check", "Active sessions", active], ["pause", "Paused sessions", paused], ["people", "Total enrollments", enrolled]].map(([key, label, value]) => { const tile = el("article", null, "session-stat"); tile.append(icon(key, "session-ico session-ico-lg"), el("h2", label), el("p", String(value))); return tile; }));
-                const overview = document.getElementById("session-overview");
-                if (overview) {
-                    const other = sessions.length - active - paused; const rows = [["Active", active], ["Paused", paused], ["Other", other]].filter(([, c]) => c);
-                    const shades = ["var(--ax-action)", "var(--ax-tint-300)", "var(--ax-tint-200)"]; const title = el("h2"); title.append(icon("chart", "session-ico session-ico-title"), document.createTextNode("Session overview"));
-                    overview.replaceChildren(title);
-                    if (!sessions.length) overview.append(el("p", "No sessions yet.", "dashboard-footnote"));
-                    else {
-                        let acc = 0; const stops = rows.map(([, c], i) => { const from = acc; acc += (c / sessions.length) * 100; return shades[i % 3] + " " + from + "% " + acc + "%"; });
-                        const donut = el("div", null, "overview-donut"); donut.setAttribute("aria-hidden", "true"); donut.style.setProperty("--donut", "conic-gradient(" + stops.join(", ") + ")"); donut.append(el("strong", String(sessions.length)), el("span", "Sessions"));
-                        const legend = el("ul", null, "analytics-legend"); rows.forEach(([label, c], i) => { const li = el("li"); const dot = el("i"); dot.style.background = shades[i % 3]; li.append(dot, el("span", label), el("b", c + " (" + Math.round((c / sessions.length) * 100) + "%)")); legend.append(li); });
-                        const wrap = el("div", null, "analytics-summary"); wrap.append(donut, legend); overview.append(wrap);
-                    }
-                }
                 fillSelect(document.getElementById("session-topic"), [...new Set(sessions.map(s => s.subject).filter(Boolean))].sort(), filterState.topic);
                 fillSelect(document.getElementById("session-level-filter"), [...new Set(sessions.map(s => s.level).filter(Boolean))].sort(), filterState.level);
             } catch { /* decoration only */ }
