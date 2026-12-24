@@ -14,6 +14,8 @@
         const changed = state.learningMode !== value.learningMode || state.interactionLanguage !== value.interactionLanguage || state.symbolVerbosity !== value.symbolVerbosity || state.narrationEnabled !== value.narrationEnabled || state.speechRate !== value.speechRate;
         state = Object.freeze({ ...value });
         document.documentElement.dataset.learningMode = state.learningMode;
+        // Low vision = accessible learning without the voice call (blind learners use the voice call instead): larger text and stronger contrast.
+        document.documentElement.toggleAttribute("data-low-vision", state.learningMode === "accessible" && state.narrationEnabled !== true);
         document.documentElement.dataset.interactionLanguage = state.interactionLanguage;
         if (changed) window.dispatchEvent(new CustomEvent("cm-accessibility-change", { detail: state }));
         document.querySelectorAll("[data-accessibility-open]").forEach(button => {
@@ -57,13 +59,13 @@
         form.replaceChildren();
         if (role === "student") {
             const group = el("fieldset"); group.append(el("legend", text("mode")));
-            for (const [value, key] of [["standard", "standard"], ["accessible", "accessible"]]) {
-                const label = el("label"), input = el("input"); input.type = "radio"; input.name = "learningMode"; input.value = value; input.checked = state.learningMode === value;
-                label.append(input, document.createTextNode(text(key))); group.append(label);
+            // Three clear choices: low vision = larger text and stronger contrast; blind = the full-screen voice call.
+            const current = state.learningMode !== "accessible" ? "standard" : state.narrationEnabled ? "blind" : "lowvision";
+            for (const [value, label] of [["standard", "Standard"], ["lowvision", "Low vision: larger text and stronger contrast"], ["blind", "Blind: talk with the voice mentor (full-screen call)"]]) {
+                const row = el("label"), input = el("input"); input.type = "radio"; input.name = "studentMode"; input.value = value; input.checked = current === value;
+                row.append(input, document.createTextNode(" " + label)); group.append(row);
             }
             form.append(group);
-            const live = el("label", "", "cm-accessibility-live"), box = el("input"); box.type = "checkbox"; box.name = "narrationEnabled"; box.checked = state.narrationEnabled;
-            live.append(box, document.createTextNode(" " + text("live"))); form.append(live);
         }
         form.append(field(text("language"), "interactionLanguage", [["en", "English", "en"], ["ar", "Arabic", "en"]], state.interactionLanguage));
         form.append(field(text("symbols"), "symbolVerbosity", [["detailed", text("detailed")], ["brief", text("brief")]], state.symbolVerbosity));
@@ -93,7 +95,7 @@
         event.preventDefault(); if (busy || !confirmed || !accountValid) return;
         if (!window.dispatchEvent(new CustomEvent("cm-accessibility-beforechange", { cancelable: true }))) { status.textContent = text("draft"); return; }
         const values = new FormData(form);
-        const input = { ...state, learningMode: role === "student" ? values.get("learningMode") : "standard", interactionLanguage: values.get("interactionLanguage"), symbolVerbosity: values.get("symbolVerbosity"), narrationEnabled: role === "student" ? values.get("narrationEnabled") === "on" : state.narrationEnabled };
+        const input = { ...state, learningMode: role === "student" && values.get("studentMode") !== "standard" ? "accessible" : "standard", interactionLanguage: values.get("interactionLanguage"), symbolVerbosity: values.get("symbolVerbosity"), narrationEnabled: role === "student" ? values.get("studentMode") === "blind" : state.narrationEnabled };
         busy = true; updateControls();
         try {
             await session();
@@ -138,6 +140,6 @@
         try { const current = await json("/api/auth/status"); if (!current.user) return; identity = identityOf(current.user); role = current.user.role; csrf = current.csrfToken; build(); await load(); }
         catch { /* Keep existing launchers available so a temporary status failure can be retried. */ }
     })();
-    window.cmAccessibility = Object.freeze({ preferences: () => state, confirmed: () => confirmed && accountValid, ready, update });
+    window.cmAccessibility = Object.freeze({ preferences: () => state, role: () => role, confirmed: () => confirmed && accountValid, ready, update });
     window.addEventListener("pageshow", event => { if (event.persisted && dialog) load(); });
 })();

@@ -181,19 +181,16 @@
         els.chooserHint.textContent = robotText("Hi! How would you like to chat?", "أهلًا! كيف تحب أن نتحدث؟");
         els.textChoice.textContent = robotText("Type a message", "محادثة كتابية");
         const voice = window.cmVoiceAgent?.available?.() === true, signedIn = window.cmAccessibility?.confirmed?.() === true;
-        els.voiceChoice.textContent = voice ? robotText("Voice conversation", "محادثة صوتية") : signedIn ? robotText("Enable accessible voice and continue", "تفعيل المساعد الصوتي والمتابعة") : robotText("Sign in to use voice", "تسجيل الدخول لاستخدام الصوت");
+        els.voiceChoice.textContent = voice ? robotText("Voice conversation", "محادثة صوتية") : signedIn ? robotText("Voice conversation", "محادثة صوتية") : robotText("Sign in to use voice", "تسجيل الدخول لاستخدام الصوت");
         els.voiceChoice.disabled = voiceStarting;
         els.signin.hidden = signedIn;
-        els.voiceHint.hidden = voice; els.voiceHint.textContent = signedIn ? robotText("This enables Accessible Mode and live voice. Start the call and allow the microphone when ready; keyboard access remains available.", "يُفعّل هذا الوضع الميسّر والصوت المباشر. ابدأ المكالمة واسمح بالميكروفون عندما تكون مستعدًا؛ يبقى الكيبورد متاحًا.") : robotText("Sign in as a student to save your accessible preferences and start a voice call.", "سجّل الدخول كطالب لحفظ تفضيلات الوصول وبدء المكالمة الصوتية.");
+        els.voiceHint.hidden = false; els.voiceHint.textContent = signedIn ? robotText("Talk to the assistant: it opens pages, reads lessons and runs your code. The microphone starts only after you press Start.", "احكِ مع المساعد: يفتح الصفحات ويقرأ الدروس ويشغّل الكود. لا يعمل الميكروفون إلا بعد الضغط على بدء.") : robotText("Sign in as a student to start a voice call.", "سجّل الدخول كطالب لبدء مكالمة صوتية.");
     }
     async function enableVoice() {
         if (voiceStarting) return;
         if (!window.cmAccessibility?.confirmed?.()) { els.signin.hidden = false; els.signin.focus(); return; }
         voiceStarting = true; els.voiceChoice.disabled = true; els.entryStatus.textContent = robotText("Preparing voice…", "جارٍ تهيئة الصوت…");
         try {
-            const preferences = window.cmAccessibility.preferences();
-            if (preferences.learningMode !== "accessible" || preferences.narrationEnabled !== true)
-                await window.cmAccessibility.update({learningMode:"accessible", narrationEnabled:true});
             const available = window.cmVoiceAgent?.prepare ? await window.cmVoiceAgent.prepare() : window.cmVoiceAgent?.available?.();
             if (!available) { els.entryStatus.textContent = robotText("Voice service is unavailable. You can keep using text and the keyboard.", "خدمة الصوت غير متاحة حاليًا. يمكنك متابعة الكتابة واستخدام الكيبورد."); return; }
             els.entryStatus.textContent = ""; els.chooser.close(); window.cmVoiceAgent.openChooser();

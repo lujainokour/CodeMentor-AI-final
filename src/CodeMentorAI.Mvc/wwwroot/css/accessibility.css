@@ -35,5 +35,16 @@ html[data-learning-mode="accessible"] .workspace-sidebar :is(button, a):focus-vi
     .cm-accessibility-actions > .button { flex: 1 1 auto; }
 }
 
+/* Low-vision mode (learner chose "Low vision"): everything 25% larger, like browser zoom, and stronger contrast.
+   Only for that choice; standard learners and blind learners on the voice call are not affected. */
+html[data-low-vision] body { zoom: 1.25; }
+html[data-low-vision] {
+    --text-primary: #111; --text-secondary: #222; --text-muted: #333; --muted: #333; --color-text-muted: #333; --sx-muted: #333; --text-color: #111;
+}
+html[data-low-vision] body { line-height: 1.6; }
+html[data-low-vision] main a:not(.button):not([class*="btn"]) { text-decoration: underline; text-underline-offset: .18em; text-decoration-thickness: 2px; }
+html[data-low-vision] :is(button, a, input, select, textarea, summary):focus-visible { outline: 4px solid var(--primary, #5a0f1f); outline-offset: 3px; }
+html[data-low-vision] :is(input, select, textarea) { border-width: 2px; border-color: #444; }
+
 /* Arabic kept for screen readers only; the visible interface is English */
 .cm-ar-reader{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

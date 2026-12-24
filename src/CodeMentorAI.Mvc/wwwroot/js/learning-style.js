@@ -20,7 +20,7 @@
             const saved = await api.update({ learningMode: style === "standard" ? "standard" : "accessible", narrationEnabled: style === "voice", interactionLanguage: language });
             show(saved);
             if (style === "voice") say("Saved. Press any key on any page to start a voice call: the assistant talks with you and uses the site for you.", "تم الحفظ. اضغط أي مفتاح في أي صفحة لتبدأ مكالمة صوتية: المساعد يتكلم معك ويستخدم الموقع عنك.");
-            else if (style === "special") say("Saved. Accessible learning is on: larger text and simpler pages.", "تم الحفظ. التعلّم الميسّر مفعّل: خط أكبر وصفحات أبسط.");
+            else if (style === "special") say("Saved. Low-vision mode is on: larger text and stronger contrast on every page.", "تم الحفظ. وضع ضعيف البصر مفعّل: خط أكبر وتباين أقوى في كل الصفحات.");
             else say("Saved. Standard learning is on.", "تم الحفظ. التعلّم العادي مفعّل.");
         } catch (error) {
             say(error.message === "draft_open" ? "Save your code draft first, then try again." : "Your choice could not be saved. Try again.", error.message === "draft_open" ? "احفظ مسودة الكود أولاً ثم حاول مجدداً." : "تعذّر حفظ اختيارك. حاول مجدداً.", true);

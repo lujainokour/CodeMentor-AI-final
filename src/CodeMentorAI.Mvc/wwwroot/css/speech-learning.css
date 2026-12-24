@@ -105,3 +105,19 @@
 
 /* the page behind an open call: hidden so it never shows under the page opened inside the call */
 [data-cm-behind-call]{display:none!important}
+
+/* Call buttons with a clear name each, and captions that follow the voice (hidden for blind students, who use the log). */
+.cm-voice-control{min-height:2.5rem;padding:.3rem .9rem;border:1.5px solid color-mix(in srgb,var(--primary) 30%,transparent);border-radius:999px;background:transparent;color:var(--primary);font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.cm-voice-control:hover{background:color-mix(in srgb,var(--primary) 8%,transparent)}
+.cm-voice-control:focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+.cm-voice-control[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.cm-voice-call .cm-voice-bar{width:max-content;max-width:calc(100vw - 1.5rem);box-sizing:border-box}
+.cm-voice-call .cm-voice-bar :is(button,.cm-voice-status){white-space:nowrap}
+.cm-voice-call:not([data-state=speaking]) .cm-voice-interrupt{display:none}
+.cm-voice-call[data-state=muted] .cm-voice-orb{opacity:.45}
+.cm-voice-caption{position:fixed;left:50%;transform:translateX(-50%);bottom:5.6rem;z-index:2;box-sizing:border-box;width:max-content;max-width:min(44rem,calc(100vw - 2rem));max-height:6.2rem;margin:0;padding:.55rem 1rem;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;border-radius:14px;background:rgba(38,2,4,.9);color:#fff;font-size:1rem;line-height:1.5}
+.cm-voice-caption:empty,.cm-voice-call[data-sighted=false] .cm-voice-caption{display:none}
+.cm-voice-call[data-sighted=true] .cm-voice-info{position:static!important;width:auto!important;max-width:16rem;height:auto!important;margin:0!important;clip:auto!important;white-space:normal!important}
+.cm-voice-call[data-sighted=true] .cm-voice-info h1,.cm-voice-call[data-sighted=true] .cm-voice-hint{display:none}
+.cm-voice-call[data-sighted=true] .cm-voice-status{margin:0;font-size:.9rem}
+@media(max-width:640px){.cm-voice-call .cm-voice-bar{flex-wrap:wrap;justify-content:center;width:calc(100vw - 1.5rem);box-sizing:border-box;border-radius:24px}.cm-voice-caption{bottom:9.5rem}}

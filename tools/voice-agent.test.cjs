@@ -38,3 +38,15 @@ test('normal output is not an error; context marks the failing line', () => {
   assert.equal(c.text, 'print(c)'); assert.deepEqual(c.lines.map(l => l.number), [1, 2, 3, 4, 5]); assert.ok(c.lines[2].failing);
   assert.equal(v.codeContext('x', 9), null);
 });
+test('spoken requests to hang up or mute are recognised in Arabic and English', () => {
+  for (const x of ['خلص المكالمة', 'خلص، انهي المكالمة', 'أنهِ المكالمة', 'طفي المايك', 'سكّري المكالمة لو سمحتي', 'End the call.', 'please hang up', 'turn off the microphone']) assert.equal(v.callCommand(x), 'end', x);
+  for (const x of ['اكتم المايك', 'mute me', 'Mute the microphone please']) assert.equal(v.callCommand(x), 'mute', x);
+  for (const x of ['كيف بدنا ننهي المكالمة', 'لا تخلص المكالمة', "don't end the call", 'how do I end the call', 'خلص تمام', 'افتح الدرس', 'close the page', 'what is a function call']) assert.equal(v.callCommand(x), null, x);
+});
+test('captions show only what was heard and never cut a word', () => {
+  const text = 'Opening the lesson about variables now';
+  assert.equal(v.heardText(text, 0, 4, false), '');
+  assert.equal(v.heardText(text, 4, 4, true), text);
+  const half = v.heardText(text, 2, 4, false); assert.ok(half.length < text.length && text.startsWith(half + ' '));
+  assert.equal(v.heardText(text, 1, 0, false), '');
+});

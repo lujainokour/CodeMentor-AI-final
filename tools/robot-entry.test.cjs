@@ -12,16 +12,16 @@ function harness({signedIn=true,configured=true}={}){
  }
  const body=new E('body'),head=new E('head');body.append(new E('main'));
  const document={body,head,readyState:'complete',currentScript:{src:'http://localhost/js/assistant-widget.js'},createElement:tag=>new E(tag),createElementNS:(ns,tag)=>new E(tag),getElementById:id=>nodes.find(n=>n.id===id),querySelector:s=>s==='dialog[open]'?nodes.find(n=>n.tagName==='dialog'&&n.open):null,addEventListener(){}};
- const available=()=>configured&&preferences.learningMode==='accessible'&&preferences.narrationEnabled;
- const window={addEventListener:(name,fn)=>events[name]=fn,dispatchEvent:()=>true,cmAccessibility:{confirmed:()=>signedIn,preferences:()=>preferences,update:async change=>{updates++;preferences={...preferences,...change};events['cm-accessibility-change']?.();}},cmVoiceAgent:{available,prepare:async()=>available(),openChooser:()=>{voiceOpened++;return true;}}};
+ let prepared=false;const available=()=>prepared&&configured&&signedIn;
+ const window={addEventListener:(name,fn)=>events[name]=fn,dispatchEvent:()=>true,cmAccessibility:{confirmed:()=>signedIn,preferences:()=>preferences,update:async change=>{updates++;preferences={...preferences,...change};events['cm-accessibility-change']?.();}},cmVoiceAgent:{available,prepare:async()=>{prepared=true;return available();},openChooser:()=>{voiceOpened++;return true;}}};
  window.cmPath = () => '/index.html'; vm.runInNewContext(source,{window,document,location:{pathname:'/',origin:'http://localhost'},URL,decodeURIComponent,navigator:{mediaDevices:{}},CustomEvent:class{constructor(type){this.type=type;}},console});
  return {body,nodes,get:id=>nodes.find(n=>n.id===id),get focused(){return focused;},get updates(){return updates;},get voiceOpened(){return voiceOpened;},preferences:()=>preferences};
 }
 test('voice access is first in keyboard order without stealing initial focus',()=>{
  const h=harness();assert.equal(h.body.children[0].id,'cm-assistant-entry');assert.equal(h.focused,null);h.body.children[0].onclick();assert.equal(h.get('cm-robot-chooser').open,true);assert.equal(h.focused,h.get('cm-robot-voice-choice'));
 });
-test('explicit voice choice enables existing accessible preferences and opens real voice setup',async()=>{
- const h=harness();await h.get('cm-robot-voice-choice').onclick();assert.equal(h.updates,1);assert.equal(h.preferences().learningMode,'accessible');assert.equal(h.preferences().narrationEnabled,true);assert.equal(h.voiceOpened,1);
+test('voice choice opens the voice setup without changing the learning mode',async()=>{
+ const h=harness();await h.get('cm-robot-voice-choice').onclick();assert.equal(h.updates,0);assert.equal(h.preferences().learningMode,'standard');assert.equal(h.preferences().narrationEnabled,false);assert.equal(h.voiceOpened,1);
 });
 test('signed-out access explains sign-in and never enables preferences or starts voice',async()=>{
  const h=harness({signedIn:false});await h.get('cm-robot-voice-choice').onclick();assert.equal(h.updates,0);assert.equal(h.voiceOpened,0);assert.equal(h.get('cm-robot-signin').hidden,false);

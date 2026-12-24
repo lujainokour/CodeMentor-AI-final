@@ -1,7 +1,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs');
 const source=fs.readFileSync(require.resolve('../src/CodeMentorAI.Mvc/wwwroot/js/voice-agent.js'),'utf8');
 async function harness(lateAssistant=false, login=null){
- const nodes=[],events={},windowEvents={};let focus=null,audioStarts=0,prefs={learningMode:'accessible',narrationEnabled:true,interactionLanguage:'en'};
+ const nodes=[],events={},windowEvents={};let focus=null,audioStarts=0,role='student',prefs={learningMode:'accessible',narrationEnabled:true,interactionLanguage:'en'};
  class E {
   constructor(tag){this.tagName=tag;this.children=[];this.attributes={};this.listeners={};this.dataset={};nodes.push(this);}
   get isConnected(){return this===body||!!this.parentNode?.isConnected;}
@@ -20,11 +20,11 @@ async function harness(lateAssistant=false, login=null){
  }
  const body=new E('body'),main=new E('main'),assistant=new E('button');assistant.id='cm-assistant-launcher';assistant.setAttribute('aria-haspopup','dialog');body.append(main);if(!lateAssistant)body.append(assistant);
  const document={body,documentElement:body,createElement:t=>new E(t),createElementNS:(ns,t)=>new E(t),get activeElement(){return focus||body;},getElementById:id=>nodes.find(n=>n.id===id&&n.isConnected),querySelector:s=>s==='main'?main:null,querySelectorAll:()=>[],addEventListener:(k,v)=>events[k]=v};
- const window={document,addEventListener:(k,v)=>windowEvents[k]=v,cmAccessibility:{confirmed:()=>true,preferences:()=>prefs,ready:Promise.resolve(),update:async change=>{prefs={...prefs,...change};await windowEvents['cm-accessibility-change']?.();}},dispatchEvent:event=>{windowEvents[event.type]?.(event);return true;},AudioContext:class{constructor(){audioStarts++;throw Error('audio must not start on discovery');}}};window.top=window;
+ const window={document,addEventListener:(k,v)=>windowEvents[k]=v,cmAccessibility:{confirmed:()=>true,role:()=>role,preferences:()=>prefs,ready:Promise.resolve(),update:async change=>{prefs={...prefs,...change};await windowEvents['cm-accessibility-change']?.();}},dispatchEvent:event=>{windowEvents[event.type]?.(event);return true;},AudioContext:class{constructor(){audioStarts++;throw Error('audio must not start on discovery');}}};window.top=window;
  let pending=login?JSON.stringify({id:String(login.id??1),at:Date.now()}):null;window.sessionStorage={getItem:()=>pending,removeItem:()=>{pending=null;}};
  const requests=[];vm.runInNewContext(source,{window,document,location:{pathname:'/',search:''},URL,fetch:async url=>{requests.push(url);return {json:async()=>url==='/api/auth/status'?{user:{id:1,role:login?.role||'student'},csrfToken:'test-token'}:{provider:'gemini'}};},CustomEvent:class{constructor(type){this.type=type;}},setTimeout:()=>0,clearInterval(){},console});
  await new Promise(resolve=>setImmediate(resolve));
- return {document,body,main,assistant,nodes,events,windowEvents,window,requests,get audioStarts(){return audioStarts;},get focus(){return focus;}};
+ return {document,body,main,assistant,nodes,events,windowEvents,window,requests,setRole(r){role=r;},get audioStarts(){return audioStarts;},get focus(){return focus;}};
 }
 test('voice entry is integrated with assistant instead of a page banner and stays silent until explicitly started',async()=>{
  const h=await harness();assert.equal(h.document.getElementById('cm-voice-start'),undefined);const trigger=h.document.getElementById('cm-assistant-launcher');assert.ok(trigger);assert.equal(h.document.getElementById('cm-voice-launcher'),undefined);assert.equal(trigger.getAttribute('aria-haspopup'),'dialog');assert.equal(h.audioStarts,0);assert.equal(h.focus,null);
@@ -32,8 +32,8 @@ test('voice entry is integrated with assistant instead of a page banner and stay
 test('voice card opens with labelled controls and closes with focus restored to its trigger',async()=>{
  const h=await harness(),trigger=h.document.getElementById('cm-assistant-launcher');assert.ok(trigger);h.window.cmVoiceAgent.openChooser();const card=h.document.getElementById('cm-voice-menu');assert.equal(card.open,true);assert.equal(trigger.getAttribute('aria-expanded'),'true');assert.ok(h.document.getElementById(card.getAttribute('aria-labelledby')));card.close();assert.equal(trigger.getAttribute('aria-expanded'),'false');assert.equal(h.focus,trigger);assert.equal(h.audioStarts,0);
 });
-test('unrelated keyboard input never starts a voice call; disabling mode removes voice UI only',async()=>{
- const h=await harness();h.events.keydown?.({key:'a',target:h.main,preventDefault(){throw Error('ordinary input intercepted');}});assert.equal(h.window.cmVoiceAgent.state(),'off');assert.equal(h.audioStarts,0);await h.window.cmAccessibility.update({learningMode:'standard'});assert.equal(h.document.getElementById('cm-voice-launcher'),undefined);assert.equal(h.assistant.isConnected,true);
+test('unrelated keyboard input never starts a voice call; leaving accessible mode keeps voice available',async()=>{
+ const h=await harness();h.events.keydown?.({key:'a',target:h.main,preventDefault(){throw Error('ordinary input intercepted');}});assert.equal(h.window.cmVoiceAgent.state(),'off');assert.equal(h.audioStarts,0);await h.window.cmAccessibility.update({learningMode:'standard'});assert.equal(h.window.cmVoiceAgent.available(),true);assert.ok(h.document.getElementById('cm-voice-menu'));assert.equal(h.assistant.isConnected,true);
 });
 
 test('late text assistant replaces the standalone entry without duplicate launchers',async()=>{
@@ -42,8 +42,8 @@ test('late text assistant replaces the standalone entry without duplicate launch
 test('Arabic labels follow saved preferences without starting audio',async()=>{
  const h=await harness(true);await h.window.cmAccessibility.update({interactionLanguage:'ar'});const trigger=h.document.getElementById('cm-voice-launcher');assert.equal(trigger.getAttribute('aria-label'),'المساعد الصوتي');assert.equal(h.document.getElementById('cm-voice-menu').dir,'rtl');assert.equal(h.document.getElementById('cm-voice-begin').textContent,'بدء المحادثة');assert.equal(h.audioStarts,0);
 });
-test('disabling voice with its card open restores focus to the existing text assistant',async()=>{
- const h=await harness();h.window.cmVoiceAgent.openChooser();await h.window.cmAccessibility.update({learningMode:'standard'});assert.equal(h.focus,h.assistant);assert.equal(h.assistant.parentNode,h.body);assert.equal(h.document.getElementById('cm-voice-menu'),undefined);
+test('losing the student session with the card open restores focus to the existing text assistant',async()=>{
+ const h=await harness();h.window.cmVoiceAgent.openChooser();h.setRole('company');await h.window.cmAccessibility.update({});assert.equal(h.window.cmVoiceAgent.available(),false);assert.equal(h.focus,h.assistant);assert.equal(h.assistant.parentNode,h.body);assert.equal(h.document.getElementById('cm-voice-menu'),undefined);
 });
 
 test('standard login proceeds without a post-login dialog or microphone',async()=>{

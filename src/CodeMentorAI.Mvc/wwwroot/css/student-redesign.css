@@ -1126,3 +1126,14 @@ html body.student-shell #career-content .services-card > h3 { margin-top: 0; }
 html body.student-shell.shell-active main .services-heading { max-width: none !important; width: auto !important; }
 html body.student-shell .services-heading::after { content: none !important; }
 html body.student-shell .workspace-sidebar .sidebar-bottom [data-accessibility-open] { direction: ltr; text-align: left; }
+
+/* Collapsed icon rail: every icon sits on one centre line. The hidden arrow kept margin-left:auto, which pushed the group icons to the left. */
+@media (min-width: 901px) {
+    html body.student-shell.shell-active .workspace-sidebar.sb2:not(.is-expanded) .shell-group-toggle .shell-chevron { display: none; }
+    html body.student-shell.shell-active .workspace-sidebar.sb2:not(.is-expanded) :is(.workspace-navigation a, .sidebar-bottom a, .sidebar-bottom button, .shell-group-toggle) { width: 100%; margin-inline: 0; }
+    /* the pages of the open group share one soft panel, so they read as belonging to the icon above them */
+    html body.student-shell.shell-active .workspace-sidebar.sb2:not(.is-expanded) .sb2-group.is-open > .shell-group-links { margin: 2px 0 6px; padding: 4px 0; border-radius: 12px; background: rgba(255, 255, 255, .07); }
+}
+/* second line of the menu tooltip: what the button does */
+.shell-tooltip.has-about { max-width: 260px; white-space: normal; }
+.shell-tooltip small { display: block; margin-top: 3px; font-size: 12px; font-weight: 400; line-height: 1.4; opacity: .85; }

@@ -17,11 +17,44 @@ const route = value => new URL(routes[value] || value, appRoot).href;
     // current page), so the whole menu fits on a laptop screen. Labels match the title of the page they open.
     const studentTop = [["dashboard.html", "Dashboard"]];
     const studentSections = [
-        { id: "learn", title: "Learn", icon: "learning-path.html", links: [["learning-path.html", "Learning path"], ["practice.html", "Practice tasks"], ["study-plan.html", "My study plan"], ["languages.html", "Languages"]] },
-        { id: "progress", title: "My results", icon: "progress.html", links: [["progress.html", "My progress"], ["project.html", "Final project"], ["certificates.html", "Completion badge"]] },
-        { id: "help", title: "Help & community", icon: "community.html", links: [["mentor.html", "AI assistant"], ["community.html", "Community"], ["peer-mentoring.html", "Tutoring sessions"], ["requests.html", "My bookings"], ["mentor-studio.html", "Teach a session"]] },
+        { id: "learn", title: "Learn", icon: "group:learn", links: [["learning-path.html", "Learning path"], ["practice.html", "Practice tasks"], ["study-plan.html", "My study plan"], ["languages.html", "Languages"]] },
+        { id: "progress", title: "My results", icon: "group:projects", links: [["progress.html", "My progress"], ["project.html", "Final project"], ["certificates.html", "Completion badge"]] },
+        { id: "help", title: "Help & community", icon: "group:help", links: [["mentor.html", "AI assistant"], ["community.html", "Community"], ["peer-mentoring.html", "Tutoring sessions"], ["requests.html", "My bookings"], ["mentor-studio.html", "Teach a session"]] },
         { id: "career", title: "Career", icon: "group:services", links: [["local-portfolio.html", "My portfolio"], ["virtual-internship.html", "Virtual internship"], ["career.html", "Jobs & training"], ["messages.html", "Company inbox"], ["showcase.html", "Student showcase"], ["freelance-services.html", "Student services"]] }
     ];
+    // One short line per menu button: shown under its name in the tooltip and read by screen readers.
+    const about = {
+        "dashboard.html": "Your home page: today's plan and your next step",
+        "group:learn": "Lessons, practice, study plan and languages",
+        "group:progress": "Your progress, final project and badge",
+        "group:help": "AI assistant, community and tutoring",
+        "group:career": "Portfolio, internship and jobs",
+        "learning-path.html": "Your levels and lessons, in order",
+        "practice.html": "Coding exercises that check your answer",
+        "study-plan.html": "What to study each day this week",
+        "languages.html": "See or change your programming language",
+        "progress.html": "Your level, strengths and what to improve",
+        "project.html": "Build the project that completes your path",
+        "certificates.html": "See your badge when you finish",
+        "mentor.html": "Type a question and get an explanation",
+        "community.html": "Ask and answer with other students",
+        "peer-mentoring.html": "Find a tutor and book a session",
+        "requests.html": "Sessions you booked and their status",
+        "mentor-studio.html": "Offer your own sessions to students",
+        "local-portfolio.html": "Show your work on one page",
+        "virtual-internship.html": "Practise on tasks like a real job",
+        "career.html": "Find jobs and training, and apply",
+        "messages.html": "Messages from companies",
+        "showcase.html": "See projects by other students",
+        "freelance-services.html": "Services that students offer",
+        "profile.html": "Your details, password and settings",
+        "subscription.html": "Compare plans and see yours",
+        "voice": "Talk to the assistant and let it open pages for you",
+        "guide": "A short tour of the site",
+        "accessibility": "Text size, contrast and conversation language",
+        "logout": "Leave your account on this device"
+    };
+    const describe = (node, key) => { if (admin || company || !about[key]) return; node.dataset.about = about[key]; node.setAttribute("aria-description", about[key]); };
     function navIcon(href) {
         const paths = {
             "dashboard.html": "M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z",
@@ -48,7 +81,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
             "admin:follow-up": "M3 12h4l3-8 4 16 3-8h4",
             "languages.html": "M12 21a9 9 0 100-18 9 9 0 000 18z M3 12h18 M12 3a14 14 0 010 18 M12 3a14 14 0 000 18",
             "subscription.html": "M3 6h18v12H3z M3 10h18 M7 15h3",
-            "local-portfolio.html": "M20 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16",
+            "local-portfolio.html": "M3 5h18v14H3z M8.5 12a2 2 0 100-4 2 2 0 000 4z M5.5 16c.5-1.7 1.6-2.5 3-2.5s2.5.8 3 2.5 M14.5 10H18 M14.5 14H18",
             "certificates.html": "M12 14a6 6 0 100-12 6 6 0 000 12z M8.5 13.5L7 22l5-3 5 3-1.5-8.5",
             "virtual-internship.html": "M3 21h18 M9 8h1 M9 12h1 M9 16h1 M14 8h1 M14 12h1 M14 16h1 M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16",
             "showcase.html": "M12 3l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.8l-5.8 3.1 1.1-6.5L2.6 9.8l6.5-.9z",
@@ -56,6 +89,8 @@ const route = value => new URL(routes[value] || value, appRoot).href;
             "career.html": "M12 21a9 9 0 100-18 9 9 0 000 18z M15.5 8.5l-2 5-5 2 2-5z",
             "messages.html": "M3 5h18v14H3z M3 7l9 6 9-6",
             "accessibility": "M12 5.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3 M5 8.5l7 1.5 7-1.5 M12 10v5 M12 15l-3 6 M12 15l3 6",
+            "group:learn": "M12 6.5C10 5 7 4.5 3 4.5v14c4 0 7 .5 9 2 2-1.5 5-2 9-2v-14c-4 0-7 .5-9 2z M12 6.5v14",
+            "voice": "M12 3a3 3 0 00-3 3v5a3 3 0 006 0V6a3 3 0 00-3-3z M5 11a7 7 0 0014 0 M12 18v3 M8 21h8",
             "group:help": "M12 21a9 9 0 100-18 9 9 0 000 18z M12 16a4 4 0 100-8 4 4 0 000 8z M5.6 5.6l3.2 3.2 M15.2 15.2l3.2 3.2 M18.4 5.6l-3.2 3.2 M8.8 15.2l-3.2 3.2",
             "group:tools": "M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.8-3.8a6 6 0 01-7.9 7.9l-6.9 6.9a2.1 2.1 0 01-3-3l6.9-6.9a6 6 0 017.9-7.9z",
             "group:projects": "M8 21h8 M12 17v4 M7 4h10v5a5 5 0 01-10 0z M17 5h3v2a3 3 0 01-3 3 M7 5H4v2a3 3 0 003 3",
@@ -114,7 +149,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
     const flexiblePage = document.body.classList.contains("services-page") || filename.startsWith("placement-") || filename === "onboarding.html";
     // One shared "Ask CodeMentor" launcher for every shell page. js/assistant-widget.js decides which pages get it
     // (public, student, services, admin, company; never sign-in/sign-up or assessments).
-    if (!window.cmAssistantWidget) { const widget = document.createElement("script"); widget.src = new URL("js/assistant-widget.js?v=robot-access-3", appRoot).href; widget.defer = true; document.head.append(widget); }
+    if (!window.cmAssistantWidget) { const widget = document.createElement("script"); widget.src = new URL("js/assistant-widget.js?v=robot-access-4", appRoot).href; widget.defer = true; document.head.append(widget); }
     // Notifications bell (student, company, admin). js/notifications.js does nothing when nobody is signed in.
     if (!window.cmNotifications && !document.querySelector('script[src*="notifications.js"]')) { const bell = document.createElement("script"); bell.src = new URL("js/notifications.js?v=20261207a", appRoot).href; bell.defer = true; document.head.append(bell); }
     const needsShell = admin || company || document.body.classList.contains("workspace-page") || filename === "workspace.html" || (flexiblePage && account !== null);
@@ -167,7 +202,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
             if (!admin && location.protocol !== "file:" && !document.querySelector('script[src*="study-heartbeat.js"]')) { const beat = document.createElement("script"); beat.src = "/js/study-heartbeat.js?v=20261204a"; beat.defer = true; document.head.append(beat); }
             const menuTop = admin ? adminTop : studentTop, menuSections = admin ? adminSections : studentSections, menuKey = admin ? "cm-admin-sidebar-group" : "cm-sidebar-group";
             const addLink = (parent, href, label) => {
-                const item = a("", href); item.append(navIcon(admin ? adminIconKey[href] || href : href), el("span", label, "shell-label")); item.dataset.tooltip = label;
+                const item = a("", href); item.append(navIcon(admin ? adminIconKey[href] || href : href), el("span", label, "shell-label")); item.dataset.tooltip = label; describe(item, href);
                 if (active === href) item.setAttribute("aria-current", "page"); parent.append(item);
             };
             const top = el("div", "", "shell-nav-group sb2-section"), topLinks = el("div", "", "shell-group-links");
@@ -179,7 +214,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
             const openGroup = id => groups.forEach(({ group, section, button }) => { const open = group.id === id; section.classList.toggle("is-open", open); button.setAttribute("aria-expanded", String(open)); });
             menuSections.forEach(group => {
                 const section = el("div", "", "shell-nav-group sb2-section sb2-more sb2-group");
-                const button = el("button", "", "shell-group-toggle"); button.type = "button"; button.dataset.tooltip = group.title;
+                const button = el("button", "", "shell-group-toggle"); button.type = "button"; button.dataset.tooltip = group.title; describe(button, "group:" + group.id);
                 button.append(navIcon(group.icon), el("span", group.title, "shell-label"), navIcon("chevron")); button.lastChild.classList.add("shell-chevron");
                 const items = el("div", "", "shell-group-links"); items.id = "shell-group-" + group.id; button.setAttribute("aria-controls", items.id);
                 group.links.forEach(([href, text]) => addLink(items, href, text));
@@ -201,7 +236,7 @@ const route = value => new URL(routes[value] || value, appRoot).href;
         if (company && filename === "company-profile.html") bottom.firstElementChild.setAttribute("aria-current", "page");
         const exit = el("button", admin ? "Log out" : company ? "Log out (Company)" : "Log out"); exit.type = "button"; exit.id = admin ? "admin-exit-button" : company ? "company-exit-button" : "logout-button"; bottom.append(exit); sidebar.append(bottom);
         // Student footer actions: icon + label (the label is hidden while the sidebar is collapsed to icons).
-        const decorateFooterAction = (node, iconKey, text) => { node.textContent = ""; node.append(navIcon(iconKey), el("span", text, "shell-label")); node.dataset.tooltip = text; };
+        const decorateFooterAction = (node, iconKey, text) => { node.textContent = ""; node.append(navIcon(iconKey), el("span", text, "shell-label")); node.dataset.tooltip = text; describe(node, iconKey); };
         // Every workspace (student, admin, company) shares the same collapsible icon rail.
         decorateFooterAction(bottom.firstElementChild, admin ? "languages.html" : company ? "company-profile.html" : "profile.html", bottom.firstElementChild.textContent); decorateFooterAction(exit, "logout", exit.textContent);
         const accessibility = el("button"); accessibility.type = "button"; accessibility.dataset.accessibilityOpen = "";
@@ -214,6 +249,17 @@ const route = value => new URL(routes[value] || value, appRoot).href;
             decorateFooterAction(security, "security.html", "Security");
             bottom.insertBefore(security, exit);
         }, () => {});
+        // Voice assistant: one clear button for every signed-in student. When voice cannot start, the assistant's own menu says why.
+        if (!admin && !company && account) {
+            const voice = el("button"); voice.type = "button"; voice.id = "shell-voice-button"; voice.setAttribute("aria-haspopup", "dialog");
+            decorateFooterAction(voice, "voice", "Voice assistant"); bottom.prepend(voice);
+            voice.addEventListener("click", () => {
+                close();
+                if (window.cmVoiceAgent?.openChooser?.()) return;
+                const entry = document.getElementById("cm-assistant-entry");
+                if (entry) entry.click(); else document.getElementById("shell-message").textContent = "The voice assistant is not available right now. Try again in a moment.";
+            });
+        }
         if (!admin && !company) {
             const plans = a("", "subscription.html"); decorateFooterAction(plans, "subscription.html", "Plans");
             if (active === "subscription.html") plans.setAttribute("aria-current", "page"); bottom.insertBefore(plans, exit);
@@ -338,13 +384,19 @@ const route = value => new URL(routes[value] || value, appRoot).href;
             if (!pinnedShell) wide.addEventListener("change", () => { setExpanded(false, "is-expanded"); setExpanded(false, "is-hover-expanded"); });
             // Hover tooltips while the rail is collapsed.
             const showTip = event => {
-                if (!wide.matches || sidebar.classList.contains("is-expanded") || sidebar.classList.contains("is-hover-expanded")) return;
-                const target = event.target.closest?.("a, button"); if (!target || !sidebar.contains(target) || target === railToggle) return;
-                const text = target.dataset.tooltip || target.textContent.trim(); if (!text) return;
-                const box = target.getBoundingClientRect(); tooltip.textContent = text; tooltip.hidden = false;
+                if (!wide.matches) return;
+                const target = event.target.closest?.("a, button"); if (!target || !sidebar.contains(target)) return;
+                const open = sidebar.classList.contains("is-expanded") || sidebar.classList.contains("is-hover-expanded");
+                const isGuide = target.classList.contains("cm-guide-launcher");
+                const text = target === railToggle ? (open ? "Collapse menu" : "Expand menu") : target.dataset.tooltip || (target.classList.contains("site-brand") ? "Home page" : target.textContent.trim());
+                const note = target.dataset.about || (isGuide && !admin && !company ? about.guide : "");
+                // With the menu open the name is already visible, so only buttons with an explanation get a tooltip.
+                if (!text || (open && !note && target !== railToggle)) return;
+                const box = target.getBoundingClientRect(); tooltip.replaceChildren(document.createTextNode(text)); if (note) tooltip.append(el("small", note));
+                tooltip.classList.toggle("has-about", Boolean(note)); tooltip.hidden = false;
                 tooltip.style.left = `${box.right + 10}px`; tooltip.style.top = `${box.top + box.height / 2}px`;
             };
-            sidebar.addEventListener("mouseover", showTip); sidebar.addEventListener("focusin", event => { if (event.target.matches?.(":focus-visible")) showTip(event); });
+            sidebar.addEventListener("mouseover", showTip); sidebar.addEventListener("focusin", event => { if (event.target.matches?.(":focus-visible") && !sidebar.classList.contains("is-expanded")) showTip(event); });
             sidebar.addEventListener("mouseout", () => { tooltip.hidden = true; }); sidebar.addEventListener("focusout", () => { tooltip.hidden = true; });
             sidebar.querySelector(".workspace-navigation")?.addEventListener("scroll", () => { tooltip.hidden = true; }); sidebar.addEventListener("scroll", () => { tooltip.hidden = true; });
             // Touch screens have no hover: tapping a group button while the rail is collapsed expands it first.

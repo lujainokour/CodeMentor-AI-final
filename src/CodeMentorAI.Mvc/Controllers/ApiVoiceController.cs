@@ -29,6 +29,6 @@ public sealed class ApiVoiceController(RealtimeVoice voice, CurrentSession curre
         limits.Hit("voice:user:" + current.User!.UserId, 40, TimeSpan.FromHours(1));
         limits.Hit("voice:global", 300, TimeSpan.FromHours(1));
         var (token, expiresAt) = await voice.CreateTokenAsync(ct);
-        return Ok(new { token, expiresAt, model = "models/" + voice.Model, instructions = RealtimeVoice.Instructions(input.InteractionLanguage == "ar", page) });
+        return Ok(new { token, expiresAt, model = "models/" + voice.Model, instructions = RealtimeVoice.Instructions(input.InteractionLanguage == "ar", page, input.Sighted == true) });
     }
 }
